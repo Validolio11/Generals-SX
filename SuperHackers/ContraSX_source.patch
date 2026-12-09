@@ -6911,6 +6911,38 @@ index 4e9b69f..41ae6d0 100644
  
  	GameDifficulty m_difficulty;
  
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h
+index a89b6f7..d718b68 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h
+@@ -100,6 +100,8 @@ protected:
+ 	void adjustBuildList(BuildListInfo *list);
+ 	Int getMyEnemyPlayerIndex();
+ 	void acquireEnemy();
++	void updateBuildingSurvival(); // Contra SX: human-like cancel/sell doomed buildings & repair under fire
++	void updateArmyAndCoop();      // Contra SX: base army dispersion, surplus push, ally defense, last-builder escape
+ 
+ protected:
+ 	Int m_curFrontBaseDefense; // First is 0.
+@@ -114,4 +116,18 @@ protected:
+ 	UnsignedInt m_frameToCheckEnemy;
+ 	Player			*m_currentEnemy;
+ 
++	// Contra SX: delayed human reaction tracking for buildings under attack
++	struct ThreatenedBuilding
++	{
++		ObjectID id;
++		UnsignedInt reactFrame;
++	};
++	enum { MAX_THREATENED_BUILDINGS = 8 };
++	ThreatenedBuilding m_threatenedBuildings[MAX_THREATENED_BUILDINGS];
++	UnsignedInt m_frameToCheckBuildings;
++	UnsignedInt m_frameToCheckArmy;
++	UnsignedInt m_frameNextAllyHelp;
++	UnsignedInt m_frameNextBuilderEscape;
++	UnsignedInt m_frameNextAllyCash;
++
+ };
 diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
 index 2d9c14f..0a1985f 100644
 --- a/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
@@ -8058,6 +8090,25 @@ index 03aaead..3bd7f76 100644
  // ------------------------------------------------------------------------
  void Team::setTeamTargetObject(const Object *target)
  {
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/System/BuildAssistant.cpp b/GeneralsMD/Code/GameEngine/Source/Common/System/BuildAssistant.cpp
+index f3e2c1b..a389b1d 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/System/BuildAssistant.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/System/BuildAssistant.cpp
+@@ -347,10 +347,10 @@ Object *BuildAssistant::buildObjectNow( Object *constructorObject, const ThingTe
+ 
+ 	if ( moveObjectsForConstruction( what, pos, angle, owningPlayer ) == FALSE )
+ 	{
+-		// totally bogus. We tried to move our units out of the way, but they wouldn't.
+-		// Chode-boys.
+-		if (owningPlayer->getPlayerType()==PLAYER_HUMAN) {
+-			return nullptr;	// ai gets to cheat.  jba.
++		// Contra SX (AI fair play): AI dozers must obey the same placement obstruction rules as humans.
++		// Script-created buildings (constructorObject == nullptr) are left alone for solo/map scripts.
++		if (owningPlayer->getPlayerType()==PLAYER_HUMAN || constructorObject != nullptr) {
++			return nullptr;
+ 		}
+ 	}
+ 
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/Drawable.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/Drawable.cpp
 index 0fbf841..be2cba4 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameClient/Drawable.cpp
@@ -11555,7 +11606,7 @@ index 0c352c2..7ae9d6c 100644
  	{
  		setNemesisID(target->getID());
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
-index 04a9b31..b93ddd3 100644
+index 04a9b31..f979cca 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
 +++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
 @@ -61,6 +61,7 @@
@@ -11741,7 +11792,20 @@ index 04a9b31..b93ddd3 100644
  			if (valid) pos = newPos;
  			if (!valid) {
  				valid = TheBuildAssistant->isLocationLegalToBuild( &pos, bldgPlan, angle,
-@@ -706,6 +780,7 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
+@@ -620,10 +694,8 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
+ 	TheTerrainVisual->removeAllBibs();	// isLocationLegalToBuild adds bib feedback, turn it off.  jba.
+ 	if (!TheAI->pathfinder()->clientSafeQuickDoesPathExist(dozer->getAI()->getLocomotorSet(),
+ 		dozer->getPosition(), &pos)) {
+-		AsciiString bldgName = bldgPlan->getName();
+-		bldgName.concat(" - Dozer unable to reach building.  Teleporting.");
+-		TheScriptEngine->AppendDebugMessage(bldgName, false);
+-		dozer->setPosition(&pos);
++		// Contra SX (AI fair play): do not teleport unreachable dozers to the build site.
++		return nullptr;
+ 	}
+ 
+ 	Object *bldg = TheBuildAssistant->buildObjectNow( dozer,
+@@ -706,6 +778,7 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::processBaseBuilding()
  {
@@ -11749,7 +11813,7 @@ index 04a9b31..b93ddd3 100644
  	//
  	// Refresh base buildings. Scan through list, if a building is missing,
  	// rebuild it, unless it's rebuild count is zero.
-@@ -811,6 +886,11 @@ void AIPlayer::processBaseBuilding()
+@@ -811,6 +884,11 @@ void AIPlayer::processBaseBuilding()
  						// only build one building per delay loop
  						break;
  					}
@@ -11761,7 +11825,7 @@ index 04a9b31..b93ddd3 100644
  
  #else
  					// force delay between rebuilds
-@@ -892,6 +972,7 @@ void AIPlayer::aiPreTeamDestroy( const Team *deletedTeam )
+@@ -892,6 +970,7 @@ void AIPlayer::aiPreTeamDestroy( const Team *deletedTeam )
  //-------------------------------------------------------------------------------------------------
  void AIPlayer::guardSupplyCenter( Team *team, Int minSupplies )
  {
@@ -11769,7 +11833,7 @@ index 04a9b31..b93ddd3 100644
  	m_supplySourceAttackCheckFrame = 0; // force check.
  	Object *warehouse = nullptr;
  	if (isSupplySourceAttacked()) {
-@@ -935,6 +1016,7 @@ void AIPlayer::guardSupplyCenter( Team *team, Int minSupplies )
+@@ -935,6 +1014,7 @@ void AIPlayer::guardSupplyCenter( Team *team, Int minSupplies )
  //-------------------------------------------------------------------------------------------------
  Bool AIPlayer::isSupplySourceAttacked()
  {
@@ -11777,7 +11841,7 @@ index 04a9b31..b93ddd3 100644
  	// TheSuperHackers @bugfix WebbontheWeb 27/09/2026 No longer scans for supply source attacks for just the last 10 frames.
  	// A prior EA comment indicated that the intent was to look for 10 seconds into the attack history.
  	const Int RefreshRate = 10;
-@@ -1011,6 +1093,7 @@ Bool AIPlayer::isSupplySourceSafe( Int minSupplies )
+@@ -1011,6 +1091,7 @@ Bool AIPlayer::isSupplySourceSafe( Int minSupplies )
  //-------------------------------------------------------------------------------------------------
  Bool AIPlayer::isLocationSafe(const Coord3D *pos, const ThingTemplate *tthing )
  {
@@ -11785,7 +11849,7 @@ index 04a9b31..b93ddd3 100644
  	if (tthing == nullptr) return 0;
  
  	// See if we have enemies.
-@@ -1173,6 +1256,7 @@ void AIPlayer::onUnitProduced( Object *factory, Object *unit )
+@@ -1173,6 +1254,7 @@ void AIPlayer::onUnitProduced( Object *factory, Object *unit )
   */
  Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
  {
@@ -11793,7 +11857,7 @@ index 04a9b31..b93ddd3 100644
  
    Bool success = FALSE;
  
-@@ -1326,6 +1410,7 @@ Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord
+@@ -1326,6 +1408,7 @@ Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord
   */
  Int AIPlayer::getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real radius, Bool includeMilitaryUnits )
  {
@@ -11801,7 +11865,7 @@ index 04a9b31..b93ddd3 100644
  	if (radius < 4*PATHFIND_CELL_SIZE_F)
  	{
  		radius = 4*PATHFIND_CELL_SIZE_F;
-@@ -1417,6 +1502,7 @@ Int AIPlayer::getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real rad
+@@ -1417,6 +1500,7 @@ Int AIPlayer::getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real rad
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamName)
  {
@@ -11809,7 +11873,7 @@ index 04a9b31..b93ddd3 100644
  	Object *factory = findFactory(order->m_thing, busyOK);
  	if( factory )
  	{
-@@ -1445,6 +1531,7 @@ Bool AIPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamNam
+@@ -1445,6 +1529,7 @@ Bool AIPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamNam
  // ------------------------------------------------------------------------------------------------
  Object *AIPlayer::findFactory(const ThingTemplate *thing, Bool busyOK)
  {
@@ -11817,7 +11881,7 @@ index 04a9b31..b93ddd3 100644
  	Object *busyFactory = nullptr; // We prefer a factory that isn't busy.
  	for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
  	{
-@@ -1494,13 +1581,17 @@ Bool AIPlayer::isPossibleToBuildTeam( TeamPrototype *proto, Bool requireIdleFact
+@@ -1494,13 +1579,17 @@ Bool AIPlayer::isPossibleToBuildTeam( TeamPrototype *proto, Bool requireIdleFact
  		const ThingTemplate *thing = TheThingFactory->findTemplate( unitInfo[i].unitThingName );
  		if (thing) {
  			Int thingCost = thing->calcCostToBuild(m_player);
@@ -11839,7 +11903,7 @@ index 04a9b31..b93ddd3 100644
  			}
  			cost += thingCost * ((unitInfo[i].maxUnits+unitInfo[i].minUnits)/2.0f);
  		}
-@@ -1570,6 +1661,7 @@ Bool AIPlayer::isAGoodIdeaToBuildTeam( TeamPrototype *proto )
+@@ -1570,6 +1659,7 @@ Bool AIPlayer::isAGoodIdeaToBuildTeam( TeamPrototype *proto )
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::selectTeamToReinforce( Int minPriority )
  {
@@ -11847,7 +11911,7 @@ index 04a9b31..b93ddd3 100644
  	// Find a high production priority team that needs reinforcements.
  	Player::PlayerTeamList::const_iterator t;
  	Team *curTeam = nullptr;
-@@ -1687,6 +1779,7 @@ Bool AIPlayer::selectTeamToReinforce( Int minPriority )
+@@ -1687,6 +1777,7 @@ Bool AIPlayer::selectTeamToReinforce( Int minPriority )
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::selectTeamToBuild()
  {
@@ -11855,7 +11919,7 @@ index 04a9b31..b93ddd3 100644
  
  	// find the highest priority of all teams
  	Player::PlayerTeamList::const_iterator t;
-@@ -1785,6 +1878,7 @@ void AIPlayer::buildSpecificAIBuilding(const AsciiString &thingName)
+@@ -1785,6 +1876,7 @@ void AIPlayer::buildSpecificAIBuilding(const AsciiString &thingName)
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildUpgrade(const AsciiString &upgrade)
  {
@@ -11863,7 +11927,7 @@ index 04a9b31..b93ddd3 100644
  	const UpgradeTemplate *curUpgrade = TheUpgradeCenter->findUpgrade(upgrade);
  	if (curUpgrade==nullptr) {
  		AsciiString msg = "Upgrade ";
-@@ -1882,6 +1976,7 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
+@@ -1882,6 +1974,7 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
  {
@@ -11871,7 +11935,7 @@ index 04a9b31..b93ddd3 100644
  	const ThingTemplate* tTemplate = TheThingFactory->findTemplate(thingName);
  	if (!tTemplate)
  	{
-@@ -2012,6 +2107,7 @@ void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
+@@ -2012,6 +2105,7 @@ void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constructTemplate, Coord3D *location )
  {
@@ -11879,7 +11943,7 @@ index 04a9b31..b93ddd3 100644
  	if( !constructTemplate || !location )
  	{
  		return FALSE;
-@@ -2116,6 +2212,7 @@ Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constru
+@@ -2116,6 +2210,7 @@ Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constru
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildSpecificBuildingNearestTeam( const AsciiString &thingName, const Team *team )
  {
@@ -11887,7 +11951,7 @@ index 04a9b31..b93ddd3 100644
  	const ThingTemplate *tTemplate = TheThingFactory->findTemplate( thingName );
  
  	if( !tTemplate || !team )
-@@ -2219,6 +2316,7 @@ void AIPlayer::buildSpecificBuildingNearestTeam( const AsciiString &thingName, c
+@@ -2219,6 +2314,7 @@ void AIPlayer::buildSpecificBuildingNearestTeam( const AsciiString &thingName, c
  // ------------------------------------------------------------------------------------------------
  Object *AIPlayer::findSupplyCenter(Int minimumCash)
  {
@@ -11895,7 +11959,7 @@ index 04a9b31..b93ddd3 100644
  	Object *bestSupplyWarehouse = nullptr;
  	Real bestDistSqr = 0;
  	Object *obj;
-@@ -2359,6 +2457,7 @@ void AIPlayer::selectSkillset(Int skillset)
+@@ -2359,6 +2455,7 @@ void AIPlayer::selectSkillset(Int skillset)
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::updateBridgeRepair()
  {
@@ -11903,7 +11967,7 @@ index 04a9b31..b93ddd3 100644
  	if (m_structuresInQueue == 0) return;
  	// Check once a second.
  	m_bridgeTimer--;
-@@ -2452,6 +2551,7 @@ void AIPlayer::updateBridgeRepair()
+@@ -2452,6 +2549,7 @@ void AIPlayer::updateBridgeRepair()
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild)
  {
@@ -11911,7 +11975,7 @@ index 04a9b31..b93ddd3 100644
  	//
  	// Create "Team in queue" based on team population
  	//
-@@ -2579,6 +2679,7 @@ void AIPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild
+@@ -2579,6 +2677,7 @@ void AIPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::recruitSpecificAITeam(TeamPrototype *teamProto, Real recruitRadius)
  {
@@ -11919,7 +11983,7 @@ index 04a9b31..b93ddd3 100644
  	if (recruitRadius < 1) recruitRadius = 99999.0f;
  	//
  	// Create "Team in queue" based on team population
-@@ -2693,6 +2794,7 @@ void AIPlayer::processTeamBuilding()
+@@ -2693,6 +2792,7 @@ void AIPlayer::processTeamBuilding()
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::queueUnits()
  {
@@ -11927,7 +11991,7 @@ index 04a9b31..b93ddd3 100644
  
  	queueSupplyTruck();
  
-@@ -2762,6 +2864,7 @@ void AIPlayer::queueUnits()
+@@ -2762,6 +2862,7 @@ void AIPlayer::queueUnits()
   */
  void AIPlayer::doBaseBuilding()
  {
@@ -11935,7 +11999,7 @@ index 04a9b31..b93ddd3 100644
  	if (m_player->getCanBuildBase()) {
  		// See if we are ready to start trying a structure.
  		if (!m_readyToBuildStructure) {
-@@ -2793,6 +2896,7 @@ void AIPlayer::doBaseBuilding()
+@@ -2793,6 +2894,7 @@ void AIPlayer::doBaseBuilding()
   */
  void AIPlayer::checkReadyTeams()
  {
@@ -11943,7 +12007,7 @@ index 04a9b31..b93ddd3 100644
  	// See if any ready teams are gathered at their rally point
  	{
  		// needed to scope iter.  silly ms c++.
-@@ -2875,6 +2979,7 @@ void AIPlayer::checkReadyTeams()
+@@ -2875,6 +2977,7 @@ void AIPlayer::checkReadyTeams()
   */
  void AIPlayer::checkQueuedTeams()
  {
@@ -11951,7 +12015,7 @@ index 04a9b31..b93ddd3 100644
  	// See if any teams are expired.
  	{
  		// needed to scope iter.  silly ms c++.
-@@ -2944,6 +3049,7 @@ void AIPlayer::checkQueuedTeams()
+@@ -2944,6 +3047,7 @@ void AIPlayer::checkQueuedTeams()
   */
  void AIPlayer::doTeamBuilding()
  {
@@ -11959,7 +12023,7 @@ index 04a9b31..b93ddd3 100644
  	// See if any teams are expired.
  	if (m_player->getCanBuildUnits()) {
  		// See if we are ready to start trying a team.
-@@ -2975,6 +3081,7 @@ void AIPlayer::doTeamBuilding()
+@@ -2975,6 +3079,7 @@ void AIPlayer::doTeamBuilding()
   */
  void AIPlayer::doUpgradesAndSkills()
  {
@@ -11967,7 +12031,7 @@ index 04a9b31..b93ddd3 100644
  	if (TheGameLogic->getFrame() < 2) {
  		// can't do updates on the first few frames
  		return;
-@@ -3118,6 +3225,7 @@ void AIPlayer::newMap()
+@@ -3118,6 +3223,7 @@ void AIPlayer::newMap()
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::computeCenterAndRadiusOfBase(Coord3D *center, Real *radius)
  {
@@ -11975,7 +12039,7 @@ index 04a9b31..b93ddd3 100644
  	//
  	BuildListInfo *info;
  	Coord2D totalPos;
-@@ -3198,6 +3306,10 @@ void AIPlayer::queueDozer()
+@@ -3198,6 +3304,10 @@ void AIPlayer::queueDozer()
  {
  
  	if (dozerInQueue()) return;
@@ -11986,7 +12050,7 @@ index 04a9b31..b93ddd3 100644
  	// Find a factory that can build a dozer.
  
  	Bool canBuildUnits = m_player->getCanBuildUnits();
-@@ -3228,6 +3340,7 @@ void AIPlayer::queueDozer()
+@@ -3228,6 +3338,7 @@ void AIPlayer::queueDozer()
  				AsciiString teamName = "DOZER - building one at the ";
  				teamName.concat(factory->getTemplate()->getName());
  				TheScriptEngine->AppendDebugMessage(teamName, false);
@@ -11994,7 +12058,7 @@ index 04a9b31..b93ddd3 100644
  				m_teamDelay = 0;
  				startTraining( order, team->m_priorityBuild, team->m_team->getName());
  				break;
-@@ -3255,6 +3368,7 @@ enum GameDifficulty AIPlayer::getAIDifficulty() const
+@@ -3255,6 +3366,7 @@ enum GameDifficulty AIPlayer::getAIDifficulty() const
   */
  Object * AIPlayer::findDozer( const Coord3D *pos )
  {
@@ -12003,10 +12067,10 @@ index 04a9b31..b93ddd3 100644
  	Object *obj;
  	Object *dozer = nullptr;
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp
-index b68b1df..a562a5f 100644
+index b68b1df..65fcf23 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp
 +++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp
-@@ -1,1237 +1,1390 @@
+@@ -1,1237 +1,2181 @@
 -/*
 -**	Command & Conquer Generals Zero Hour(tm)
 -**	Copyright 2025 Electronic Arts Inc.
@@ -13294,6 +13358,10 @@ index b68b1df..a562a5f 100644
 +#include "GameLogic/AI.h"
 +#include "GameLogic/AIPathfind.h"
 +#include "GameLogic/TerrainLogic.h"
++#include "Common/RandomValue.h"
++#include "Common/Energy.h"
++#include "GameLogic/Weapon.h"
++#include "GameLogic/Module/BodyModule.h"
 +#include "GameLogic/Module/AIUpdate.h"
 +#include "GameLogic/Module/DozerAIUpdate.h"
 +#include "GameLogic/Module/RebuildHoleBehavior.h"
@@ -13322,9 +13390,18 @@ index b68b1df..a562a5f 100644
 +m_curRightFlankLeftDefenseAngle(0),
 +m_curRightFlankRightDefenseAngle(0),
 +m_frameToCheckEnemy(0),
-+m_currentEnemy(nullptr)
++m_currentEnemy(nullptr),
++m_frameToCheckBuildings(0),
++m_frameToCheckArmy(0),
++m_frameNextAllyHelp(0),
++m_frameNextBuilderEscape(0),
++m_frameNextAllyCash(0)
 +
 +{
++	for (Int i = 0; i < MAX_THREATENED_BUILDINGS; ++i) {
++		m_threatenedBuildings[i].id = INVALID_ID;
++		m_threatenedBuildings[i].reactFrame = 0;
++	}
 +	m_frameLastBuildingBuilt = TheGameLogic->getFrame();
 +	p->setCanBuildUnits(true); // turn on ai production by default.
 +}
@@ -14289,6 +14366,665 @@ index b68b1df..a562a5f 100644
 +void AISkirmishPlayer::update()
 +{
 +	AIPlayer::update();
++	updateBuildingSurvival();
++	updateArmyAndCoop();
++}
++
++//----------------------------------------------------------------------------------------------------------
++// Contra SX (AI items 24-25 + human factor):
++// Periodically inspect our own structures taking damage.
++// - Under construction & threatened: after a difficulty-scaled human reaction delay (1.5-7.5 s) and with
++//   +-30% threat estimation noise, cancel construction (fair refund, frees the dozer) if overwhelmed.
++// - Completed & critical (<25% HP, <18% for Command Center): after human reaction delay, sell via
++//   TheBuildAssistant->sellObject if enemies nearby outweigh defenders (normal sell countdown - fair).
++// - Moderately damaged (25%-75% HP) without overwhelming threat: queue for repair.
++//----------------------------------------------------------------------------------------------------------
++namespace
++{
++	struct CsxBuildingScan
++	{
++		enum { MAX_SCAN = 64 };
++		ObjectID structures[MAX_SCAN];
++		Int structureCount;
++		Int totalStructures;
++		Int builderCount;
++	};
++
++	static void csxCollectBuildings( Object *obj, void *userData )
++	{
++		if (obj == nullptr || obj->isDestroyed() || obj->isEffectivelyDead())
++			return;
++		CsxBuildingScan *scan = (CsxBuildingScan *)userData;
++		if (obj->isKindOf(KINDOF_DOZER)) {
++			scan->builderCount++;
++			return;
++		}
++		if (!obj->isKindOf(KINDOF_STRUCTURE))
++			return;
++		if (obj->testStatus(OBJECT_STATUS_SOLD) || obj->testStatus(OBJECT_STATUS_RECONSTRUCTING))
++			return;
++		if (obj->isKindOf(KINDOF_REBUILD_HOLE) || obj->isKindOf(KINDOF_BRIDGE) || obj->isKindOf(KINDOF_TECH_BUILDING))
++			return;
++		scan->totalStructures++;
++		if (scan->structureCount < CsxBuildingScan::MAX_SCAN)
++			scan->structures[scan->structureCount++] = obj->getID();
++	}
++}
++
++void AISkirmishPlayer::updateBuildingSurvival()
++{
++	if (m_player == nullptr)
++		return;
++	const UnsignedInt now = TheGameLogic->getFrame();
++	if (m_frameToCheckBuildings == 0) {
++		// Stagger across players so bots don't all scan on the same frame
++		m_frameToCheckBuildings = now + LOGICFRAMES_PER_SECOND + (UnsignedInt)(m_player->getPlayerIndex() * 3);
++		return;
++	}
++	if (now < m_frameToCheckBuildings)
++		return;
++	m_frameToCheckBuildings = now + LOGICFRAMES_PER_SECOND;
++
++	// Prune dead / sold / healed entries from our threatened tracker
++	for (Int i = 0; i < MAX_THREATENED_BUILDINGS; ++i) {
++		if (m_threatenedBuildings[i].id == INVALID_ID)
++			continue;
++		Object *b = TheGameLogic->findObjectByID(m_threatenedBuildings[i].id);
++		if (b == nullptr || b->isDestroyed() || b->isEffectivelyDead() ||
++			b->getControllingPlayer() != m_player || b->testStatus(OBJECT_STATUS_SOLD)) {
++			m_threatenedBuildings[i].id = INVALID_ID;
++			m_threatenedBuildings[i].reactFrame = 0;
++		}
++	}
++
++	CsxBuildingScan scan;
++	scan.structureCount = 0;
++	scan.totalStructures = 0;
++	scan.builderCount = 0;
++	m_player->iterateObjects(csxCollectBuildings, &scan);
++
++	const UnsignedInt recentWindow = 4 * LOGICFRAMES_PER_SECOND;
++	const Int playerIdx = m_player->getPlayerIndex();
++
++	for (Int s = 0; s < scan.structureCount; ++s) {
++		Object *bldg = TheGameLogic->findObjectByID(scan.structures[s]);
++		if (bldg == nullptr || bldg->isDestroyed() || bldg->isEffectivelyDead() || bldg->testStatus(OBJECT_STATUS_SOLD))
++			continue;
++		BodyModuleInterface *body = bldg->getBodyModule();
++		if (body == nullptr)
++			continue;
++		const Real maxHp = body->getMaxHealth();
++		if (maxHp <= 0.0f)
++			continue;
++		const Real hpRatio = body->getHealth() / maxHp;
++		if (hpRatio >= 0.80f)
++			continue;
++
++		const UnsignedInt *lastDmg = body->getLastDamageTimestamp();
++		const Bool recentlyHit = (lastDmg != nullptr && now >= *lastDmg && (now - *lastDmg) <= recentWindow);
++		const Bool underConstruction = bldg->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION);
++		const Bool isCC = bldg->isKindOf(KINDOF_COMMANDCENTER);
++		const UnsignedInt cost = bldg->getTemplate()->calcCostToBuild(m_player);
++
++		// Moderate damage on a completed building -> queue repair (if not critically dying)
++		if (!underConstruction && hpRatio < 0.75f && hpRatio >= 0.25f) {
++			repairStructure(bldg->getID());
++			continue;
++		}
++
++		if (!recentlyHit || cost == 0)
++			continue;
++
++		const Bool dangerThreshold = underConstruction ? (hpRatio < 0.70f)
++			: (isCC ? (hpRatio < 0.18f && (scan.totalStructures > 1 || scan.builderCount > 0)) : (hpRatio < 0.25f));
++		if (!dangerThreshold)
++			continue;
++
++		// Check if we already noticed this threatened building, or schedule a human reaction delay
++		Int slot = -1;
++		Int freeSlot = -1;
++		for (Int i = 0; i < MAX_THREATENED_BUILDINGS; ++i) {
++			if (m_threatenedBuildings[i].id == bldg->getID()) {
++				slot = i;
++				break;
++			}
++			if (freeSlot < 0 && m_threatenedBuildings[i].id == INVALID_ID)
++				freeSlot = i;
++		}
++
++		if (slot < 0) {
++			if (freeSlot < 0)
++				continue;
++			Int minDelay = 75, maxDelay = 165; // Normal: 2.5-5.5 s
++			if (m_difficulty == DIFFICULTY_EASY) {
++				minDelay = 120; maxDelay = 225; // Easy: 4.0-7.5 s
++			} else if (m_difficulty == DIFFICULTY_HARD) {
++				minDelay = 45; maxDelay = 105; // Hard/Brutal: 1.5-3.5 s
++			}
++			m_threatenedBuildings[freeSlot].id = bldg->getID();
++			m_threatenedBuildings[freeSlot].reactFrame = now + (UnsignedInt)GameLogicRandomValue(minDelay, maxDelay);
++			continue;
++		}
++
++		if (now < m_threatenedBuildings[slot].reactFrame)
++			continue;
++
++		// Evaluate visible local enemy force vs friendly defenders with human +-30% estimation noise
++		Int enemyPower = 0;
++		Int friendlyPower = 0;
++		SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(bldg->getPosition(), 260.0f, FROM_CENTER_2D, nullptr);
++		if (iter) {
++			MemoryPoolObjectHolder hold(iter);
++			for (Object *other = iter->first(); other; other = iter->next()) {
++				if (other == bldg || other->isDestroyed() || other->isEffectivelyDead())
++					continue;
++				if (!other->isKindOf(KINDOF_CAN_ATTACK) || other->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))
++					continue;
++				const Relationship rel = m_player->getRelationship(other->getTeam());
++				if (rel == ENEMIES) {
++					// Fair fog-of-war: only count enemies this bot actually sees
++					if (other->getShroudedStatus(playerIdx) != OBJECTSHROUD_CLEAR)
++						continue;
++					enemyPower += other->isKindOf(KINDOF_VEHICLE) || other->isKindOf(KINDOF_AIRCRAFT) ? 3 : 1;
++				} else if (rel == ALLIES) {
++					friendlyPower += other->isKindOf(KINDOF_VEHICLE) || other->isKindOf(KINDOF_STRUCTURE) ? 3 : 1;
++				}
++			}
++		}
++
++		const Real noise = GameLogicRandomValueReal(0.70f, 1.30f);
++		const Bool overwhelmed = (enemyPower > 0) && ((Real)enemyPower * noise > (Real)friendlyPower * 1.1f);
++
++		if (underConstruction) {
++			if (overwhelmed || hpRatio < 0.35f) {
++				// Fair cancel-construction: same refund & destroy as GameLogic::onCancelConstruction
++				if (!bldg->testStatus(OBJECT_STATUS_RECONSTRUCTING)) {
++					m_player->getMoney()->deposit(cost, TRUE, FALSE);
++				}
++				bldg->kill();
++				m_threatenedBuildings[slot].id = INVALID_ID;
++				m_threatenedBuildings[slot].reactFrame = 0;
++			} else {
++				// Re-check later if still threatened
++				m_threatenedBuildings[slot].reactFrame = now + 2 * LOGICFRAMES_PER_SECOND;
++			}
++		} else {
++			if (overwhelmed || hpRatio < 0.14f) {
++				TheBuildAssistant->sellObject(bldg);
++				m_threatenedBuildings[slot].id = INVALID_ID;
++				m_threatenedBuildings[slot].reactFrame = 0;
++			} else {
++				repairStructure(bldg->getID());
++				m_threatenedBuildings[slot].reactFrame = now + 2 * LOGICFRAMES_PER_SECOND;
++			}
++		}
++	}
++}
++
++//----------------------------------------------------------------------------------------------------------
++// Contra SX (AI items 6, 21, 35, 44):
++// - Disperse tightly clumped idle combat units around the base perimeter (reduces superweapon wipeouts).
++// - Push surplus idle ground combat units above a reserve cap into fair fog-of-war attacks/scouting.
++// - Help allied human players whose base structures are actively under attack.
++// - Evacuate a threatened last builder (dozer/worker) to a far safe map corner when base is collapsing.
++//----------------------------------------------------------------------------------------------------------
++namespace
++{
++	struct CsxArmyScan
++	{
++		enum { MAX_UNITS = 96, MAX_BUILDERS = 8, MAX_VETS = 12 };
++		ObjectID idleBaseUnits[MAX_UNITS];
++		Int idleBaseCount;
++		ObjectID builders[MAX_BUILDERS];
++		Int builderCount;
++		ObjectID injuredVets[MAX_VETS];
++		Int injuredVetCount;
++		Int totalStructures;
++		Int productionStructures;
++		Bool hasWarFactory;
++		Coord3D warFactoryPos;
++		Coord3D baseCenter;
++		Real baseRangeSqr;
++		Real safeHomeSqr;
++		UnsignedInt now;
++	};
++
++	static void csxCollectArmyAndBase( Object *obj, void *userData )
++	{
++		if (obj == nullptr || obj->isDestroyed() || obj->isEffectivelyDead())
++			return;
++		CsxArmyScan *scan = (CsxArmyScan *)userData;
++		if (obj->isKindOf(KINDOF_STRUCTURE)) {
++			if (!obj->testStatus(OBJECT_STATUS_SOLD) && !obj->isKindOf(KINDOF_REBUILD_HOLE) && !obj->isKindOf(KINDOF_BRIDGE)) {
++				scan->totalStructures++;
++				if (obj->isKindOf(KINDOF_COMMANDCENTER) || obj->isKindOf(KINDOF_FS_FACTORY) ||
++					obj->isKindOf(KINDOF_FS_WARFACTORY) || obj->isKindOf(KINDOF_FS_BARRACKS)) {
++					scan->productionStructures++;
++				}
++				if (!scan->hasWarFactory && obj->isKindOf(KINDOF_FS_WARFACTORY) &&
++					!obj->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION)) {
++					scan->hasWarFactory = true;
++					scan->warFactoryPos = *obj->getPosition();
++				}
++			}
++			return;
++		}
++		if (obj->isContained())
++			return;
++		if (obj->isKindOf(KINDOF_DOZER)) {
++			if (scan->builderCount < CsxArmyScan::MAX_BUILDERS)
++				scan->builders[scan->builderCount++] = obj->getID();
++			return;
++		}
++		if (obj->isKindOf(KINDOF_HARVESTER) || obj->isKindOf(KINDOF_AIRCRAFT) || !obj->isKindOf(KINDOF_CAN_ATTACK))
++			return;
++
++		const Coord3D *p = obj->getPosition();
++		const Real dx = p->x - scan->baseCenter.x;
++		const Real dy = p->y - scan->baseCenter.y;
++		const Real d2 = dx * dx + dy * dy;
++
++		// Contra SX (item 13): spot heavily damaged veteran vehicles outside base so they can retreat to repair
++		if (obj->isKindOf(KINDOF_VEHICLE) && obj->getVeterancyLevel() >= LEVEL_VETERAN && d2 > scan->safeHomeSqr) {
++			BodyModuleInterface *body = obj->getBodyModule();
++			if (body && body->getMaxHealth() > 0.0f && (body->getHealth() / body->getMaxHealth()) < 0.40f) {
++				const UnsignedInt *lastDmg = body->getLastDamageTimestamp();
++				if (lastDmg && scan->now >= *lastDmg && (scan->now - *lastDmg) <= 6 * LOGICFRAMES_PER_SECOND) {
++					if (scan->injuredVetCount < CsxArmyScan::MAX_VETS)
++						scan->injuredVets[scan->injuredVetCount++] = obj->getID();
++				}
++			}
++		}
++
++		AIUpdateInterface *ai = obj->getAI();
++		if (ai == nullptr || !ai->isIdle())
++			return;
++		if (d2 <= scan->baseRangeSqr) {
++			if (scan->idleBaseCount < CsxArmyScan::MAX_UNITS)
++				scan->idleBaseUnits[scan->idleBaseCount++] = obj->getID();
++		}
++	}
++
++	struct CsxAllyThreatScan
++	{
++		Player *botPlayer;
++		Int botPlayerIdx;
++		UnsignedInt now;
++		UnsignedInt recentWindow;
++		Bool found;
++		Coord3D threatPos;
++	};
++
++	static void csxFindAttackedAllyStructure( Object *obj, void *userData )
++	{
++		CsxAllyThreatScan *scan = (CsxAllyThreatScan *)userData;
++		if (scan->found || obj == nullptr || obj->isDestroyed() || obj->isEffectivelyDead())
++			return;
++		if (!obj->isKindOf(KINDOF_STRUCTURE) || obj->isKindOf(KINDOF_BRIDGE) || obj->isKindOf(KINDOF_REBUILD_HOLE))
++			return;
++		BodyModuleInterface *body = obj->getBodyModule();
++		if (body == nullptr)
++			return;
++		const UnsignedInt *lastDmg = body->getLastDamageTimestamp();
++		if (lastDmg == nullptr || scan->now < *lastDmg || (scan->now - *lastDmg) > scan->recentWindow)
++			return;
++		// Verify there is an actual visible enemy attacker nearby
++		SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(obj->getPosition(), 280.0f, FROM_CENTER_2D, nullptr);
++		if (iter == nullptr)
++			return;
++		MemoryPoolObjectHolder hold(iter);
++		for (Object *other = iter->first(); other; other = iter->next()) {
++			if (other->isDestroyed() || other->isEffectivelyDead() || !other->isKindOf(KINDOF_CAN_ATTACK))
++				continue;
++			if (scan->botPlayer->getRelationship(other->getTeam()) != ENEMIES)
++				continue;
++			if (other->getShroudedStatus(scan->botPlayerIdx) != OBJECTSHROUD_CLEAR)
++				continue;
++			scan->found = true;
++			scan->threatPos = *other->getPosition();
++			break;
++		}
++	}
++}
++
++void AISkirmishPlayer::updateArmyAndCoop()
++{
++	if (m_player == nullptr || !m_baseCenterSet)
++		return;
++	const UnsignedInt now = TheGameLogic->getFrame();
++	if (m_frameToCheckArmy == 0) {
++		m_frameToCheckArmy = now + 4 * LOGICFRAMES_PER_SECOND + (UnsignedInt)(m_player->getPlayerIndex() * 11);
++		return;
++	}
++	if (now < m_frameToCheckArmy)
++		return;
++	m_frameToCheckArmy = now + 4 * LOGICFRAMES_PER_SECOND;
++
++	Region3D mapExtent;
++	TheTerrainLogic->getExtent(&mapExtent);
++	const Real margin = 120.0f;
++	const Real minX = mapExtent.lo.x + margin;
++	const Real maxX = (mapExtent.hi.x - margin > minX) ? (mapExtent.hi.x - margin) : minX;
++	const Real minY = mapExtent.lo.y + margin;
++	const Real maxY = (mapExtent.hi.y - margin > minY) ? (mapExtent.hi.y - margin) : minY;
++
++	const Real baseR = (m_baseRadius > 240.0f) ? m_baseRadius : 240.0f;
++	const Real scanR = baseR + 200.0f;
++
++	CsxArmyScan scan;
++	scan.idleBaseCount = 0;
++	scan.builderCount = 0;
++	scan.injuredVetCount = 0;
++	scan.totalStructures = 0;
++	scan.productionStructures = 0;
++	scan.hasWarFactory = false;
++	scan.warFactoryPos = m_baseCenter;
++	scan.baseCenter = m_baseCenter;
++	scan.baseRangeSqr = scanR * scanR;
++	scan.safeHomeSqr = (baseR * 0.85f) * (baseR * 0.85f);
++	scan.now = now;
++	m_player->iterateObjects(csxCollectArmyAndBase, &scan);
++
++	const Int playerIdx = m_player->getPlayerIndex();
++
++	// --- Item 6A: Preserve veteran vehicles (retreat heavily damaged veterans back to war factory / base) ---
++	if (scan.injuredVetCount > 0) {
++		Coord3D homePos = scan.hasWarFactory ? scan.warFactoryPos : m_baseCenter;
++		homePos.z = TheTerrainLogic->getGroundHeight(homePos.x, homePos.y);
++		Int retreated = 0;
++		for (Int v = 0; v < scan.injuredVetCount && retreated < 2; ++v) {
++			Object *vet = TheGameLogic->findObjectByID(scan.injuredVets[v]);
++			if (vet == nullptr || vet->isDestroyed() || vet->isEffectivelyDead() || vet->getAI() == nullptr)
++				continue;
++			if (TheAI->pathfinder()->clientSafeQuickDoesPathExist(vet->getAI()->getLocomotorSet(), vet->getPosition(), &homePos)) {
++				vet->getAI()->aiMoveToPosition(&homePos, CMD_FROM_AI);
++				retreated++;
++			}
++		}
++	}
++
++	// --- Item 6B: Share surplus money with a struggling human ally (fair zero-sum transfer) ---
++	if (now >= m_frameNextAllyCash && ThePlayerList && m_player->getMoney() && m_player->getMoney()->countMoney() >= 6500) {
++		const Int numPlayers = ThePlayerList->getPlayerCount();
++		for (Int p = 0; p < numPlayers; ++p) {
++			Player *ally = ThePlayerList->getNthPlayer(p);
++			if (ally == nullptr || ally == m_player || ally->getPlayerType() != PLAYER_HUMAN)
++				continue;
++			if (m_player->getRelationship(ally->getDefaultTeam()) != ALLIES)
++				continue;
++			if (ally->getMoney() && ally->getMoney()->countMoney() < 1500) {
++				const UnsignedInt gift = (m_player->getMoney()->countMoney() >= 10000) ? 1500 : 1000;
++				const UnsignedInt sent = m_player->getMoney()->withdraw(gift, FALSE);
++				if (sent > 0) {
++					ally->getMoney()->deposit(sent, TRUE, FALSE);
++				}
++				m_frameNextAllyCash = now + 45 * LOGICFRAMES_PER_SECOND;
++				break;
++			}
++		}
++	}
++
++	// --- Item 4B: Last-builder survival escape when base is collapsing ---
++	if (now >= m_frameNextBuilderEscape && scan.builderCount > 0 &&
++		(scan.totalStructures <= 1 || (scan.productionStructures == 0 && scan.totalStructures <= 2))) {
++		for (Int b = 0; b < scan.builderCount; ++b) {
++			Object *dozer = TheGameLogic->findObjectByID(scan.builders[b]);
++			if (dozer == nullptr || dozer->isDestroyed() || dozer->isEffectivelyDead())
++				continue;
++			AIUpdateInterface *ai = dozer->getAI();
++			if (ai == nullptr)
++				continue;
++			// Check if visible enemies are threatening this builder
++			Bool threatened = false;
++			Coord3D enemyPos = m_baseCenter;
++			SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(dozer->getPosition(), 320.0f, FROM_CENTER_2D, nullptr);
++			if (iter) {
++				MemoryPoolObjectHolder hold(iter);
++				for (Object *other = iter->first(); other; other = iter->next()) {
++					if (other->isDestroyed() || other->isEffectivelyDead() || !other->isKindOf(KINDOF_CAN_ATTACK))
++						continue;
++					if (m_player->getRelationship(other->getTeam()) == ENEMIES &&
++						other->getShroudedStatus(playerIdx) == OBJECTSHROUD_CLEAR) {
++						threatened = true;
++						enemyPos = *other->getPosition();
++						break;
++					}
++				}
++			}
++			if (!threatened)
++				continue;
++
++			// Pick the map corner farthest from the enemy and our doomed base
++			const Real cornerInset = 180.0f;
++			const Real cMinX = mapExtent.lo.x + cornerInset;
++			const Real cMaxX = (mapExtent.hi.x - cornerInset > cMinX) ? (mapExtent.hi.x - cornerInset) : cMinX;
++			const Real cMinY = mapExtent.lo.y + cornerInset;
++			const Real cMaxY = (mapExtent.hi.y - cornerInset > cMinY) ? (mapExtent.hi.y - cornerInset) : cMinY;
++			const Coord3D corners[4] = {
++				{ cMinX, cMinY, 0.0f }, { cMaxX, cMinY, 0.0f },
++				{ cMinX, cMaxY, 0.0f }, { cMaxX, cMaxY, 0.0f }
++			};
++			Int bestIdx = -1;
++			Real bestScore = -1.0f;
++			for (Int c = 0; c < 4; ++c) {
++				Coord3D cand = corners[c];
++				cand.z = TheTerrainLogic->getGroundHeight(cand.x, cand.y);
++				if (!TheAI->pathfinder()->clientSafeQuickDoesPathExist(ai->getLocomotorSet(), dozer->getPosition(), &cand))
++					continue;
++				const Real dxE = cand.x - enemyPos.x, dyE = cand.y - enemyPos.y;
++				const Real dxB = cand.x - m_baseCenter.x, dyB = cand.y - m_baseCenter.y;
++				const Real score = (dxE * dxE + dyE * dyE) + 0.5f * (dxB * dxB + dyB * dyB);
++				if (score > bestScore) {
++					bestScore = score;
++					bestIdx = c;
++				}
++			}
++			if (bestIdx >= 0) {
++				Coord3D dst = corners[bestIdx];
++				dst.z = TheTerrainLogic->getGroundHeight(dst.x, dst.y);
++				ai->aiMoveToPosition(&dst, CMD_FROM_AI);
++				m_frameNextBuilderEscape = now + 10 * LOGICFRAMES_PER_SECOND;
++			}
++		}
++	}
++
++	if (scan.idleBaseCount == 0)
++		return;
++
++	// Check whether our own base is currently under direct visible attack
++	Bool ownBaseUnderAttack = false;
++	{
++		SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(&m_baseCenter, baseR + 120.0f, FROM_CENTER_2D, nullptr);
++		if (iter) {
++			MemoryPoolObjectHolder hold(iter);
++			for (Object *other = iter->first(); other; other = iter->next()) {
++				if (other->isDestroyed() || other->isEffectivelyDead() || !other->isKindOf(KINDOF_CAN_ATTACK))
++					continue;
++				if (m_player->getRelationship(other->getTeam()) == ENEMIES &&
++					other->getShroudedStatus(playerIdx) == OBJECTSHROUD_CLEAR) {
++					ownBaseUnderAttack = true;
++					break;
++				}
++			}
++		}
++	}
++
++	// --- Item 4A: Help allied human player whose base is under attack ---
++	if (!ownBaseUnderAttack && now >= m_frameNextAllyHelp && scan.idleBaseCount >= 3 && ThePlayerList) {
++		CsxAllyThreatScan allyScan;
++		allyScan.botPlayer = m_player;
++		allyScan.botPlayerIdx = playerIdx;
++		allyScan.now = now;
++		allyScan.recentWindow = 5 * LOGICFRAMES_PER_SECOND;
++		allyScan.found = false;
++		allyScan.threatPos.zero();
++
++		const Int numPlayers = ThePlayerList->getPlayerCount();
++		for (Int p = 0; p < numPlayers && !allyScan.found; ++p) {
++			Player *ally = ThePlayerList->getNthPlayer(p);
++			if (ally == nullptr || ally == m_player || ally->getPlayerType() != PLAYER_HUMAN)
++				continue;
++			if (m_player->getRelationship(ally->getDefaultTeam()) != ALLIES)
++				continue;
++			ally->iterateObjects(csxFindAttackedAllyStructure, &allyScan);
++		}
++
++		if (allyScan.found) {
++			Int toSend = scan.idleBaseCount / 2;
++			if (toSend < 3) toSend = 3;
++			if (toSend > 8) toSend = 8;
++			if (toSend > scan.idleBaseCount) toSend = scan.idleBaseCount;
++			Int sent = 0;
++			for (Int i = 0; i < scan.idleBaseCount && sent < toSend; ++i) {
++				Object *u = TheGameLogic->findObjectByID(scan.idleBaseUnits[i]);
++				if (u == nullptr || u->getAI() == nullptr)
++					continue;
++				u->getAI()->aiAttackMoveToPosition(&allyScan.threatPos, NO_MAX_SHOTS_LIMIT, CMD_FROM_AI);
++				sent++;
++			}
++			m_frameNextAllyHelp = now + 15 * LOGICFRAMES_PER_SECOND;
++			return;
++		}
++	}
++
++	// --- Item 3B: Push surplus idle units above reserve cap into active combat/scouting ---
++	Int reserveCap = 10;
++	if (m_difficulty == DIFFICULTY_EASY) reserveCap = 14;
++	else if (m_difficulty == DIFFICULTY_HARD) reserveCap = 8;
++	reserveCap += GameLogicRandomValue(-1, 2);
++
++	if (!ownBaseUnderAttack && scan.idleBaseCount >= reserveCap + 4) {
++		Int squadSize = scan.idleBaseCount - reserveCap;
++		if (squadSize > 8) squadSize = 8;
++
++		// Fair target selection: prefer nearest visible enemy; otherwise attack-move toward a distant map point to scout & engage
++		Bool hasTarget = false;
++		Coord3D targetPos;
++		targetPos.zero();
++		Real bestDistSqr = 1e30f;
++
++		if (ThePlayerList) {
++			const Int numPlayers = ThePlayerList->getPlayerCount();
++			for (Int p = 0; p < numPlayers; ++p) {
++				Player *enemy = ThePlayerList->getNthPlayer(p);
++				if (enemy == nullptr || m_player->getRelationship(enemy->getDefaultTeam()) != ENEMIES)
++					continue;
++				// Check visible enemies using a lightweight partition scan around our base expanding outward
++				// (avoid iterating neutral/every object on the map)
++				struct VisibleEnemyFind {
++					Int idx;
++					Coord3D origin;
++					Bool found;
++					Real bestSqr;
++					Coord3D pos;
++				} ef = { playerIdx, m_baseCenter, hasTarget, bestDistSqr, targetPos };
++				enemy->iterateObjects([](Object *o, void *ud) {
++					if (o == nullptr || o->isDestroyed() || o->isEffectivelyDead())
++						return;
++					if (!o->isKindOf(KINDOF_STRUCTURE) && !o->isKindOf(KINDOF_CAN_ATTACK) && !o->isKindOf(KINDOF_HARVESTER))
++						return;
++					VisibleEnemyFind *f = (VisibleEnemyFind *)ud;
++					if (o->getShroudedStatus(f->idx) != OBJECTSHROUD_CLEAR)
++						return;
++					const Coord3D *op = o->getPosition();
++					const Real dx = op->x - f->origin.x, dy = op->y - f->origin.y;
++					const Real d2 = dx * dx + dy * dy;
++					if (d2 < f->bestSqr) {
++						f->bestSqr = d2;
++						f->pos = *op;
++						f->found = true;
++					}
++				}, &ef);
++				hasTarget = ef.found;
++				bestDistSqr = ef.bestSqr;
++				targetPos = ef.pos;
++			}
++		}
++
++		if (!hasTarget) {
++			// No visible enemy right now -> pick a distant point away from our base to scout/contest the map
++			for (Int tries = 0; tries < 6; ++tries) {
++				Coord3D cand;
++				cand.x = GameLogicRandomValueReal(minX, maxX);
++				cand.y = GameLogicRandomValueReal(minY, maxY);
++				cand.z = TheTerrainLogic->getGroundHeight(cand.x, cand.y);
++				const Real dx = cand.x - m_baseCenter.x, dy = cand.y - m_baseCenter.y;
++				if (dx * dx + dy * dy > baseR * baseR * 2.25f) {
++					targetPos = cand;
++					hasTarget = true;
++					break;
++				}
++			}
++		}
++
++		if (hasTarget) {
++			Int sent = 0;
++			for (Int i = 0; i < scan.idleBaseCount && sent < squadSize; ++i) {
++				Object *u = TheGameLogic->findObjectByID(scan.idleBaseUnits[i]);
++				if (u == nullptr || u->getAI() == nullptr)
++					continue;
++				if (!TheAI->pathfinder()->clientSafeQuickDoesPathExist(u->getAI()->getLocomotorSet(), u->getPosition(), &targetPos))
++					continue;
++				u->getAI()->aiAttackMoveToPosition(&targetPos, NO_MAX_SHOTS_LIMIT, CMD_FROM_AI);
++				sent++;
++			}
++			if (sent > 0)
++				return;
++		}
++	}
++
++	// --- Item 3A: Anti-clump dispersion around base perimeter ---
++	if (scan.idleBaseCount >= 6) {
++		// Find a tightly clumped group (>=5 idle units within 110 world units of one unit)
++		Int clumpAnchor = -1;
++		Int clumpMembers[16];
++		Int clumpCount = 0;
++		const Real clumpRadiusSqr = 110.0f * 110.0f;
++
++		for (Int i = 0; i < scan.idleBaseCount && clumpAnchor < 0; ++i) {
++			Object *a = TheGameLogic->findObjectByID(scan.idleBaseUnits[i]);
++			if (a == nullptr) continue;
++			const Coord3D *ap = a->getPosition();
++			clumpCount = 0;
++			for (Int j = 0; j < scan.idleBaseCount && clumpCount < 16; ++j) {
++				Object *b = TheGameLogic->findObjectByID(scan.idleBaseUnits[j]);
++				if (b == nullptr) continue;
++				const Coord3D *bp = b->getPosition();
++				const Real dx = bp->x - ap->x, dy = bp->y - ap->y;
++				if (dx * dx + dy * dy <= clumpRadiusSqr) {
++					clumpMembers[clumpCount++] = j;
++				}
++			}
++			if (clumpCount >= 5) {
++				clumpAnchor = i;
++			}
++		}
++
++		if (clumpAnchor >= 0) {
++			// Spread up to 4 units from the clump to 2-3 perimeter guard spots
++			Int moved = 0;
++			const Int toMove = (clumpCount - 2 < 4) ? (clumpCount - 2) : 4;
++			for (Int k = 0; k < clumpCount && moved < toMove; ++k) {
++				Object *u = TheGameLogic->findObjectByID(scan.idleBaseUnits[clumpMembers[k]]);
++				if (u == nullptr || u->getAI() == nullptr)
++					continue;
++				const Real angle = GameLogicRandomValueReal(0.0f, 6.2831853f);
++				const Real dist = GameLogicRandomValueReal(baseR * 0.70f, baseR * 1.15f);
++				Coord3D post;
++				post.x = m_baseCenter.x + WWMath::Cos(angle) * dist;
++				post.y = m_baseCenter.y + WWMath::Sin(angle) * dist;
++				if (post.x < minX) post.x = minX;
++				if (post.x > maxX) post.x = maxX;
++				if (post.y < minY) post.y = minY;
++				if (post.y > maxY) post.y = maxY;
++				post.z = TheTerrainLogic->getGroundHeight(post.x, post.y);
++				if (TheAI->pathfinder()->clientSafeQuickDoesPathExist(u->getAI()->getLocomotorSet(), u->getPosition(), &post)) {
++					u->getAI()->aiGuardPosition(&post, GUARDMODE_NORMAL, CMD_FROM_AI);
++					moved++;
++				}
++			}
++		}
++	}
 +}
 +
 +//----------------------------------------------------------------------------------------------------------
@@ -14507,6 +15243,125 @@ index b68b1df..a562a5f 100644
 +		retPos->y += offset.y;
 +		retPos->z = TheTerrainLogic->getGroundHeight(retPos->x, retPos->y);
 +		return TRUE;
++	}
++
++	// Contra SX (item 37 + fair fog-of-war): smart offensive superweapon/strike targeting.
++	// Scores scouted enemy clusters: prioritizes clumped tanks/vehicles, superweapons, economy/supply,
++	// and power plants when the target player is low on power. Never blindly targets unvisited shroud.
++	if (ThePlayerList && m_player && playerNdx >= 0 && playerNdx < ThePlayerList->getPlayerCount())
++	{
++		Player *targetPlayer = ThePlayerList->getNthPlayer(playerNdx);
++		if (targetPlayer && targetPlayer != m_player && m_player->getRelationship(targetPlayer->getDefaultTeam()) == ENEMIES)
++		{
++			const Int botIdx = m_player->getPlayerIndex();
++			const Energy *enemyEnergy = targetPlayer->getEnergy();
++			const Bool enemyLowPower = (enemyEnergy != nullptr &&
++				enemyEnergy->getProduction() <= enemyEnergy->getConsumption() + 2);
++
++			struct CsxStrikeTarget {
++				Coord3D pos;
++				Real weight;
++			};
++			struct CsxStrikeScan {
++				enum { MAX_TARGETS = 64 };
++				Int botIdx;
++				Player *targetPlayer;
++				Bool lowPower;
++				CsxStrikeTarget items[MAX_TARGETS];
++				Int count;
++			} st = { botIdx, targetPlayer, enemyLowPower, {}, 0 };
++
++			targetPlayer->iterateObjects([](Object *o, void *ud) {
++				if (o == nullptr || o->isDestroyed() || o->isEffectivelyDead())
++					return;
++				if (o->isKindOf(KINDOF_BRIDGE) || o->isKindOf(KINDOF_REBUILD_HOLE) || o->isKindOf(KINDOF_FS_FAKE))
++					return;
++				CsxStrikeScan *s = (CsxStrikeScan *)ud;
++				const ObjectShroudStatus shroud = o->getShroudedStatus(s->botIdx);
++				if (shroud == OBJECTSHROUD_SHROUDED)
++					return; // Fair fog-of-war: skip never-seen objects
++				const Bool visibleNow = (shroud == OBJECTSHROUD_CLEAR);
++				// Mobile units only count if currently visible (structures can be targeted from fogged intel)
++				if (!o->isKindOf(KINDOF_STRUCTURE) && !visibleNow)
++					return;
++
++				Real cost = (Real)o->getTemplate()->calcCostToBuild(s->targetPlayer);
++				if (cost < 200.0f) cost = 200.0f;
++				Real w = 0.0f;
++				if (o->isKindOf(KINDOF_VEHICLE) && o->isKindOf(KINDOF_CAN_ATTACK) && !o->isKindOf(KINDOF_AIRCRAFT)) {
++					w = cost * 1.4f + 400.0f;
++				} else if (o->isKindOf(KINDOF_FS_SUPERWEAPON)) {
++					w = cost * 1.5f + 800.0f;
++				} else if (o->isKindOf(KINDOF_CASH_GENERATOR) || o->isKindOf(KINDOF_FS_SUPPLY_CENTER) ||
++					o->isKindOf(KINDOF_FS_BLACK_MARKET) || o->isKindOf(KINDOF_FS_SUPPLY_DROPZONE) ||
++					o->isKindOf(KINDOF_HARVESTER)) {
++					w = cost * 1.35f + 350.0f;
++				} else if (o->isKindOf(KINDOF_FS_POWER)) {
++					w = s->lowPower ? (cost * 1.7f + 550.0f) : (cost * 0.9f);
++				} else if (o->isKindOf(KINDOF_FS_WARFACTORY) || o->isKindOf(KINDOF_FS_AIRFIELD) ||
++					o->isKindOf(KINDOF_FS_BARRACKS) || o->isKindOf(KINDOF_COMMANDCENTER) ||
++					o->isKindOf(KINDOF_FS_ADVANCED_TECH)) {
++					w = cost * 1.05f + 150.0f;
++				} else if (o->isKindOf(KINDOF_STRUCTURE)) {
++					w = cost * 0.7f;
++				} else if (o->isKindOf(KINDOF_CAN_ATTACK)) {
++					w = cost * 0.8f;
++				}
++				if (w <= 0.0f)
++					return;
++
++				if (s->count < CsxStrikeScan::MAX_TARGETS) {
++					s->items[s->count].pos = *o->getPosition();
++					s->items[s->count].weight = w;
++					s->count++;
++				} else {
++					// Replace lowest-weight entry if this target is more valuable
++					Int minI = 0;
++					for (Int k = 1; k < CsxStrikeScan::MAX_TARGETS; ++k) {
++						if (s->items[k].weight < s->items[minI].weight)
++							minI = k;
++					}
++					if (w > s->items[minI].weight) {
++						s->items[minI].pos = *o->getPosition();
++						s->items[minI].weight = w;
++					}
++				}
++			}, &st);
++
++			if (st.count > 0)
++			{
++				Real r = weaponRadius;
++				if (r < 80.0f) r = 80.0f;
++				if (r > 200.0f) r = 200.0f;
++				const Real rSqr = r * r;
++
++				Int bestIdx = -1;
++				Real bestScore = -1.0f;
++				for (Int i = 0; i < st.count; ++i)
++				{
++					Real clusterScore = 0.0f;
++					for (Int j = 0; j < st.count; ++j)
++					{
++						const Real dx = st.items[j].pos.x - st.items[i].pos.x;
++						const Real dy = st.items[j].pos.y - st.items[i].pos.y;
++						if (dx * dx + dy * dy <= rSqr)
++							clusterScore += st.items[j].weight;
++					}
++					clusterScore *= GameLogicRandomValueReal(0.90f, 1.10f);
++					if (clusterScore > bestScore)
++					{
++						bestScore = clusterScore;
++						bestIdx = i;
++					}
++				}
++				if (bestIdx >= 0)
++				{
++					*retPos = st.items[bestIdx].pos;
++					retPos->z = TheTerrainLogic->getGroundHeight(retPos->x, retPos->y);
++					return TRUE;
++				}
++			}
++		}
 +	}
 +
 +	return AIPlayer::computeSuperweaponTarget(power, retPos, playerNdx, weaponRadius);
