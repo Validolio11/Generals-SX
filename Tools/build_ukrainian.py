@@ -41,6 +41,8 @@ OWN_LABELS = [
     ('GUI:ContraSXRematchRequest', 'Гравець "%ls" хоче переграти'),
     ('GUI:ContraSXRematchDeclined', 'Гравець "%ls" не підтвердив переграти, гра продовжується'),
     ('GUI:ContraSXRematchWaiting', 'Запит на перегравання надіслано, очікування підтвердження...'),
+    ('GUI:ContraSXRandomMap', 'Випадкова'),
+    ('TOOLTIP:ContraSXRandomMap', 'Режим випадкової карти: карта прихована знаком ? і змінюється кожної гри за кількістю гравців і відкритих слотів'),
     # China Infantry General's Propaganda Center upgrade (Tools\contra_hazmat.py); G is free there in both hotkey sets
     ('UPGRADE:ContraSXChinaHazmat', 'Захисне спорядження'),
     ('CONTROLBAR:UpgradeContraSXChinaHazmat', 'Захисне спорядження (&G)'),
@@ -60,6 +62,8 @@ OWN_LABELS_EN = [
     ('GUI:ContraSXRematchRequest', 'Player "%ls" wants to rematch'),
     ('GUI:ContraSXRematchDeclined', 'Player "%ls" did not confirm rematch, the game continues'),
     ('GUI:ContraSXRematchWaiting', 'Rematch request sent, waiting for confirmation...'),
+    ('GUI:ContraSXRandomMap', 'Random'),
+    ('TOOLTIP:ContraSXRandomMap', 'Random map mode: map stays hidden (?) and changes every game for players + open slots'),
     ('UPGRADE:ContraSXChinaHazmat', 'Protective Gear'),
     ('CONTROLBAR:UpgradeContraSXChinaHazmat', 'Protective Gear (&G)'),
     ('CONTROLBAR:ToolTipUpgradeContraSXChinaHazmat', 'Gas masks and fireproof suits for the infantry:\n\n'

@@ -432,10 +432,10 @@ index 14c3942..a99f310 100644
  	UnsignedInt m_packetRouterFallback[MAX_SLOTS];
  	UnsignedInt m_localAddr;
 diff --git a/Core/GameEngine/Include/GameNetwork/GameInfo.h b/Core/GameEngine/Include/GameNetwork/GameInfo.h
-index f7aab87..b54f7c6 100644
+index f7aab87..66817a1 100644
 --- a/Core/GameEngine/Include/GameNetwork/GameInfo.h
 +++ b/Core/GameEngine/Include/GameNetwork/GameInfo.h
-@@ -231,6 +231,12 @@ public:
+@@ -231,6 +231,16 @@ public:
  	void markPlayerAsPreorder(Int index);
  
    inline Bool oldFactionsOnly() const;
@@ -445,15 +445,20 @@ index f7aab87..b54f7c6 100644
 +  // Contra SX: "hard rank" - general ranks need 3x the skill points of Rank.ini, chosen by the host
 +  Bool getHardRank() const { return m_hardRank; }
 +  void setHardRank( Bool hard ) { m_hardRank = hard; }
++  // Contra SX: hidden random map mode (0 = off, 1 = on/live from slots, 2..8 = on/locked player count for countdown & rematch)
++  Int getRandomMap() const { return m_randomMap; }
++  Bool isRandomMap() const { return m_randomMap != 0; }
++  void setRandomMap( Int mode ) { m_randomMap = (mode < 0) ? 0 : ((mode > MAX_SLOTS) ? MAX_SLOTS : mode); }
    inline void setOldFactionsOnly( Bool oldFactionsOnly );
  
  protected:
-@@ -254,6 +260,8 @@ protected:
+@@ -254,6 +264,9 @@ protected:
    Money         m_startingCash;
    UnsignedShort m_superweaponRestriction;
    Bool m_oldFactionsOnly; // Only USA, China, GLA -- not USA Air Force General, GLA Toxic General, et al
 +  Int m_gameSpeed; ///< Contra SX: percent of normal game speed in network games
 +  Bool m_hardRank; ///< Contra SX: rank thresholds x3
++  Int m_randomMap; ///< Contra SX: hidden random map mode (0=off, 1=live, 2..8=locked target players)
  };
  
  extern GameInfo *TheGameInfo;
@@ -570,10 +575,45 @@ index 05fea25..bc1a206 100644
  }
  
 diff --git a/Core/GameEngine/Source/Common/CommandLine.cpp b/Core/GameEngine/Source/Common/CommandLine.cpp
-index cd266aa..b975ba9 100644
+index cd266aa..e963d12 100644
 --- a/Core/GameEngine/Source/Common/CommandLine.cpp
 +++ b/Core/GameEngine/Source/Common/CommandLine.cpp
-@@ -1225,9 +1225,9 @@ static CommandLineParam paramsForEngineInit[] =
+@@ -123,6 +123,16 @@ Int parseWin(char *args[], int)
+ 	return 1;
+ }
+ 
++// Contra SX: borderless windowed mode scaled to full monitor.
++Int parseBorderless(char *args[], int)
++{
++	extern bool DX8Wrapper_IsBorderless;
++	TheWritableGlobalData->m_windowed = true;
++	DX8Wrapper_IsBorderless = true;
++
++	return 1;
++}
++
+ //=============================================================================
+ //=============================================================================
+ Int parseNoMusic(char *args[], int)
+@@ -377,7 +387,9 @@ Int parseNoAudio(char *args[], int)
+ //=============================================================================
+ Int parseNoWin(char *args[], int)
+ {
++	extern bool DX8Wrapper_IsBorderless;
+ 	TheWritableGlobalData->m_windowed = false;
++	DX8Wrapper_IsBorderless = false;
+ 
+ 	return 1;
+ }
+@@ -1172,6 +1184,7 @@ Int parseClearDebugLevel(char *args[], int num)
+ static CommandLineParam paramsForStartup[] =
+ {
+ 	{ "-win", parseWin },
++	{ "-borderless", parseBorderless }, // Contra SX: borderless windowed scaled to full monitor
+ 	{ "-fullscreen", parseNoWin },
+ 
+ 	// TheSuperHackers @feature helmutbuhler 11/04/2025
+@@ -1225,9 +1238,9 @@ static CommandLineParam paramsForEngineInit[] =
  
  	// TheSuperHackers @feature xezon 03/08/2025 Force full viewport for 'Control Bar Pro' Addons like GenTool did it.
  	{ "-forcefullviewport", parseFullViewport },
@@ -1647,8 +1687,34 @@ index 4dce3dc..b148ded 100644
  		m_currentScheme->init();
  
  		DEBUG_LOG(("setControlBarSchemeByPlayer already is using %s as its side", side.str()));
+diff --git a/Core/GameEngine/Source/GameClient/GUI/Gadget/GadgetComboBox.cpp b/Core/GameEngine/Source/GameClient/GUI/Gadget/GadgetComboBox.cpp
+index be4a4cc..e9b7915 100644
+--- a/Core/GameEngine/Source/GameClient/GUI/Gadget/GadgetComboBox.cpp
++++ b/Core/GameEngine/Source/GameClient/GUI/Gadget/GadgetComboBox.cpp
+@@ -571,12 +571,21 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
+ 			GameWindow *listBox = GadgetComboBoxGetListBox(window);
+ 			if (listBox->winIsHidden())
+ 			{
++				// Contra SX: keep drop-down button width proportional to combo box height on resize
++				Int buttonWidth = (height * 21 + 12) / 24;
++				if( buttonWidth < 21 )
++					buttonWidth = 21;
++				if( width > 0 && buttonWidth > width / 2 )
++					buttonWidth = width / 2;
++				dropDownSize.x = buttonWidth;
++
+ 				if (listBox)
+ 					listBox->winSetSize(width,height);
+ 
+ 				if( comboData->dropDownButton )
+ 				{
+ 					comboData->dropDownButton->winSetPosition( width - dropDownSize.x, 0 );
++					comboData->dropDownButton->winSetSize( dropDownSize.x, height );
+ 				}
+ 
+ 				if( comboData->editBox )
 diff --git a/Core/GameEngine/Source/GameClient/GUI/GameWindowManager.cpp b/Core/GameEngine/Source/GameClient/GUI/GameWindowManager.cpp
-index 5f9ee26..75b181c 100644
+index 5f9ee26..f8d7f98 100644
 --- a/Core/GameEngine/Source/GameClient/GUI/GameWindowManager.cpp
 +++ b/Core/GameEngine/Source/GameClient/GUI/GameWindowManager.cpp
 @@ -56,8 +56,196 @@
@@ -1950,6 +2016,21 @@ index 5f9ee26..75b181c 100644
  Int GameWindowManager::winUnsetModal( GameWindow *window )
  {
  	if( window == nullptr )
+@@ -2410,7 +2644,13 @@ GameWindow *GameWindowManager::gogoGadgetComboBox( GameWindow *parent,
+ 	winInstData.init();
+ 
+ 	// size of button
+-	buttonWidth = 21;
++	// Contra SX: scale drop-down button width with combo box height (21 px at 24 px tall / 800x600)
++	// instead of leaving it fixed at 21 px on HD/4K displays
++	buttonWidth = (height * 21 + 12) / 24;
++	if( buttonWidth < 21 )
++		buttonWidth = 21;
++	if( width > 0 && buttonWidth > width / 2 )
++		buttonWidth = width / 2;
+ 	buttonHeight = 22;
+ 
+ 	// ----------------------------------------------------------------------
 diff --git a/Core/GameEngine/Source/GameClient/GUI/LoadScreen.cpp b/Core/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
 index e97fe8e..6941140 100644
 --- a/Core/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
@@ -3782,19 +3863,20 @@ index 14eed3a..0fc9fa9 100644
  	for (i=0; i<MAX_SLOTS; ++i)
  	{
 diff --git a/Core/GameEngine/Source/GameNetwork/GameInfo.cpp b/Core/GameEngine/Source/GameNetwork/GameInfo.cpp
-index 9eab9ee..ba63ca9 100644
+index 9eab9ee..1e69c49 100644
 --- a/Core/GameEngine/Source/GameNetwork/GameInfo.cpp
 +++ b/Core/GameEngine/Source/GameNetwork/GameInfo.cpp
-@@ -326,6 +326,8 @@ void GameInfo::reset()
+@@ -326,6 +326,9 @@ void GameInfo::reset()
  	m_mapSize = 0;
    m_superweaponRestriction = 0;
    m_startingCash = TheGlobalData->m_defaultStartingCash;
 +  m_gameSpeed = 100;
 +  m_hardRank = FALSE;
++  m_randomMap = 0;
  
  	for (Int i=0; i<MAX_SLOTS; ++i)
  	{
-@@ -1001,6 +1003,16 @@ static AsciiString buildGameInfoAsciiString(const GameInfo& game, const AsciiStr
+@@ -1001,6 +1004,23 @@ static AsciiString buildGameInfoAsciiString(const GameInfo& game, const AsciiStr
  	optionsString.format("US=%d;M=%2.2x%s;MC=%X;MS=%d;SD=%d;C=%d;SR=%u;SC=%u;O=%c;", game.getUseStats(), game.getMapContentsMask(), newMapName.str(),
  		game.getMapCRC(), game.getMapSize(), game.getSeed(), game.getCRCInterval(), game.getSuperweaponRestriction(),
  		game.getStartingCash().countMoney(), game.oldFactionsOnly() ? 'Y' : 'N' );
@@ -3808,19 +3890,27 @@ index 9eab9ee..ba63ca9 100644
 +	// Contra SX: hard rank, only when on
 +	if (game.getHardRank())
 +		optionsString.concat("HR=1;");
++	// Contra SX: hidden random map mode, only when on
++	if (game.getRandomMap() > 0)
++	{
++		AsciiString rm;
++		rm.format("RM=%d;", game.getRandomMap());
++		optionsString.concat(rm);
++	}
  #endif
  
  	//add player info for each slot
-@@ -1127,6 +1139,8 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
+@@ -1127,6 +1147,9 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
  	Int useStats = TRUE;
    Money startingCash = TheGlobalData->m_defaultStartingCash;
    UnsignedShort restriction = 0; // Always the default
 +  Int gameSpeed = 100; // Contra SX
 +  Bool hardRank = FALSE; // Contra SX
++  Int randomMap = 0; // Contra SX
  
  	Bool sawMap = FALSE;
  	Bool sawMapCRC = FALSE;
-@@ -1241,6 +1255,14 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
+@@ -1241,6 +1264,18 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
        startingCash.deposit( startingCashAmount, FALSE, FALSE );
        sawStartingCash = TRUE;
      }
@@ -3832,15 +3922,20 @@ index 9eab9ee..ba63ca9 100644
 +    {
 +      hardRank = atoi(val.str()) != 0;
 +    }
++    else if (key.compare("RM") == 0 ) // Contra SX: hidden random map mode
++    {
++      randomMap = atoi(val.str());
++    }
      else if (key.compare("O") == 0 )
      {
        oldFactionsOnly = ( val.compareNoCase( "Y" ) == 0 );
-@@ -1614,6 +1636,8 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
+@@ -1614,6 +1649,9 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
  		game->setSuperweaponRestriction(restriction);
  		game->setStartingCash(startingCash);
  		game->setOldFactionsOnly(oldFactionsOnly);
 +		game->setGameSpeed(gameSpeed);
 +		game->setHardRank(hardRank);
++		game->setRandomMap(randomMap);
  
  		return true;
  	}
@@ -5710,7 +5805,7 @@ index 10597d2..18ee6f9 100644
 +    contrasx_dx11 # Contra SX: Direct3D 11 renderer from Zero Hour Reforged
  )
 diff --git a/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp b/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
-index 76470f2..95a7796 100644
+index 76470f2..3c12d8a 100644
 --- a/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
 +++ b/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
 @@ -48,6 +48,7 @@
@@ -5721,7 +5816,15 @@ index 76470f2..95a7796 100644
  #include "dx8fvf.h"
  #include "dx8vertexbuffer.h"
  #include "dx8indexbuffer.h"
-@@ -151,6 +152,15 @@ IDirect3DSurface8 *			DX8Wrapper::DefaultDepthBuffer						= nullptr;
+@@ -94,6 +95,7 @@ DX8FrameStatistics DX8Wrapper::FrameStatistics;
+ static DX8FrameStatistics LastFrameStatistics;
+ 
+ bool DX8Wrapper_IsWindowed = true;
++bool DX8Wrapper_IsBorderless = false; // Contra SX: -borderless (borderless windowed scaled to full monitor)
+ 
+ // FPU_PRESERVE
+ int DX8Wrapper_PreserveFPU = 0;
+@@ -151,6 +153,15 @@ IDirect3DSurface8 *			DX8Wrapper::DefaultDepthBuffer						= nullptr;
  bool								DX8Wrapper::IsRenderToTexture							= false;
  
  unsigned							DX8Wrapper::_MainThreadID								= 0;
@@ -5737,7 +5840,7 @@ index 76470f2..95a7796 100644
  bool								DX8Wrapper::CurrentDX8LightEnables[4];
  bool								DX8Wrapper::IsDeviceLost;
  int								DX8Wrapper::ZBias;
-@@ -612,6 +622,9 @@ bool DX8Wrapper::Create_Device()
+@@ -612,6 +623,9 @@ bool DX8Wrapper::Create_Device()
  
  	dbgHelpGuard.deactivate();
  
@@ -5747,7 +5850,7 @@ index 76470f2..95a7796 100644
  	/*
  	** Initialize all subsystems
  	*/
-@@ -647,13 +660,29 @@ bool DX8Wrapper::Reset_Device(bool reload_assets)
+@@ -647,13 +661,29 @@ bool DX8Wrapper::Reset_Device(bool reload_assets)
  		memset(Pixel_Shader_Constants,0,sizeof(Vector4)*MAX_PIXEL_SHADER_CONSTANTS);
  
  		HRESULT hr=_Get_D3D_Device8()->TestCooperativeLevel();
@@ -5780,7 +5883,7 @@ index 76470f2..95a7796 100644
  
  		if (reload_assets)
  		{
-@@ -889,8 +918,45 @@ void DX8Wrapper::Get_Format_Name(unsigned int format, StringClass *tex_format)
+@@ -889,8 +919,48 @@ void DX8Wrapper::Get_Format_Name(unsigned int format, StringClass *tex_format)
  		}
  }
  
@@ -5807,7 +5910,8 @@ index 76470f2..95a7796 100644
 +
  void DX8Wrapper::Resize_And_Position_Window()
  {
-+	if (!IsWindowed && ContraSX_DX11_Requested()) {
++	const bool contraSXBorderlessWin = (IsWindowed && DX8Wrapper_IsBorderless);
++	if (contraSXBorderlessWin || (!IsWindowed && ContraSX_DX11_Requested())) {
 +		RECT monRect = { 0 };
 +		HMONITOR adapterMonitor = D3DInterface ? D3DInterface->GetAdapterMonitor(CurRenderDevice) : nullptr;
 +		if (contraSXGetBorderlessMonitorRect(adapterMonitor, _Hwnd, monRect)) {
@@ -5817,7 +5921,9 @@ index 76470f2..95a7796 100644
 +			::GetWindowRect(_Hwnd, &wndRect);
 +			if (wndRect.left != monRect.left || wndRect.top != monRect.top ||
 +				(wndRect.right - wndRect.left) != width || (wndRect.bottom - wndRect.top) != height) {
-+				::SetWindowPos(_Hwnd, HWND_TOPMOST, monRect.left, monRect.top, width, height, SWP_NOACTIVATE);
++				::SetWindowPos(_Hwnd, contraSXBorderlessWin ? HWND_TOP : HWND_TOPMOST,
++					monRect.left, monRect.top, width, height,
++					contraSXBorderlessWin ? (SWP_NOZORDER | SWP_NOACTIVATE) : SWP_NOACTIVATE);
 +			}
 +			return;
 +		}
@@ -5826,7 +5932,7 @@ index 76470f2..95a7796 100644
  	// Get the current dimensions of the 'render area' of the window
  	RECT rect = { 0 };
  	::GetClientRect (_Hwnd, &rect);
-@@ -992,14 +1058,31 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
+@@ -992,14 +1062,40 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
  	*/
  	::ZeroMemory(&_PresentParameters, sizeof(D3DPRESENT_PARAMETERS));
  
@@ -5834,16 +5940,25 @@ index 76470f2..95a7796 100644
 +	// (CreateSwapChain -> DXGI_ERROR_INVALID_CALL 887A0001), so DX11 never came up in full screen. With DX11
 +	// requested in fullscreen, D3D8 always uses a borderless windowed popup covering the adapter monitor while
 +	// keeping IsWindowed == false for game/mouse logic (and scaling mouse coords if monitor != Resolution).
++	// For explicit -borderless mode (IsWindowed && DX8Wrapper_IsBorderless), cover the full monitor as a
++	// non-topmost borderless window under both DX11 and D3D8 and let Present stretch Resolution to monitor size.
 +	bool d3d8Windowed = IsWindowed;
-+	if (!IsWindowed && ContraSX_DX11_Requested()) {
-+		// Always use borderless windowed D3D8 when DX11 is requested in fullscreen so DXGI CreateSwapChain
-+		// never fails with DXGI_ERROR_INVALID_CALL (0x887A0001), even if game Resolution != monitor size.
++	const bool contraSXBorderlessWin = (IsWindowed && DX8Wrapper_IsBorderless);
++	if (contraSXBorderlessWin || (!IsWindowed && ContraSX_DX11_Requested())) {
 +		d3d8Windowed = true;
 +		RECT monRect = { 0 };
 +		HMONITOR adapterMonitor = D3DInterface ? D3DInterface->GetAdapterMonitor(CurRenderDevice) : nullptr;
 +		if (contraSXGetBorderlessMonitorRect(adapterMonitor, _Hwnd, monRect)) {
-+			::SetWindowPos(_Hwnd, HWND_TOPMOST, monRect.left, monRect.top,
-+				monRect.right - monRect.left, monRect.bottom - monRect.top, SWP_NOACTIVATE);
++			const int width = monRect.right - monRect.left;
++			const int height = monRect.bottom - monRect.top;
++			RECT wndRect = { 0 };
++			::GetWindowRect(_Hwnd, &wndRect);
++			if (wndRect.left != monRect.left || wndRect.top != monRect.top ||
++				(wndRect.right - wndRect.left) != width || (wndRect.bottom - wndRect.top) != height) {
++				::SetWindowPos(_Hwnd, contraSXBorderlessWin ? HWND_TOP : HWND_TOPMOST,
++					monRect.left, monRect.top, width, height,
++					contraSXBorderlessWin ? (SWP_NOZORDER | SWP_NOACTIVATE) : SWP_NOACTIVATE);
++			}
 +		}
 +	}
 +
@@ -5860,7 +5975,7 @@ index 76470f2..95a7796 100644
  
  	_PresentParameters.EnableAutoDepthStencil = TRUE;				// Driver will attempt to match Z-buffer depth
  	_PresentParameters.Flags=0;											// We're not going to lock the backbuffer
-@@ -1012,7 +1095,7 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
+@@ -1012,7 +1108,7 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
  	** - if in windowed mode, the backbuffer must use the current display format.
  	** - the depth buffer must use
  	*/
@@ -5869,7 +5984,7 @@ index 76470f2..95a7796 100644
  
  		D3DDISPLAYMODE desktop_mode;
  		::ZeroMemory(&desktop_mode, sizeof(D3DDISPLAYMODE));
-@@ -1090,7 +1173,7 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
+@@ -1090,7 +1186,7 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
  			CurRenderDevice,
  			D3DDEVTYPE_HAL,
  			_PresentParameters.BackBufferFormat,
@@ -5878,7 +5993,7 @@ index 76470f2..95a7796 100644
  			MultiSampleAntiAliasing
  		);
  
-@@ -1098,7 +1181,7 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
+@@ -1098,7 +1194,7 @@ bool DX8Wrapper::Set_Render_Device(int dev, int width, int height, int bits, int
  			CurRenderDevice,
  			D3DDEVTYPE_HAL,
  			_PresentParameters.AutoDepthStencilFormat,
@@ -5887,7 +6002,7 @@ index 76470f2..95a7796 100644
  			MultiSampleAntiAliasing
  		);
  
-@@ -1736,7 +1819,7 @@ void DX8Wrapper::Flip_To_Primary()
+@@ -1736,7 +1832,7 @@ void DX8Wrapper::Flip_To_Primary()
  	// If we are fullscreen and the current frame is odd then we need
  	// to force a page flip to ensure that the first buffer in the flipping
  	// chain is the one visible.
@@ -8490,10 +8605,10 @@ index db60921..88d8020 100644
  
    // DEBUG_LOG( ( "Eva message %s play requested", messageToName( messageToPlay).str() ) );
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp
-index 17c97a6..097df0c 100644
+index 17c97a6..7583277 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp
 +++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp
-@@ -61,9 +61,552 @@
+@@ -61,9 +61,573 @@
  #include "GameNetwork/GUIUtil.h"
  
  
@@ -8707,6 +8822,27 @@ index 17c97a6..097df0c 100644
 +			slot->setColor(slot->getOriginalColor());
 +			slot->setStartPos(slot->getOriginalStartPos());
 +			slot->setPlayerTemplate(slot->getOriginalPlayerTemplate());
++		}
++	}
++	// Contra SX: if hidden random map mode is active, all players deterministically roll the same new official map from seed
++	if (game->isRandomMap())
++	{
++		extern Int ContraSXCountTargetPlayers(const GameInfo *game);
++		extern AsciiString ContraSXPickRandomMapSeeded(const GameInfo *game, UnsignedInt seed, Bool officialOnly, Int explicitTarget);
++		Int target = (game->getRandomMap() >= 2) ? game->getRandomMap() : ContraSXCountTargetPlayers(game);
++		game->setRandomMap(target);
++		AsciiString chosen = ContraSXPickRandomMapSeeded(game, (UnsignedInt)seed, TRUE, target);
++		if (!chosen.isEmpty())
++		{
++			game->setMap(chosen);
++			chosen.toLower();
++			std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(chosen);
++			if (it != TheMapCache->end())
++			{
++				game->setMapCRC(it->second.m_CRC);
++				game->setMapSize(it->second.m_filesize);
++			}
++			game->resetStartSpots();
 +		}
 +	}
 +	game->setGameInProgress(FALSE);
@@ -9046,7 +9182,21 @@ index 17c97a6..097df0c 100644
  extern void MapSelectorTooltip(GameWindow *window, WinInstanceData *instData,	UnsignedInt mouse);
  extern void gameAcceptTooltip(GameWindow *window, WinInstanceData *instData, UnsignedInt mouse);
  Color white = GameMakeColor( 255, 255, 255, 255 );
-@@ -125,6 +668,12 @@ static GameWindow *textEntryChat = nullptr;
+@@ -112,6 +676,7 @@ static NameKeyType buttonBackID = NAMEKEY_INVALID;
+ static NameKeyType buttonStartID = NAMEKEY_INVALID;
+ static NameKeyType buttonChatID = NAMEKEY_INVALID;
+ static NameKeyType buttonSelectMapID = NAMEKEY_INVALID;
++static NameKeyType buttonRandomMapID = NAMEKEY_INVALID; // Contra SX: random map button
+ static NameKeyType checkboxLimitSuperweaponsID = NAMEKEY_INVALID;
+ static NameKeyType comboBoxStartingCashID = NAMEKEY_INVALID;
+ static NameKeyType windowMapID = NAMEKEY_INVALID;
+@@ -120,11 +685,18 @@ static GameWindow *parentLanGameOptions = nullptr;
+ static GameWindow *buttonBack = nullptr;
+ static GameWindow *buttonStart = nullptr;
+ static GameWindow *buttonSelectMap = nullptr;
++static GameWindow *buttonRandomMap = nullptr; // Contra SX: random map button
+ static GameWindow *buttonChat = nullptr;
+ static GameWindow *textEntryChat = nullptr;
  static GameWindow *textEntryMapDisplay = nullptr;
  static GameWindow *checkboxLimitSuperweapons = nullptr;
  static GameWindow *comboBoxStartingCash = nullptr;
@@ -9059,7 +9209,88 @@ index 17c97a6..097df0c 100644
  static GameWindow *windowMap = nullptr;
  
  static GameWindow *comboBoxPlayer[MAX_SLOTS] = {0};
-@@ -630,6 +1179,76 @@ static void handleStartingCashSelection()
+@@ -251,17 +823,20 @@ void StartPressed()
+ 		}
+ 	}
+ 
+-	// Check for too many players
+-	const MapMetaData *md = TheMapCache->findMap( myGame->getMap() );
+-	if (!md || md->m_numPlayers < numUsers)
++	// Check for too many players (skipped when hidden random map mode will roll a fitting map at launch)
++	if (!myGame->isRandomMap())
+ 	{
+-		if (TheLAN->AmIHost())
++		const MapMetaData *md = TheMapCache->findMap( myGame->getMap() );
++		if (!md || md->m_numPlayers < numUsers)
+ 		{
+-			UnicodeString text;
+-			text.format(TheGameText->fetch("LAN:TooManyPlayers"), (md)?md->m_numPlayers:0);
+-			TheLAN->OnChat(L"SYSTEM", TheLAN->GetLocalIP(), text, LANAPI::LANCHAT_SYSTEM);
++			if (TheLAN->AmIHost())
++			{
++				UnicodeString text;
++				text.format(TheGameText->fetch("LAN:TooManyPlayers"), (md)?md->m_numPlayers:0);
++				TheLAN->OnChat(L"SYSTEM", TheLAN->GetLocalIP(), text, LANAPI::LANCHAT_SYSTEM);
++			}
++			return;
+ 		}
+-		return;
+ 	}
+ 
+ 	// Check for observer + AI players
+@@ -360,6 +935,31 @@ void StartPressed()
+ 
+ 	if(isReady)
+ 	{
++		// Contra SX: if hidden random map mode is active, count players + open slots BEFORE closing open slots,
++		// roll a secret official map, and broadcast it (still hidden behind '?') before starting the countdown.
++		Bool rolledSecretMap = FALSE;
++		if (myGame->isRandomMap())
++		{
++			extern Int ContraSXCountTargetPlayers(const GameInfo *game);
++			extern AsciiString ContraSXPickRandomMap(const GameInfo *game, Bool officialOnly, Int explicitTarget);
++			Int target = ContraSXCountTargetPlayers(myGame);
++			myGame->setRandomMap(target);
++			AsciiString chosen = ContraSXPickRandomMap(myGame, TRUE, target);
++			if (!chosen.isEmpty())
++			{
++				myGame->setMap(chosen);
++				chosen.toLower();
++				std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(chosen);
++				if (it != TheMapCache->end())
++				{
++					myGame->getSlot(0)->setMapAvailability(true);
++					myGame->setMapCRC(it->second.m_CRC);
++					myGame->setMapSize(it->second.m_filesize);
++				}
++				myGame->resetStartSpots();
++				rolledSecretMap = TRUE;
++			}
++		}
+ 		for( i = 0; i < MAX_SLOTS; i++ )
+ 		{
+ 			LANGameSlot *slot = myGame->getLANSlot(i);
+@@ -369,6 +969,10 @@ void StartPressed()
+ 				GadgetComboBoxSetSelectedPos(comboBoxPlayer[i], SLOT_CLOSED);
+ 			}
+ 		}
++		if (rolledSecretMap)
++		{
++			TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
++		}
+ 		Int seconds = TheMultiplayerSettings->getStartCountdownTimerSeconds();
+ 		if (seconds)
+ 			TheLAN->RequestGameStartTimer(seconds);
+@@ -392,6 +996,8 @@ void LANEnableStartButton(Bool enabled)
+ {
+ 	buttonStart->winEnable(enabled);
+ 	buttonSelectMap->winEnable(enabled);
++	if (buttonRandomMap)
++		buttonRandomMap->winEnable(enabled);
+ }
+ 
+ static void handleColorSelection(int index)
+@@ -630,6 +1236,76 @@ static void handleStartingCashSelection()
    }
  }
  
@@ -9136,8 +9367,30 @@ index 17c97a6..097df0c 100644
  static void handleLimitSuperweaponsClick()
  {
    LANGameInfo *myGame = TheLAN->GetMyGame();
-@@ -686,6 +1305,8 @@ void InitLanGameGadgets()
+@@ -664,10 +1340,16 @@ void lanUpdateSlotList()
+ {
+ 	if(!AreSlotListUpdatesEnabled() || s_isIniting)
+ 		return;
+-	UpdateSlotList( TheLAN->GetMyGame(), comboBoxPlayer, comboBoxColor,
++	LANGameInfo *myGame = TheLAN->GetMyGame();
++	if (myGame && myGame->isRandomMap() && textEntryMapDisplay)
++	{
++		extern UnicodeString ContraSXFormatRandomMapTitle(const GameInfo *game);
++		GadgetStaticTextSetText(textEntryMapDisplay, ContraSXFormatRandomMapTitle(myGame));
++	}
++	UpdateSlotList( myGame, comboBoxPlayer, comboBoxColor,
+ 		comboBoxPlayerTemplate, comboBoxTeam, buttonAccept, buttonStart, buttonMapStartPosition);
+ 
+-	updateMapStartSpots(TheLAN->GetMyGame(), buttonMapStartPosition);
++	updateMapStartSpots(myGame, buttonMapStartPosition);
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+@@ -684,8 +1366,11 @@ void InitLanGameGadgets()
+ 	listboxChatWindowLanGameID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ListboxChatWindowLanGame" );
+ 	buttonChatID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ButtonEmote" ); // TODO Rename ButtonEmote to ButtonChat in .wnd file
  	buttonSelectMapID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ButtonSelectMap" );
++	buttonRandomMapID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ButtonRandomMap" );
    checkboxLimitSuperweaponsID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:CheckboxLimitSuperweapons" );
    comboBoxStartingCashID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ComboBoxStartingCash" );
 +  comboBoxGameSpeedID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ComboBoxGameSpeed" );
@@ -9145,7 +9398,19 @@ index 17c97a6..097df0c 100644
  	windowMapID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:MapWindow" );
  
  	// Initialize the pointers to our gadgets
-@@ -710,6 +1331,32 @@ void InitLanGameGadgets()
+@@ -695,6 +1380,11 @@ void InitLanGameGadgets()
+ 	DEBUG_ASSERTCRASH(buttonChat, ("Could not find the buttonChat"));
+ 	buttonSelectMap = TheWindowManager->winGetWindowFromId( parentLanGameOptions,buttonSelectMapID  );
+ 	DEBUG_ASSERTCRASH(buttonSelectMap, ("Could not find the buttonSelectMap"));
++	buttonRandomMap = TheWindowManager->winGetWindowFromId( parentLanGameOptions, buttonRandomMapID );
++	{
++		extern void ContraSXSetupRandomMapButton( GameWindow *btn );
++		ContraSXSetupRandomMapButton( buttonRandomMap );
++	}
+ 	buttonStart = TheWindowManager->winGetWindowFromId( parentLanGameOptions,buttonStartID  );
+ 	DEBUG_ASSERTCRASH(buttonStart, ("Could not find the buttonStart"));
+ 	buttonBack = TheWindowManager->winGetWindowFromId( parentLanGameOptions,  buttonBackID);
+@@ -710,6 +1400,32 @@ void InitLanGameGadgets()
    comboBoxStartingCash = TheWindowManager->winGetWindowFromId( parentLanGameOptions, comboBoxStartingCashID );
    DEBUG_ASSERTCRASH(comboBoxStartingCash, ("Could not find the comboBoxStartingCash"));
  	PopulateStartingCashComboBox(comboBoxStartingCash, TheLAN->GetMyGame());
@@ -9178,7 +9443,15 @@ index 17c97a6..097df0c 100644
  
  	windowMap = TheWindowManager->winGetWindowFromId( parentLanGameOptions,windowMapID  );
  	DEBUG_ASSERTCRASH(windowMap, ("Could not find the LanGameOptionsMenu.wnd:MapWindow" ));
-@@ -805,6 +1452,8 @@ void DeinitLanGameGadgets()
+@@ -798,6 +1514,7 @@ void DeinitLanGameGadgets()
+ 	parentLanGameOptions = nullptr;
+ 	buttonChat = nullptr;
+ 	buttonSelectMap = nullptr;
++	buttonRandomMap = nullptr;
+ 	buttonStart = nullptr;
+ 	buttonBack = nullptr;
+ 	listboxChatWindowLanGame = nullptr;
+@@ -805,6 +1522,8 @@ void DeinitLanGameGadgets()
  	textEntryMapDisplay = nullptr;
    checkboxLimitSuperweapons = nullptr;
    comboBoxStartingCash = nullptr;
@@ -9187,17 +9460,22 @@ index 17c97a6..097df0c 100644
  	if (windowMap)
  	{
  		windowMap->winSetUserData(nullptr);
-@@ -864,6 +1513,8 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
+@@ -864,6 +1583,9 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
  		game->setMap( pref.getPreferredMap() );
      game->setStartingCash( pref.getStartingCash() );
      game->setSuperweaponRestriction( pref.getSuperweaponRestricted() ? 1 : 0 );
 +    game->setGameSpeed( comboBoxGameSpeed ? pref.getInt( "ContraSXGameSpeed", 100 ) : 100 ); // Contra SX
 +    game->setHardRank( checkboxHardRank && pref.getBool( "ContraSXHardRank", FALSE ) ); // Contra SX
++    game->setRandomMap( (buttonRandomMap && pref.getBool( "ContraSXRandomMap", FALSE )) ? 1 : 0 ); // Contra SX
  		AsciiString lowerMap = pref.getPreferredMap();
  		lowerMap.toLower();
  		std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
-@@ -892,6 +1543,10 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
+@@ -890,8 +1612,14 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
+ 		//DEBUG_LOG(("LanGameOptionsMenuInit(): map is %s", TheLAN->GetMyGame()->getMap().str()));
+ 		buttonStart->winSetText(TheGameText->fetch("GUI:Accept"));
  		buttonSelectMap->winEnable( FALSE );
++		if (buttonRandomMap)
++			buttonRandomMap->winEnable( FALSE );         // Contra SX: only the host chooses
      checkboxLimitSuperweapons->winEnable( FALSE ); // Can look but only host can touch
      comboBoxStartingCash->winEnable( FALSE );      // Ditto
 +    if (comboBoxGameSpeed)
@@ -9207,8 +9485,45 @@ index 17c97a6..097df0c 100644
  		TheLAN->GetMyGame()->setMapCRC( TheLAN->GetMyGame()->getMapCRC() );		// force a recheck
  		TheLAN->GetMyGame()->setMapSize( TheLAN->GetMyGame()->getMapSize() ); // of if we have the map
  		TheLAN->RequestHasMap();
-@@ -963,6 +1618,8 @@ void updateGameOptions()
+@@ -947,22 +1675,39 @@ void updateGameOptions()
+ 	UnicodeString mapDisplayName;
+ 	if (theGame && AreSlotListUpdatesEnabled())
+ 	{
+-		const GameSlot *localSlot = theGame->getConstSlot(theGame->getLocalSlotNum());
+-		const MapMetaData *mapData = TheMapCache->findMap( TheLAN->GetMyGame()->getMap() );
+-		if (mapData && localSlot && localSlot->hasMap())
++		extern UnicodeString ContraSXFormatRandomMapTitle(const GameInfo *game);
++		extern void ContraSXUpdateRandomMapButtonVisual(GameWindow *btn, Bool active);
++		static Bool s_lastRandomMapShown = FALSE;
++		const Bool isRand = theGame->isRandomMap();
++		if (isRand)
+ 		{
+-			mapDisplayName.format(L"%ls", mapData->m_displayName.str());
++			mapDisplayName = ContraSXFormatRandomMapTitle(theGame);
+ 		}
+ 		else
+ 		{
+-			mapDisplayName.format(L"%hs", getFileName(TheLAN->GetMyGame()->getMap().str()));
++			const GameSlot *localSlot = theGame->getConstSlot(theGame->getLocalSlotNum());
++			const MapMetaData *mapData = TheMapCache->findMap( TheLAN->GetMyGame()->getMap() );
++			if (mapData && localSlot && localSlot->hasMap())
++			{
++				mapDisplayName.format(L"%ls", mapData->m_displayName.str());
++			}
++			else
++			{
++				mapDisplayName.format(L"%hs", getFileName(TheLAN->GetMyGame()->getMap().str()));
++			}
+ 		}
+ 		UnicodeString old = GadgetStaticTextGetText(textEntryMapDisplay);
+-		if(old.compare(mapDisplayName) != 0)
++		if (old.compare(mapDisplayName) != 0 || s_lastRandomMapShown != isRand)
++		{
++			s_lastRandomMapShown = isRand;
+ 			LanPositionStartSpots();
++		}
  		GadgetStaticTextSetText(textEntryMapDisplay, mapDisplayName);
++		ContraSXUpdateRandomMapButtonVisual(buttonRandomMap, isRand);
  
      GadgetCheckBoxSetChecked( checkboxLimitSuperweapons, theGame->getSuperweaponRestriction() != 0 );
 +    if (checkboxHardRank && GadgetCheckBoxIsChecked( checkboxHardRank ) != theGame->getHardRank()) // Contra SX
@@ -9216,7 +9531,7 @@ index 17c97a6..097df0c 100644
  		Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
      Int index = 0;
      for ( ; index < itemCount; index++ )
-@@ -976,6 +1633,20 @@ void updateGameOptions()
+@@ -976,6 +1721,20 @@ void updateGameOptions()
      }
  
      DEBUG_ASSERTCRASH( index < itemCount, ("Could not find new starting cash amount %d in list", theGame->getStartingCash().countMoney() ) );
@@ -9237,7 +9552,7 @@ index 17c97a6..097df0c 100644
  	}
  }
  
-@@ -1160,6 +1831,10 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
+@@ -1160,6 +1919,10 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
          {
            handleStartingCashSelection();
          }
@@ -9248,7 +9563,30 @@ index 17c97a6..097df0c 100644
          else
          {
  				  for (Int i = 0; i < MAX_SLOTS; i++)
-@@ -1280,6 +1955,10 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
+@@ -1259,6 +2022,22 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
+ 					mapSelectLayout->bringForward();
+ 
+ 				}
++				else if ( buttonRandomMap && controlID == buttonRandomMapID ) // Contra SX: toggle hidden random map mode
++				{
++					if ( TheLAN->AmIHost() && TheLAN->GetMyGame() )
++					{
++						LANGameInfo *myGame = TheLAN->GetMyGame();
++						Bool nowOn = !myGame->isRandomMap();
++						myGame->setRandomMap( nowOn ? 1 : 0 );
++						if ( nowOn )
++							myGame->resetStartSpots();
++						LANPreferences pref;
++						pref["ContraSXRandomMap"] = nowOn ? "Yes" : "No";
++						pref.write();
++						LanPositionStartSpots();
++						PostToLanGameOptions( SEND_GAME_OPTS );
++					}
++				}
+ 				else if ( controlID == buttonStartID )
+ 				{
+ 					if (TheLAN->AmIHost())
+@@ -1280,6 +2059,10 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
          else if ( controlID == checkboxLimitSuperweaponsID )
          {
            handleLimitSuperweaponsClick();
@@ -9259,8 +9597,33 @@ index 17c97a6..097df0c 100644
          }
  				else
  				{
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanMapSelectMenu.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanMapSelectMenu.cpp
+index b79272a..5b0de75 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanMapSelectMenu.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanMapSelectMenu.cpp
+@@ -76,6 +76,7 @@ static const char *gadgetsToHide[] =
+ 	"StaticTextColor",
+ 	"TextEntryMapDisplay",
+ 	"ButtonSelectMap",
++	"ButtonRandomMap",
+ 	"ButtonStart",
+ 	"StaticTextMapPreview",
+ 
+@@ -375,6 +376,12 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
+ 						asciiMap = mapFname;
+ 					else
+ 						asciiMap.translate( map );
++					TheLAN->GetMyGame()->setRandomMap( 0 ); // Contra SX: explicit map turns off random map mode
++					{
++						LANPreferences pref;
++						pref["ContraSXRandomMap"] = "No";
++						pref.write();
++					}
+ 					TheLAN->GetMyGame()->setMap( asciiMap );
+ 					asciiMap.toLower();
+ 					std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(asciiMap);
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MainMenu.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MainMenu.cpp
-index db8977d..02a42d2 100644
+index db8977d..7b403ae 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MainMenu.cpp
 +++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MainMenu.cpp
 @@ -44,6 +44,7 @@
@@ -9306,7 +9669,7 @@ index db8977d..02a42d2 100644
  			if(buttonPushed)
  				break;
  #if defined(RTS_DEBUG) || defined RTS_PROFILE_LEGACY
-@@ -1673,3 +1682,95 @@ void diffReverseSide()
+@@ -1673,3 +1682,98 @@ void diffReverseSide()
  		break;
  	}
  }
@@ -9347,7 +9710,10 @@ index db8977d..02a42d2 100644
 +		fprintf(f, "Mouse over (enabled or not): %s\n", contraSXWindowName(underAny));
 +	}
 +	if (TheDisplay)
-+		fprintf(f, "Display %ux%u windowed %d\n", TheDisplay->getWidth(), TheDisplay->getHeight(), (int)TheDisplay->getWindowed());
++	{
++		extern bool DX8Wrapper_IsBorderless;
++		fprintf(f, "Display %ux%u windowed %d borderless %d\n", TheDisplay->getWidth(), TheDisplay->getHeight(), (int)TheDisplay->getWindowed(), (int)DX8Wrapper_IsBorderless);
++	}
 +	fprintf(f, "Capture: %s, grab: %s, focus: %s\n", contraSXWindowName(TheWindowManager->winGetCapture()),
 +		contraSXWindowName(TheWindowManager->winGetGrabWindow()), contraSXWindowName(TheWindowManager->winGetFocus()));
 +	GameWindow *show[] = { parentMainMenu, mainDrop, buttonSinglePlayer, buttonSkirmish, buttonNetwork };
@@ -9828,10 +10194,24 @@ index 3d115c1..5536756 100644
  		listboxChatWindowScoreScreen->winHide(FALSE);
  	//No academy in LAN
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp
-index d4dc624..1cc6608 100644
+index d4dc624..86f2899 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp
 +++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp
-@@ -127,6 +127,8 @@ static GameWindow *buttonReset = nullptr;
+@@ -109,6 +109,7 @@ static NameKeyType textEntryMapDisplayID = NAMEKEY_INVALID;
+ static NameKeyType buttonExitID = NAMEKEY_INVALID;
+ static NameKeyType buttonStartID = NAMEKEY_INVALID;
+ static NameKeyType buttonSelectMapID = NAMEKEY_INVALID;
++static NameKeyType buttonRandomMapID = NAMEKEY_INVALID; // Contra SX: random map button
+ static NameKeyType buttonResetID = NAMEKEY_INVALID;
+ static NameKeyType windowMapID = NAMEKEY_INVALID;
+ static NameKeyType sliderGameSpeedID = NAMEKEY_INVALID;
+@@ -122,11 +123,14 @@ static GameWindow *parentSkirmishGameOptions = nullptr;
+ static GameWindow *buttonExit = nullptr;
+ static GameWindow *buttonStart = nullptr;
+ static GameWindow *buttonSelectMap = nullptr;
++static GameWindow *buttonRandomMap = nullptr; // Contra SX: random map button
+ static GameWindow *textEntryMapDisplay = nullptr;
+ static GameWindow *buttonReset = nullptr;
  static GameWindow *windowMap = nullptr;
  static GameWindow *textEntryPlayerName = nullptr;
  static GameWindow *checkBoxLimitSuperweapons = nullptr;
@@ -9840,15 +10220,24 @@ index d4dc624..1cc6608 100644
  static GameWindow *comboBoxStartingCash = nullptr;
  static GameWindow *comboBoxPlayer[MAX_SLOTS] = {0};
  
-@@ -358,6 +360,7 @@ Bool SkirmishPreferences::write()
+@@ -135,6 +139,7 @@ static GameWindow *comboBoxColor[MAX_SLOTS] = {0};
+ static GameWindow *comboBoxPlayerTemplate[MAX_SLOTS] = {0};
+ 
+ static GameWindow *comboBoxTeam[MAX_SLOTS] = {0};
++static GameWindow *buttonAccept[MAX_SLOTS] = {0}; // Contra SX: slot status icons (Open/Closed/Bot)
+ 
+ //static GameWindow *buttonStartPosition[MAX_SLOTS] = {0};
+ //
+@@ -358,6 +363,8 @@ Bool SkirmishPreferences::write()
  
    setStartingCash( TheSkirmishGameInfo->getStartingCash() );
    setSuperweaponRestricted( TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
 +  (*this)["ContraSXHardRank"] = TheSkirmishGameInfo->getHardRank() ? "Yes" : "No"; // Contra SX
++  (*this)["ContraSXRandomMap"] = TheSkirmishGameInfo->isRandomMap() ? "Yes" : "No"; // Contra SX
  
  	setSlotList();
  
-@@ -415,6 +418,46 @@ void setFPSTextBox( Int sliderPos )
+@@ -415,6 +422,66 @@ void setFPSTextBox( Int sliderPos )
  	GadgetStaticTextSetText(staticTextGameSpeed, text);
  }
  
@@ -9881,6 +10270,26 @@ index d4dc624..1cc6608 100644
 +	if (TheGameLogic->isInGame())
 +		TheGameLogic->clearGameData(FALSE);
 +	ContraSXNewSkirmishSeed();
++	// Contra SX: if hidden random map mode is active, roll a brand-new map for this rematch
++	if (TheSkirmishGameInfo->isRandomMap())
++	{
++		extern Int ContraSXCountTargetPlayers(const GameInfo *game);
++		extern AsciiString ContraSXPickRandomMap(const GameInfo *game, Bool officialOnly, Int explicitTarget);
++		Int target = (TheSkirmishGameInfo->getRandomMap() >= 2)
++			? TheSkirmishGameInfo->getRandomMap()
++			: ContraSXCountTargetPlayers(TheSkirmishGameInfo);
++		TheSkirmishGameInfo->setRandomMap(target);
++		AsciiString chosen = ContraSXPickRandomMap(TheSkirmishGameInfo, FALSE, target);
++		if (!chosen.isEmpty())
++		{
++			TheSkirmishGameInfo->setMap(chosen);
++			const MapMetaData *md = TheMapCache->findMap(chosen);
++			TheSkirmishGameInfo->setMapCRC(md ? md->m_CRC : 0);
++			TheSkirmishGameInfo->setMapSize(md ? md->m_filesize : 0);
++			for (Int i = 0; i < MAX_SLOTS; ++i)
++				TheSkirmishGameInfo->getSlot(i)->setStartPos(-1);
++		}
++	}
 +	TheWritableGlobalData->m_mapName = TheSkirmishGameInfo->getMap();
 +	TheWritableGlobalData->m_pendingFile = TheSkirmishGameInfo->getMap();
 +	InitRandom(TheSkirmishGameInfo->getSeed());
@@ -9895,7 +10304,7 @@ index d4dc624..1cc6608 100644
  void reallyDoStart()
  {
  	if (TheGameLogic->isInGame())
-@@ -428,6 +471,7 @@ void reallyDoStart()
+@@ -428,6 +495,7 @@ void reallyDoStart()
  		maxFPS = 1000;
  	if (maxFPS < 15)
  		maxFPS = 15;
@@ -9903,7 +10312,84 @@ index d4dc624..1cc6608 100644
  
    TheWritableGlobalData->m_mapName = TheSkirmishGameInfo->getMap();
    TheSkirmishGameInfo->startGame(0);
-@@ -997,6 +1041,13 @@ static void handleStartingCashSelection()
+@@ -466,6 +534,24 @@ static void startPressed()
+ {
+ 
+ 	BOOL isReady = FALSE;
++	// Contra SX: if hidden random map mode is active, secretly roll the map right at game start
++	if (TheSkirmishGameInfo->isRandomMap())
++	{
++		extern Int ContraSXCountTargetPlayers(const GameInfo *game);
++		extern AsciiString ContraSXPickRandomMap(const GameInfo *game, Bool officialOnly, Int explicitTarget);
++		Int target = ContraSXCountTargetPlayers(TheSkirmishGameInfo);
++		TheSkirmishGameInfo->setRandomMap(target);
++		AsciiString chosen = ContraSXPickRandomMap(TheSkirmishGameInfo, FALSE, target);
++		if (!chosen.isEmpty())
++		{
++			TheSkirmishGameInfo->setMap(chosen);
++			const MapMetaData *md = TheMapCache->findMap(chosen);
++			TheSkirmishGameInfo->setMapCRC(md ? md->m_CRC : 0);
++			TheSkirmishGameInfo->setMapSize(md ? md->m_filesize : 0);
++			for (Int i = 0; i < MAX_SLOTS; ++i)
++				TheSkirmishGameInfo->getSlot(i)->setStartPos(-1);
++		}
++	}
+ 	Int playerCount = TheSkirmishGameInfo->getNumPlayers();
+ 	AsciiString lowerMap = TheSkirmishGameInfo->getMap();
+ 	lowerMap.toLower();
+@@ -766,6 +852,35 @@ void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPosition
+ 
+ void positionStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow)
+ {
++	// Contra SX: hidden random map mode in lobby - show mystery '?' preview and hide all start spots/tech/supply icons
++	if (myGame && myGame->isRandomMap() && !myGame->isGameInProgress())
++	{
++		if (mapWindow != nullptr)
++		{
++			mapWindow->winSetUserData(nullptr);
++			const Image *mysteryImg = TheMappedImageCollection
++				? TheMappedImageCollection->findImageByName("ContraSXRandomMapPreview") : nullptr;
++			if (!mysteryImg && TheMappedImageCollection)
++				mysteryImg = TheMappedImageCollection->findImageByName("UnknownMap");
++			if (mysteryImg)
++			{
++				mapWindow->winSetStatus(WIN_STATUS_IMAGE);
++				mapWindow->winSetEnabledImage(0, mysteryImg);
++			}
++			else
++			{
++				mapWindow->winClearStatus(WIN_STATUS_IMAGE);
++			}
++			positionAdditionalImages(nullptr, mapWindow, TRUE);
++		}
++		for (Int i = 0; i < MAX_SLOTS; ++i)
++		{
++			if (buttonMapStartPositions[i] != nullptr)
++				buttonMapStartPositions[i]->winHide(TRUE);
++		}
++		return;
++	}
++
+ 	AsciiString localMapFname = myGame->getMap();
+ 	if (!myGame->isGameInProgress())
+ 	{
+@@ -785,6 +900,15 @@ void positionStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[]
+ 
+ void updateMapStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], Bool onLoadScreen )
+ {
++	if (myGame && myGame->isRandomMap() && !onLoadScreen && !myGame->isGameInProgress())
++	{
++		for (Int i = 0; i < MAX_SLOTS; ++i)
++		{
++			if (buttonMapStartPositions[i] != nullptr)
++				buttonMapStartPositions[i]->winHide(TRUE);
++		}
++		return;
++	}
+ 	AsciiString lowerMap = myGame->getMap();
+ 	lowerMap.toLower();
+ 	std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
+@@ -997,6 +1121,184 @@ static void handleStartingCashSelection()
    }
  }
  
@@ -9914,10 +10400,187 @@ index d4dc624..1cc6608 100644
 +    TheSkirmishGameInfo->setHardRank( GadgetCheckBoxIsChecked( checkBoxHardRank ) );
 +}
 +
++// Contra SX: check whether active game text uses Cyrillic (Ukrainian/Russian localization)
++static Bool contraSXIsCyrillicUI()
++{
++  UnicodeString probe = TheGameText ? TheGameText->fetch("GUI:SelectMap") : UnicodeString::TheEmptyString;
++  const WideChar *p = probe.str();
++  if (!p)
++    return FALSE;
++  for (; *p; ++p)
++  {
++    if (*p >= 0x0400 && *p <= 0x04FF)
++      return TRUE;
++  }
++  return FALSE;
++}
++
++// Contra SX: set caption and tooltip for the lobby Random Map toggle button with language-aware fallback
++void ContraSXSetupRandomMapButton( GameWindow *btn )
++{
++  if (!btn)
++    return;
++  const Bool cyr = contraSXIsCyrillicUI();
++  Bool exists = FALSE;
++  UnicodeString text = TheGameText->fetch("GUI:ContraSXRandomMap", &exists);
++  btn->winSetText(exists ? text : UnicodeString(cyr ? L"\u0412\u0438\u043F\u0430\u0434\u043A\u043E\u0432\u0430" : L"Random"));
++  text = TheGameText->fetch("TOOLTIP:ContraSXRandomMap", &exists);
++  btn->winSetTooltip(exists ? text : UnicodeString(cyr
++    ? L"\u0420\u0435\u0436\u0438\u043C \u0432\u0438\u043F\u0430\u0434\u043A\u043E\u0432\u043E\u0457 \u043A\u0430\u0440\u0442\u0438: \u043A\u0430\u0440\u0442\u0430 \u043F\u0440\u0438\u0445\u043E\u0432\u0430\u043D\u0430 \u0437\u043D\u0430\u043A\u043E\u043C ? \u0456 \u0437\u043C\u0456\u043D\u044E\u0454\u0442\u044C\u0441\u044F \u043A\u043E\u0436\u043D\u043E\u0457 \u0433\u0440\u0438 \u0437\u0430 \u043A\u0456\u043B\u044C\u043A\u0456\u0441\u0442\u044E \u0433\u0440\u0430\u0432\u0446\u0456\u0432 \u0456 \u0432\u0456\u0434\u043A\u0440\u0438\u0442\u0438\u0445 \u0441\u043B\u043E\u0442\u0456\u0432"
++    : L"Random map mode: map stays hidden (?) and changes every game for players + open slots"));
++}
++
++// Contra SX: visually highlight the Random Map button when active
++void ContraSXUpdateRandomMapButtonVisual( GameWindow *btn, Bool active )
++{
++  if (!btn)
++    return;
++  if (active)
++  {
++    btn->winSetEnabledTextColors(GameMakeColor(115, 255, 125, 255), GameMakeColor(0, 0, 0, 255));
++    btn->winSetDisabledTextColors(GameMakeColor(90, 190, 100, 255), GameMakeColor(20, 32, 24, 255));
++  }
++  else
++  {
++    btn->winSetEnabledTextColors(GameMakeColor(255, 255, 255, 255), GameMakeColor(0, 0, 0, 255));
++    btn->winSetDisabledTextColors(GameMakeColor(64, 64, 92, 255), GameMakeColor(31, 32, 47, 255));
++  }
++}
++
++// Contra SX: count active non-observer players + open slots (closed slots are ignored, min 2)
++Int ContraSXCountTargetPlayers( const GameInfo *game )
++{
++  if (!game)
++    return 2;
++  Int targetPlayers = 0;
++  for (Int i = 0; i < MAX_SLOTS; ++i)
++  {
++    const GameSlot *slot = game->getConstSlot(i);
++    if (!slot)
++      continue;
++    if (slot->isOpen())
++      ++targetPlayers;
++    else if (slot->isOccupied() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
++      ++targetPlayers;
++  }
++  if (targetPlayers < 2)
++    targetPlayers = 2;
++  if (targetPlayers > MAX_SLOTS)
++    targetPlayers = MAX_SLOTS;
++  return targetPlayers;
++}
++
++// Contra SX: mystery map label shown in lobby while Random Map mode is active
++UnicodeString ContraSXFormatRandomMapTitle( const GameInfo *game )
++{
++  Int target = (game && game->getRandomMap() >= 2) ? game->getRandomMap() : ContraSXCountTargetPlayers(game);
++  UnicodeString out;
++  if (contraSXIsCyrillicUI())
++    out.format(L"\u0412\u0438\u043F\u0430\u0434\u043A\u043E\u0432\u0430 \u043A\u0430\u0440\u0442\u0430 (%d)", target);
++  else
++    out.format(L"Random Map (%d)", target);
++  return out;
++}
++
++// Contra SX: pick a random multiplayer map deterministically from seed (shared by LAN Rematch)
++// or with hardware entropy. Matches explicitTarget (or players + open slots), avoids repeating curMap.
++AsciiString ContraSXPickRandomMapSeeded( const GameInfo *game, UnsignedInt seed, Bool officialOnly, Int explicitTarget )
++{
++  if (!game || !TheMapCache)
++    return AsciiString::TheEmptyString;
++
++  TheMapCache->updateCache();
++
++  Int targetPlayers = (explicitTarget >= 2 && explicitTarget <= MAX_SLOTS)
++    ? explicitTarget : ContraSXCountTargetPlayers(game);
++
++  AsciiString curMap = game->getMap();
++  curMap.toLower();
++
++  std::vector<AsciiString> exactMaps;
++  std::vector<AsciiString> largerMaps;
++  Int bestLargerPlayers = MAX_SLOTS + 1;
++  std::vector<AsciiString> anyMaps;
++  Int bestAnyPlayers = 0;
++
++  for (MapCache::const_iterator it = TheMapCache->begin(); it != TheMapCache->end(); ++it)
++  {
++    const AsciiString &mapName = it->first;
++    const MapMetaData &md = it->second;
++    if (!md.m_isMultiplayer || md.m_displayName.isEmpty() || md.m_numPlayers < 2)
++      continue;
++    if (officialOnly && !md.m_isOfficial)
++      continue;
++#if RTS_ZEROHOUR
++    if (!mapName.compare("maps\\armored fury\\armored fury.map") ||
++        !mapName.compare("maps\\scorched earth\\scorched earth.map"))
++      continue;
++#endif
++    if (md.m_numPlayers == targetPlayers)
++    {
++      exactMaps.push_back(mapName);
++    }
++    else if (md.m_numPlayers > targetPlayers)
++    {
++      if (md.m_numPlayers < bestLargerPlayers)
++      {
++        bestLargerPlayers = md.m_numPlayers;
++        largerMaps.clear();
++      }
++      if (md.m_numPlayers == bestLargerPlayers)
++        largerMaps.push_back(mapName);
++    }
++    if (md.m_numPlayers > bestAnyPlayers)
++    {
++      bestAnyPlayers = md.m_numPlayers;
++      anyMaps.clear();
++    }
++    if (md.m_numPlayers == bestAnyPlayers)
++      anyMaps.push_back(mapName);
++  }
++
++  const std::vector<AsciiString> &pool = !exactMaps.empty() ? exactMaps : (!largerMaps.empty() ? largerMaps : anyMaps);
++  if (pool.empty())
++    return AsciiString::TheEmptyString;
++
++  std::vector<AsciiString> candidates;
++  candidates.reserve(pool.size());
++  for (size_t i = 0; i < pool.size(); ++i)
++  {
++    if (pool[i] != curMap)
++      candidates.push_back(pool[i]);
++  }
++  const std::vector<AsciiString> &pickFrom = candidates.empty() ? pool : candidates;
++
++  UnsignedInt h = seed * 2654435761u + 1013904223u;
++  h ^= h >> 16;
++  h *= 2246822519u;
++  h ^= h >> 13;
++  return pickFrom[(size_t)(h % (UnsignedInt)pickFrom.size())];
++}
++
++AsciiString ContraSXPickRandomMap( const GameInfo *game, Bool officialOnly, Int explicitTarget )
++{
++  static UnsignedInt s_randState = 0;
++  LARGE_INTEGER qpc;
++  QueryPerformanceCounter(&qpc);
++  UnsignedInt entropy = (UnsignedInt)qpc.LowPart ^ ((UnsignedInt)qpc.HighPart << 7) ^ (UnsignedInt)GetTickCount();
++  s_randState = (s_randState * 1664525u + 1013904223u) ^ entropy;
++  s_randState ^= s_randState >> 17;
++  s_randState ^= s_randState << 5;
++  return ContraSXPickRandomMapSeeded(game, s_randState, officialOnly, explicitTarget);
++}
++
  static void handleLimitSuperweaponsClick()
  {
    GameInfo *myGame = TheSkirmishGameInfo;
-@@ -1033,6 +1084,7 @@ void InitSkirmishGameGadgets()
+@@ -1028,17 +1330,21 @@ void InitSkirmishGameGadgets()
+ 	buttonStartID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:ButtonStart" );
+ 	textEntryMapDisplayID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:TextEntryMapDisplay" );
+ 	buttonSelectMapID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:ButtonSelectMap" );
++	buttonRandomMapID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:ButtonRandomMap" );
+ 	buttonResetID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:ButtonReset" );
+ 	windowMapID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:MapWindow" );
  	staticTextGameSpeedID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:StaticTextGameSpeed" );
    checkBoxLimitSuperweaponsID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:CheckboxLimitSuperweapons" );
    comboBoxStartingCashID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:ComboBoxStartingCash" );
@@ -9925,7 +10588,15 @@ index d4dc624..1cc6608 100644
  
  	// Initialize the pointers to our gadgets
  	parentSkirmishGameOptions = TheWindowManager->winGetWindowFromId( nullptr, parentSkirmishGameOptionsID );
-@@ -1054,6 +1106,18 @@ void InitSkirmishGameGadgets()
+ 	DEBUG_ASSERTCRASH(parentSkirmishGameOptions, ("Could not find the parentSkirmishGameOptions" ));
+ 	buttonSelectMap = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions,buttonSelectMapID  );
+ 	DEBUG_ASSERTCRASH(buttonSelectMap, ("Could not find the buttonSelectMap"));
++	buttonRandomMap = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, buttonRandomMapID );
++	ContraSXSetupRandomMapButton( buttonRandomMap );
+ 	buttonStart = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions,buttonStartID  );
+ 	DEBUG_ASSERTCRASH(buttonStart, ("Could not find the buttonStart"));
+ 	buttonExit = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions,  buttonExitID);
+@@ -1054,6 +1360,18 @@ void InitSkirmishGameGadgets()
    comboBoxStartingCash = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, comboBoxStartingCashID );
    DEBUG_ASSERTCRASH(comboBoxStartingCash, ("Could not find the comboBoxStartingCash"));
    PopulateStartingCashComboBox(comboBoxStartingCash, TheSkirmishGameInfo );
@@ -9944,7 +10615,96 @@ index d4dc624..1cc6608 100644
  
  	textEntryPlayerNameID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:TextEntryPlayerName" );
    textEntryPlayerName = TheWindowManager->winGetWindowFromId( nullptr, textEntryPlayerNameID );
-@@ -1234,6 +1298,8 @@ void updateSkirmishGameOptions()
+@@ -1129,6 +1447,10 @@ void InitSkirmishGameGadgets()
+ 		buttonMapStartPositionID[i] = TheNameKeyGenerator->nameToKey( tmpString );
+ 		buttonMapStartPosition[i] = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, buttonMapStartPositionID[i] );
+ 		DEBUG_ASSERTCRASH(buttonMapStartPosition[i], ("Could not find the ButtonMapStartPosition[%d]",i ));
++
++		// Contra SX: optional slot status icon column (ButtonAccept0..7)
++		tmpString.format("SkirmishGameOptionsMenu.wnd:ButtonAccept%d", i);
++		buttonAccept[i] = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, TheNameKeyGenerator->nameToKey( tmpString ) );
+ 	}
+ 
+ 	for (i = 0; i < MAX_SLOTS; ++i)
+@@ -1151,17 +1473,25 @@ void skirmishUpdateSlotList()
+   {
+     doUpdateSlotList = FALSE;
+ 
+-	  AsciiString lowerMap = TheSkirmishGameInfo->getMap();
+-	  lowerMap.toLower();
+-	  std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
+-	  if (it != TheMapCache->end())
+-	  {
+-      GadgetStaticTextSetText(textEntryMapDisplay, it->second.m_displayName);
++    if (TheSkirmishGameInfo->isRandomMap())
++    {
++      GadgetStaticTextSetText(textEntryMapDisplay, ContraSXFormatRandomMapTitle(TheSkirmishGameInfo));
++    }
++    else
++    {
++      AsciiString lowerMap = TheSkirmishGameInfo->getMap();
++      lowerMap.toLower();
++      std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
++      if (it != TheMapCache->end())
++      {
++        GadgetStaticTextSetText(textEntryMapDisplay, it->second.m_displayName);
++      }
+     }
++    ContraSXUpdateRandomMapButtonVisual(buttonRandomMap, TheSkirmishGameInfo->isRandomMap());
+     GadgetTextEntrySetText( textEntryPlayerName, TheSkirmishGameInfo->getSlot(0)->getName() );
+     UpdateSlotList( TheSkirmishGameInfo, comboBoxPlayer,
+ 										comboBoxColor, comboBoxPlayerTemplate,
+-									  comboBoxTeam, nullptr, buttonStart, buttonMapStartPosition );
++									  comboBoxTeam, buttonAccept, buttonStart, buttonMapStartPosition );
+ 		updateMapStartSpots(TheSkirmishGameInfo, buttonMapStartPosition, FALSE);
+     doUpdateSlotList = TRUE;
+   }
+@@ -1198,6 +1528,7 @@ static const char *perPlayerGadgetsToHide[] =
+ 	"ComboBoxTeam",
+ 	"ComboBoxColor",
+ 	"ComboBoxPlayerTemplate",
++	"ButtonAccept",
+ 	nullptr
+ };
+ 
+@@ -1207,19 +1538,28 @@ static const char *perPlayerGadgetsToHide[] =
+ void updateSkirmishGameOptions()
+ {
+ 	Bool isSkirmish = TRUE;
+-	const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
+-	if (md)
++	if (TheSkirmishGameInfo->isRandomMap())
+ 	{
+-		isSkirmish = md->m_isMultiplayer; // we can now select solo campaign maps in Skirmish.
+-    GadgetStaticTextSetText(textEntryMapDisplay, md->m_displayName);
++		isSkirmish = TRUE;
++		GadgetStaticTextSetText(textEntryMapDisplay, ContraSXFormatRandomMapTitle(TheSkirmishGameInfo));
+ 	}
+ 	else
+ 	{
+-		DEBUG_CRASH(("map not found, should not happen"));
+-		UnicodeString mapDisplay;
+-		mapDisplay.translate(AsciiString(TheSkirmishGameInfo->getMap().str()));
+-		GadgetStaticTextSetText(textEntryMapDisplay, mapDisplay);
++		const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
++		if (md)
++		{
++			isSkirmish = md->m_isMultiplayer; // we can now select solo campaign maps in Skirmish.
++			GadgetStaticTextSetText(textEntryMapDisplay, md->m_displayName);
++		}
++		else
++		{
++			DEBUG_CRASH(("map not found, should not happen"));
++			UnicodeString mapDisplay;
++			mapDisplay.translate(AsciiString(TheSkirmishGameInfo->getMap().str()));
++			GadgetStaticTextSetText(textEntryMapDisplay, mapDisplay);
++		}
+ 	}
++	ContraSXUpdateRandomMapButtonVisual(buttonRandomMap, TheSkirmishGameInfo->isRandomMap());
+ 	if (isSkirmish)
+ 	{
+ 		ShowUnderlyingGUIElements(TRUE, layoutFilename, parentName, gadgetsToHide, perPlayerGadgetsToHide );
+@@ -1234,6 +1574,8 @@ void updateSkirmishGameOptions()
  	}
  
    GadgetCheckBoxSetChecked( checkBoxLimitSuperweapons, TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
@@ -9953,15 +10713,37 @@ index d4dc624..1cc6608 100644
    Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
    Int index = 0;
    for ( ; index < itemCount; index++ )
-@@ -1318,6 +1384,7 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
+@@ -1318,6 +1660,8 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
  
    TheSkirmishGameInfo->setStartingCash( prefs.getStartingCash() );
    TheSkirmishGameInfo->setSuperweaponRestriction( prefs.getSuperweaponRestricted() ? 1 : 0 );
 +  TheSkirmishGameInfo->setHardRank( prefs.getBool( "ContraSXHardRank", FALSE ) ); // Contra SX
++  TheSkirmishGameInfo->setRandomMap( (buttonRandomMap && prefs.getBool( "ContraSXRandomMap", FALSE )) ? 1 : 0 ); // Contra SX
  
    TheSkirmishGameInfo->setMap(prefs.getPreferredMap());
  	const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
-@@ -1644,6 +1711,10 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
+@@ -1630,6 +1974,20 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
+ 					skirmishMapSelectLayout->bringForward();
+ 
+ 				}
++				else if ( buttonRandomMap && controlID == buttonRandomMapID ) // Contra SX: toggle hidden random map mode
++				{
++					sandboxOk = FALSE;
++					Bool nowOn = !TheSkirmishGameInfo->isRandomMap();
++					TheSkirmishGameInfo->setRandomMap( nowOn ? 1 : 0 );
++					if ( nowOn )
++					{
++						for ( Int i = 0; i < MAX_SLOTS; ++i )
++							TheSkirmishGameInfo->getSlot( i )->setStartPos( -1 );
++					}
++					ContraSXUpdateRandomMapButtonVisual( buttonRandomMap, nowOn );
++					skirmishPositionStartSpots();
++					skirmishUpdateSlotList();
++				}
+ 				else if ( controlID == buttonStartID )
+ 				{
+ 					buttonPushed = TRUE;
+@@ -1644,6 +2002,10 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
  					stats.write();
  					populateSkirmishBattleHonors();
  				}
@@ -9972,6 +10754,29 @@ index d4dc624..1cc6608 100644
          else if ( controlID == checkBoxLimitSuperweaponsID )
          {
            handleLimitSuperweaponsClick();
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishMapSelectMenu.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishMapSelectMenu.cpp
+index e010311..922eb3e 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishMapSelectMenu.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishMapSelectMenu.cpp
+@@ -230,6 +230,10 @@ void showSkirmishGameOptionsUnderlyingGUIElements( Bool show )
+ 	win	= TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey("SkirmishGameOptionsMenu.wnd:ButtonSelectMap") );
+ 	win->winHide( !show );
+ 
++	win	= TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey("SkirmishGameOptionsMenu.wnd:ButtonRandomMap") );
++	if (win)
++		win->winHide( !show );
++
+ 	win	= TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey("SkirmishGameOptionsMenu.wnd:ButtonStart") );
+ 	win->winHide( !show );
+ 
+@@ -556,6 +560,7 @@ WindowMsgHandledType SkirmishMapSelectMenuSystem( GameWindow *window, UnsignedIn
+ 						asciiMap = mapFname;
+ 					else
+ 						asciiMap.translate( map );
++					TheSkirmishGameInfo->setRandomMap( 0 ); // Contra SX: explicit map turns off random map mode
+ 					TheSkirmishGameInfo->setMap( asciiMap );
+ 
+ 					const MapMetaData *md = TheMapCache->findMap(asciiMap);
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GameClient.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GameClient.cpp
 index 58e4903..8509545 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameClient/GameClient.cpp
@@ -17231,6 +18036,71 @@ index 275119c..7d09642 100644
  }
  
  // ------------------------------------------------------------------------------------------------
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameNetwork/GUIUtil.cpp b/GeneralsMD/Code/GameEngine/Source/GameNetwork/GUIUtil.cpp
+index 20dfd43..8230602 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameNetwork/GUIUtil.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameNetwork/GUIUtil.cpp
+@@ -30,6 +30,7 @@
+ #include "GameNetwork/GUIUtil.h"
+ #include "GameNetwork/NetworkDefs.h"
+ #include "GameClient/GameWindowManager.h"
++#include "GameClient/Image.h"
+ #include "GameClient/MapUtil.h"
+ #include "Common/NameKeyGenerator.h"
+ 
+@@ -431,6 +432,16 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
+ 				if(i!= 0 && buttonAccept && buttonAccept[i])
+ 				{
+ 					buttonAccept[i]->winHide(FALSE);
++					// Contra SX: restore ReadyDot images in case this slot previously showed an Open/Closed/Bot icon
++					if (TheMappedImageCollection)
++					{
++						const Image *readyOn = TheMappedImageCollection->findImageByName("ReadyDot-Green");
++						const Image *readyOff = TheMappedImageCollection->findImageByName("ReadyDot-Red");
++						if (readyOn)
++							buttonAccept[i]->winSetEnabledImage(0, readyOn);
++						if (readyOff)
++							buttonAccept[i]->winSetDisabledImage(0, readyOff);
++					}
+ 				//Color In the little accepted boxes
+ 					if(slot->isAccepted())
+ 					{
+@@ -451,8 +462,33 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
+ 			else
+ 			{
+ 				GadgetComboBoxSetSelectedPos(comboPlayer[i], slot->getState(), TRUE);
+-        if( buttonAccept &&  buttonAccept[i] )
+-				  buttonAccept[i]->winHide(TRUE);
++        if( buttonAccept && buttonAccept[i] )
++				{
++					// Contra SX: show slot status icon (Open, Closed, Easy/Medium/Hard Bot)
++					const char *iconName = nullptr;
++					switch (slot->getState())
++					{
++						case SLOT_OPEN:      iconName = "ContraSXSlotOpen"; break;
++						case SLOT_CLOSED:    iconName = "ContraSXSlotClosed"; break;
++						case SLOT_EASY_AI:   iconName = "ContraSXSlotBotEasy"; break;
++						case SLOT_MED_AI:    iconName = "ContraSXSlotBotMed"; break;
++						case SLOT_BRUTAL_AI: iconName = "ContraSXSlotBotHard"; break;
++						default: break;
++					}
++					const Image *icon = (iconName && TheMappedImageCollection)
++						? TheMappedImageCollection->findImageByName(iconName) : nullptr;
++					if (icon)
++					{
++						buttonAccept[i]->winSetEnabledImage(0, icon);
++						buttonAccept[i]->winSetDisabledImage(0, icon);
++						buttonAccept[i]->winEnable(TRUE);
++						buttonAccept[i]->winHide(FALSE);
++					}
++					else
++					{
++						buttonAccept[i]->winHide(TRUE);
++					}
++				}
+ 			}
+ /*
+ 			if (myGame->getLocalSlotNum() == i && i!=0)
 diff --git a/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameLogic/W3DGhostObject.h b/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameLogic/W3DGhostObject.h
 index df6fbdc..e6d2b1e 100644
 --- a/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameLogic/W3DGhostObject.h
@@ -18164,7 +19034,7 @@ index 7884d96..9ede0c5 100644
  	GhostObjectManager::xfer( xfer );
  
 diff --git a/GeneralsMD/Code/Main/WinMain.cpp b/GeneralsMD/Code/Main/WinMain.cpp
-index 864c557..a5f4dbb 100644
+index 864c557..0a9007d 100644
 --- a/GeneralsMD/Code/Main/WinMain.cpp
 +++ b/GeneralsMD/Code/Main/WinMain.cpp
 @@ -71,6 +71,15 @@
@@ -18183,7 +19053,37 @@ index 864c557..a5f4dbb 100644
  HINSTANCE ApplicationHInstance = nullptr;  ///< our application instance
  HWND ApplicationHWnd = nullptr;  ///< our application window handle
  Win32Mouse *TheWin32Mouse = nullptr;  ///< for the WndProc() only
-@@ -684,7 +693,7 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT message,
+@@ -319,9 +328,12 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT message,
+ 		{
+ 			//-------------------------------------------------------------------------
+ 			case WM_NCHITTEST:
+-				// Prevent the user from selecting the menu in fullscreen mode
+-				if( !TheGlobalData->m_windowed )
+-					return HTCLIENT;
++				// Prevent the user from selecting the menu in fullscreen or borderless mode
++				{
++					extern bool DX8Wrapper_IsBorderless;
++					if( !TheGlobalData->m_windowed || DX8Wrapper_IsBorderless )
++						return HTCLIENT;
++				}
+ 				break;
+ 
+ 			//-------------------------------------------------------------------------
+@@ -359,8 +371,11 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT message,
+ 					case SC_SIZE:
+ 					case SC_MAXIMIZE:
+ 					case SC_MONITORPOWER:
+-						if( !TheGlobalData->m_windowed )
+-							return 1;
++						{
++							extern bool DX8Wrapper_IsBorderless;
++							if( !TheGlobalData->m_windowed || DX8Wrapper_IsBorderless )
++								return 1;
++						}
+ 						break;
+ 				}
+ 				break;
+@@ -684,7 +699,7 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT message,
  	}
  	return 0;*/
  
@@ -18192,7 +19092,7 @@ index 864c557..a5f4dbb 100644
  
  }
  
-@@ -699,12 +708,15 @@ static Bool initializeAppWindows( HINSTANCE hInstance, Int nCmdShow, Bool runWin
+@@ -699,17 +714,24 @@ static Bool initializeAppWindows( HINSTANCE hInstance, Int nCmdShow, Bool runWin
  
  	// register the window class
  
@@ -18210,9 +19110,44 @@ index 864c557..a5f4dbb 100644
 +  RegisterClassW( &wndClass );
  
     // Create our main window
++	extern bool DX8Wrapper_IsBorderless;
++	const Bool isBorderless = runWindowed && DX8Wrapper_IsBorderless;
  	windowStyle =  WS_POPUP|WS_VISIBLE;
-@@ -727,8 +739,8 @@ static Bool initializeAppWindows( HINSTANCE hInstance, Int nCmdShow, Bool runWin
+-	if (runWindowed)
++	if (runWindowed && !isBorderless)
+ 		windowStyle |= WS_MINIMIZEBOX | WS_SYSMENU | WS_DLGFRAME | WS_CAPTION;
++	else if (isBorderless)
++		windowStyle |= WS_MINIMIZEBOX | WS_SYSMENU;
+ 	else
+ 		windowStyle |= WS_EX_TOPMOST | WS_SYSMENU;
  
+@@ -719,26 +741,37 @@ static Bool initializeAppWindows( HINSTANCE hInstance, Int nCmdShow, Bool runWin
+ 	rect.right = startWidth;
+ 	rect.bottom = startHeight;
+ 	AdjustWindowRect (&rect, windowStyle, FALSE);
+-	if (runWindowed) {
++	if (runWindowed && !isBorderless) {
+ 		// Makes the normal debug 800x600 window center in the screen.
+ 		startWidth = DEFAULT_DISPLAY_WIDTH;
+ 		startHeight= DEFAULT_DISPLAY_HEIGHT;
+ 	}
+ 
++	Int winX = (GetSystemMetrics( SM_CXSCREEN ) / 2) - (startWidth / 2);
++	Int winY = (GetSystemMetrics( SM_CYSCREEN ) / 2) - (startHeight / 2);
++	Int winW = rect.right - rect.left;
++	Int winH = rect.bottom - rect.top;
++	if (isBorderless) {
++		MONITORINFO mi = { sizeof(MONITORINFO) };
++		POINT ptZero = { 0, 0 };
++		HMONITOR mon = MonitorFromPoint(ptZero, MONITOR_DEFAULTTOPRIMARY);
++		if (mon && GetMonitorInfo(mon, &mi)) {
++			winX = mi.rcMonitor.left;
++			winY = mi.rcMonitor.top;
++			winW = mi.rcMonitor.right - mi.rcMonitor.left;
++			winH = mi.rcMonitor.bottom - mi.rcMonitor.top;
++		}
++	}
++
  	gInitializing = true;
  
 -  HWND hWnd = CreateWindow( TEXT("Game Window"),
@@ -18220,9 +19155,32 @@ index 864c557..a5f4dbb 100644
 +  HWND hWnd = CreateWindowW( L"Game Window",
 +                            L"Command and Conquer Generals",
                              windowStyle,
- 														(GetSystemMetrics( SM_CXSCREEN ) / 2) - (startWidth / 2), // original position X
- 														(GetSystemMetrics( SM_CYSCREEN ) / 2) - (startHeight / 2),// original position Y
-@@ -805,6 +817,49 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
+-														(GetSystemMetrics( SM_CXSCREEN ) / 2) - (startWidth / 2), // original position X
+-														(GetSystemMetrics( SM_CYSCREEN ) / 2) - (startHeight / 2),// original position Y
+-														// Lorenzen nudged the window higher
+-														// so the constantdebug report would
+-														// not get obliterated by assert windows, thank you.
+-														//(GetSystemMetrics( SM_CXSCREEN ) / 2) - (startWidth / 2),   //this works with any screen res
+-														//(GetSystemMetrics( SM_CYSCREEN ) / 25) - (startHeight / 25),//this works with any screen res
+-														rect.right-rect.left,
+-														rect.bottom-rect.top,
++														winX,
++														winY,
++														winW,
++														winH,
+ 														nullptr,
+ 														nullptr,
+ 														hInstance,
+@@ -760,7 +793,7 @@ static Bool initializeAppWindows( HINSTANCE hInstance, Int nCmdShow, Bool runWin
+ 	// save our application window handle for future use
+ 	ApplicationHWnd = hWnd;
+ 	gInitializing = false;
+-	if (!runWindowed) {
++	if (!runWindowed || isBorderless) {
+ 		gDoPaint = false;
+ 	}
+ 
+@@ -805,6 +838,49 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
  	try {
  
  		SetUnhandledExceptionFilter( UnHandledExceptionFilter );

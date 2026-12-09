@@ -22,7 +22,7 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Generals SX")]
 [assembly: System.Reflection.AssemblyProduct("Generals SX")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 
 namespace ContraSXModern
 {
@@ -824,7 +824,7 @@ namespace ContraSXModern
 			{ "GenPicGoo", "False" }, { "GenPicDef", "True" }, { "LangF", "True" }, { "Fog", "False" }, { "WaterEffects", "True" },
 			{ "ExtraBuildingProps", "True" }, { "ControlBarPro", "True" }, { "ControlBarContra", "False" },
 			{ "ControlBarStandard", "False" }, { "CameosDouble", "True" }, { "CameosStandard", "False" },
-			{ "Quickstart", "True" }, { "Windowed", "False" } };
+			{ "Quickstart", "True" }, { "Windowed", "False" }, { "Borderless", "False" } };
 
 		public Settings(string path)
 		{
@@ -1482,11 +1482,24 @@ namespace ContraSXModern
 			launchHdr.Bounds = new Rectangle(lx, Theme.S(334), lw, Theme.S(20));
 			Controls.Add(launchHdr);
 
-			CheckRow windowed = new CheckRow { Text = "У вікні", Checked = settings.Get("Windowed"), Bounds = new Rectangle(lx, Theme.S(362), lw, Theme.S(28)), BackColor = Theme.Surface };
-			windowed.Changed += delegate { settings.Set("Windowed", windowed.Checked); settings.Save(); };
-			CheckRow quick = new CheckRow { Text = "Без вступних роликів", Checked = settings.Get("Quickstart"), Bounds = new Rectangle(lx, Theme.S(394), lw, Theme.S(28)), BackColor = Theme.Surface };
+			int dispMode = settings.Get("Borderless") ? 1 : settings.Get("Windowed") ? 2 : 0;
+			Segmented displayMode = new Segmented
+			{
+				FitWidth = lw,
+				Options = new[] { "Повний екран", "Без рамки", "У вікні" },
+				Selected = dispMode,
+				BackColor = Theme.Surface,
+				Location = new Point(lx, Theme.S(360))
+			};
+			displayMode.Changed += delegate
+			{
+				settings.Set("Borderless", displayMode.Selected == 1);
+				settings.Set("Windowed", displayMode.Selected == 2);
+				settings.Save();
+			};
+			CheckRow quick = new CheckRow { Text = "Без вступних роликів", Checked = settings.Get("Quickstart"), Bounds = new Rectangle(lx, Theme.S(400), lw, Theme.S(28)), BackColor = Theme.Surface };
 			quick.Changed += delegate { settings.Set("Quickstart", quick.Checked); settings.Save(); };
-			Controls.Add(windowed); Controls.Add(quick);
+			Controls.Add(displayMode); Controls.Add(quick);
 
 			// Section: Tools (2x2 clean grid)
 			SectionHeader toolsHdr = new SectionHeader("ІНСТРУМЕНТИ", Theme.Surface);
@@ -2069,7 +2082,8 @@ namespace ContraSXModern
 				settings.Save();
 				game.EnableParts(settings);
 				game.InstallExe();
-				string args = (settings.Get("Windowed") ? "-win " : "") + (settings.Get("Quickstart") ? "-quickstart -nologo" : "");
+				string modeArg = settings.Get("Borderless") ? "-borderless " : settings.Get("Windowed") ? "-win " : "";
+				string args = modeArg + (settings.Get("Quickstart") ? "-quickstart -nologo" : "");
 				ProcessStartInfo psi = new ProcessStartInfo(game.F("generals.exe"), args.Trim());
 				psi.WorkingDirectory = game.Dir;
 				psi.UseShellExecute = true;

@@ -287,19 +287,20 @@ def english_archive(data, original_hotkeys):
 
 def language():
     for base, folder in LANG_UA:
-        path, bak = contra_archive(base), os.path.join(CONTRA_BAK, base + '.ctr')
+        path = contra_archive(base)
         files = folder_files(os.path.join(CS, folder))
-        if not path or not os.path.exists(bak) or not files:
-            log('%s or its backup / Contra_S\\%s not found - not changed' % (base, folder))
+        if not path or not files:
+            log('%s or Contra_S\\%s not found - not changed' % (base, folder))
             continue
         # files: Data\English\generals.csf (+ HeaderTemplate.ini, Language.ini), paths as in the game
         write_archive(path, build_big(files), '%s (Ukrainian, Contra_S\\%s)' % (os.path.basename(path), folder))
     for base in LANG_EN:
         path, bak = contra_archive(base), os.path.join(CONTRA_BAK, base + '.ctr')
-        if not path or not os.path.exists(bak):
-            log(base + ' or its backup not found - not changed')
+        src = bak if os.path.exists(bak) else path
+        if not path or not src:
+            log(base + ' not found - not changed')
             continue
-        write_archive(path, english_archive(open(bak, 'rb').read(), 'Leikeze' not in base),
+        write_archive(path, english_archive(open(src, 'rb').read(), 'Leikeze' not in base),
                       '%s (English, Contra original + Contra SX labels)' % os.path.basename(path))
     remove(os.path.join(GAME, '!!!!Contra_S_Ukrainian.big'), '!!!!Contra_S_Ukrainian.big (now inside the Russian archives)')
 
