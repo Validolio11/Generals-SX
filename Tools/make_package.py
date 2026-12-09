@@ -18,6 +18,7 @@ SKIP_NAMES = {'launcher.ini', 'options_swapped.flag', 'hook.log', 'layout.txt', 
 SKIP_DIRS = {os.path.normpath(p) for p in (r'Contra_S\UI_Scale\current', r'Contra_S\CrashLogs', r'Contra_S\Backup',
                                            r'Contra_S\Engine_SH', r'Contra_S\SuperHackers',
                                            r'Contra_S\Profiler',
+                                           r'Contra_S\Cursors', # packed directly into Data\Cursors\ below
                                            r'Contra_S\DXVK',    # DXVK: local test, not for the friend yet
                                            r'Contra_S\Docs')}   # design notes (bot AI plan)
 HOTKEY_ARCHIVES = ('!ContraXBeta2_HotkeysOriginal_Russian', '!ContraXBeta2_HotkeysLeikeze_Russian',
@@ -50,12 +51,20 @@ def package_files():
 
 def make_package():
     files = package_files()
+    cursors_dir = os.path.join(GAME, 'Contra_S', 'Cursors')
+    cursor_files = []
+    if os.path.isdir(cursors_dir):
+        for n in sorted(os.listdir(cursors_dir)):
+            if n.lower().endswith(('.ani', '.cur')):
+                cursor_files.append((os.path.join(cursors_dir, n), os.path.join('Data', 'Cursors', n)))
     path = os.path.join(GAME, PACKAGE)
     with zipfile.ZipFile(path + '.new', 'w', zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(os.path.join(GAME, f), f)
+        for src, arc in cursor_files:
+            z.write(src, arc)
     os.replace(path + '.new', path)
-    print(len(files), 'files in', PACKAGE)
+    print(len(files) + len(cursor_files), 'files in', PACKAGE, '(%d cursors)' % len(cursor_files))
     return path
 
 
