@@ -1330,7 +1330,6 @@ namespace ContraSXModern
 		readonly LaunchButton launch = new LaunchButton();
 		readonly StatusCard statusCard = new StatusCard();
 		readonly Label2 updates = new Label2();
-		readonly Label2 repoLink = new Label2();
 		readonly FlatButton updateBtn = new FlatButton();
 		readonly ChamferProgressBar updateBar = new ChamferProgressBar();
 		readonly TabStrip tabs = new TabStrip();
@@ -1479,31 +1478,22 @@ namespace ContraSXModern
 			prof.Click += delegate { OpenProfilerReport(); };
 			Controls.Add(folder); Controls.Add(data); Controls.Add(wb); Controls.Add(prof);
 
-			int updY = Theme.S(574);
+			int updY = Theme.S(582);
 			int updBtnW = Theme.S(116);
 			int updBtnH = Theme.S(30);
-			updates.Bounds = new Rectangle(lx, updY, lw - updBtnW - Theme.S(10), Theme.S(20));
+			updates.Bounds = new Rectangle(lx, updY + Theme.S(5), lw - updBtnW - Theme.S(10), Theme.S(20));
 			updates.BackColor = Theme.Surface;
 			updates.TextFont = Theme.Small;
 			updates.Color = Theme.Muted;
 			updates.Text = "v" + game.ModVersion() + " · Остання версія";
 			Controls.Add(updates);
 
-			repoLink.Bounds = new Rectangle(lx, updY + Theme.S(20), lw - updBtnW - Theme.S(10), Theme.S(18));
-			repoLink.BackColor = Theme.Surface;
-			repoLink.TextFont = Theme.Small;
-			repoLink.Color = Theme.Dim;
-			repoLink.Text = "github.com/" + GitHubUpdater.Repo;
-			repoLink.Cursor = Cursors.Hand;
-			repoLink.Click += delegate { try { Process.Start(GitHubUpdater.RepoUrl); } catch (Exception) { } };
-			Controls.Add(repoLink);
-
 			updateBar.Bounds = new Rectangle(lx, updY + Theme.S(24), lw - updBtnW - Theme.S(10), Theme.S(10));
 			updateBar.Visible = false;
 			Controls.Add(updateBar);
 
 			updateBtn.Text = "Перевірити";
-			updateBtn.Bounds = new Rectangle(lx + lw - updBtnW, updY + Theme.S(3), updBtnW, updBtnH);
+			updateBtn.Bounds = new Rectangle(lx + lw - updBtnW, updY, updBtnW, updBtnH);
 			updateBtn.BackColor = Theme.Surface;
 			updateBtn.Click += delegate { OnUpdateButtonClick(); };
 			Controls.Add(updateBtn);
@@ -1533,7 +1523,6 @@ namespace ContraSXModern
 			updateBtn.Accent = false;
 			updateBtn.Text = "Перевірка";
 			updateBar.Visible = false;
-			repoLink.Visible = true;
 
 			Thread t = new Thread(delegate ()
 			{
@@ -1597,7 +1586,7 @@ namespace ContraSXModern
 			updateBtn.Enabled = false;
 			updateBtn.Accent = false;
 			updateBtn.Text = "Оновлення...";
-			repoLink.Visible = false;
+			updates.Top = Theme.S(578);
 			updateBar.Percent = 0;
 			updateBar.Visible = true;
 			updates.Color = Theme.AmberBright;
@@ -1638,7 +1627,7 @@ namespace ContraSXModern
 						{
 							updateBusy = false;
 							updateBar.Visible = false;
-							repoLink.Visible = true;
+							updates.Top = Theme.S(587);
 							updateBtn.Enabled = true;
 							RefreshState();
 							if (ok)
