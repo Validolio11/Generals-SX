@@ -15489,6 +15489,44 @@ index b68b1df..65fcf23 100644
 +}
 +
 +
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp
+index c5a82c2..2b31b07 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp
+@@ -4138,12 +4138,32 @@ StateReturnType AIFollowWaypointPathState::update()
+ 	getMachine()->setGoalPosition(m_currentWaypoint->getLocation());
+ 
+ 	UnsignedInt adjustment = ai->getMoodMatrixActionAdjustment(MM_Action_Move);
+-	if (m_isFollowWaypointPathState && (adjustment & MAA_Action_To_AttackMove))	{
++	UnsignedInt mood = ai->getMoodMatrixValue();
++	Bool csxUnderFire = false;
++	if (m_isFollowWaypointPathState && !(adjustment & MAA_Action_To_AttackMove) &&
++		obj->isKindOf(KINDOF_CAN_ATTACK) && !obj->isKindOf(KINDOF_DOZER) && !obj->isKindOf(KINDOF_HARVESTER) &&
++		obj->getControllingPlayer() && obj->getControllingPlayer()->getPlayerType() == PLAYER_COMPUTER &&
++		(mood & (MM_Mood_Normal | MM_Mood_Alert | MM_Mood_Aggressive)))
++	{
++		// Contra SX: AI combat units marching along a waypoint path switch to AttackFollow if shot,
++		// instead of driving blindly past nearby troops without firing back.
++		BodyModuleInterface *bmi = obj->getBodyModule();
++		const UnsignedInt *lastDmg = bmi ? bmi->getLastDamageTimestamp() : nullptr;
++		const UnsignedInt now = TheGameLogic->getFrame();
++		if (lastDmg && now >= *lastDmg && (now - *lastDmg) <= LOGICFRAMES_PER_SECOND)
++		{
++			const DamageInfo *di = bmi->getLastDamageInfo();
++			if (di && di->in.m_damageType != DAMAGE_HEALING)
++				csxUnderFire = true;
++		}
++	}
++	if (m_isFollowWaypointPathState && ((adjustment & MAA_Action_To_AttackMove) || csxUnderFire))	{
+ 		if (m_moveAsGroup) {
+ 			ai->aiAttackFollowWaypointPathAsTeam(m_currentWaypoint, NO_MAX_SHOTS_LIMIT, CMD_FROM_AI);
+ 		}	else {
+ 			ai->aiAttackFollowWaypointPath(m_currentWaypoint, NO_MAX_SHOTS_LIMIT, CMD_FROM_AI);
+ 		}
++		return STATE_CONTINUE;
+ 	}
+ 
+ 	if (m_appendGoalPosition) {
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp
 index ab1bf04..60d2c17 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp
@@ -17070,6 +17108,36 @@ index 5f4f94c..e13a24a 100644
  }
  
  //-----------------------------------------------------------------------------
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp
+index b73027c..ff47263 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp
+@@ -4611,7 +4611,13 @@ Object* AIUpdateInterface::getNextMoodTarget( Bool calledByAI, Bool calledDuring
+ 		}
+ 
+ 		if (teamVictim && getAttitude()>=ATTITUDE_NORMAL)
+-			return teamVictim;
++		{
++			// Contra SX: only focus the team's shared target if it is within our own vision range;
++			// otherwise engage closer enemies blocking our path instead of driving blindly past them.
++			Real myRange = TheAI->getAdjustedVisionRangeForObject(obj, AI_VISIONFACTOR_OWNERTYPE | AI_VISIONFACTOR_MOOD);
++			if (myRange > 0.0f && ThePartitionManager->getDistanceSquared(obj, teamVictim, FROM_BOUNDINGSPHERE_2D) <= myRange * myRange)
++				return teamVictim;
++		}
+ 	}
+ 
+ 	DEBUG_ASSERTCRASH(m_nextMoodCheckTime != 0, ("m_nextMoodCheckTime should never be zero here."));
+@@ -4623,6 +4629,10 @@ Object* AIUpdateInterface::getNextMoodTarget( Bool calledByAI, Bool calledDuring
+ 			return nullptr;
+ 
+ 		Int checkRate = d->m_moodAttackCheckRate;
++		// Contra SX: during active AttackMove / AttackFollow, scan at least every 8 frames (~267 ms)
++		// instead of up to 2 s (default 60 frames) so moving units react promptly to nearby troops.
++		if (!calledDuringIdle && checkRate > 8)
++			checkRate = 8;
+ 		m_nextMoodCheckTime = now + checkRate;
+ 		if (m_randomlyOffsetMoodCheck)
+ 		{
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HackInternetAIUpdate.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HackInternetAIUpdate.cpp
 index cdda327..0ddbb6b 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HackInternetAIUpdate.cpp
