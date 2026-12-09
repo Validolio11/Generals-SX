@@ -1,0 +1,997 @@
+[
+{
+"id": 4397,
+"label": "SCRIPT:TrainingDozer",
+"ru": "Вы освободили американский Бульдозер. Щелкнув левой кнопкой мыши на новом бульдозере, вы увидите какие здания он может строить. Выберите Военный Завод  и место для его сооружения. Построив Завод, бульдозер можно использовать для строительства других объектов"
+},
+{
+"id": 4398,
+"label": "SCRIPT:TrainingExplor",
+"ru": "Туман Войны вокруг ваших подразделений можно устранить перебравшись на новые и неизведанные территории. Дым показывает на то, где вы уже были, а где нет. Обследуйте новые территории в поисках противника и ресурсов для увеличения численности вашей армии"
+},
+{
+"id": 4399,
+"label": "SCRIPT:TrainingMissionObjective",
+"ru": "ЦЕЛЬ МИССИИ \n Уничтожить завод по производству бактериологического оружия ГЛА"
+},
+{
+"id": 4400,
+"label": "SCRIPT:TrainingMove",
+"ru": "Чтобы выбрать подразделение щелкните левой кнопкой мыши на нем. Выбранными подразделениями можно командовать. Выбрав подразделение и левым щелчком мыши на земле можете командовать движением. Левый щелчок на солдатах противника будет воспринят приказ атаковать выбранное вами подразделение"
+},
+{
+"id": 4401,
+"label": "SCRIPT:TrainingObjective",
+"ru": "Вы освободили всю американскую базу и теперь готовы сражаться с противником. У каждой миссии есть свои цели, которые вам необходимо выполнить чтобы миссия завершилась успехом и вы одержали победу над своими противниками. Чтобы победить старайтесь достигать поставленных перед вами целей"
+},
+{
+"id": 4402,
+"label": "SCRIPT:TrainingOpeningObjective",
+"ru": "ЦЕЛЬ МИССИИ \n Захватить Базу США"
+},
+{
+"id": 4403,
+"label": "SCRIPT:TrainingPilots",
+"ru": "Вы освободили нескольких пилотов. Американские пилоты - это ветераны многих сражений и они могут научить экипаж всему, что сами умеют и знают. Техникой с золотыми шевронами управляет опытный экипаж и они более эффективны в бою."
+},
+{
+"id": 4404,
+"label": "SCRIPT:TrainingPower",
+"ru": "Вы освободили американский термоядерный ректор. Ректоры используют как американские так и китайские войска для того чтобы питать энергией свои базы. Панель энергии показывает насколько мощной является ваша база. Если энергии не хватает, база может лишиться обороны и радар может выйти из строя"
+},
+{
+"id": 4405,
+"label": "SCRIPT:TrainingSupply",
+"ru": "Вы освободили американский пункт снабжения. В таких пунктах хранятся припасы, которые являются источником строительства новых зданий и создания новых подразделений. Каждый пункт снабжения автоматически создает один вертолет Чинуки, который будет собирать для вас припасы"
+},
+{
+"id": 4406,
+"label": "SCRIPT:TrainingTech",
+"ru": "Гражданские целевые здания могут быть захвачены вашими рейнджерами. Удержание этих зданий предоставит вам преимущества перед вашими противниками. Захватываете нефтяную скважину, выбрав рейнджера и левым щелчком мыши удерживаете его, а затем щелкаете на самой нефтяной скважине, которая предоставляет вам дополнительные ресурсы по выкачиванию нефти"
+},
+{
+"id": 4407,
+"label": "SCRIPT:TrainingUnits",
+"ru": "На вашем новой Военном заводе можно строить такую технику как танки Крестоносцы. Щелкнув левой кнопкой мыши на таком танке вы создаете новый танк. Можно много раз щелкать и строить танки"
+},
+{
+"id": 4408,
+"label": "SCRIPT:TrainingUrban",
+"ru": "Гражданские здания могут быть заняты солдатами. Прикажите своим солдатам зайти в гражданские здания и вы получаете защитный бонус. Эти гражданские строения являются теперь мощными опорными пунктами для ваших войск и могут быть использованы для защиты важных путей на въезде и выезде из базы"
+},
+{
+"id": 4409,
+"label": "SCRIPT:USA02RescueCounter",
+"ru": "Пилотов осталось:"
+},
+{
+"id": 4410,
+"label": "SCRIPT:WaterDrop",
+"ru": "Уровень воды опустится через:"
+},
+{
+"id": 4411,
+"label": "SCRIPT:WaterRise",
+"ru": "Уровень воды поднимется через:"
+},
+{
+"id": 4412,
+"label": "SIDE:America",
+"ru": "США — Кибернетическая армия"
+},
+{
+"id": 4413,
+"label": "SIDE:AmericaAirForceGeneral",
+"ru": "США — Военно-Воздушные Силы"
+},
+{
+"id": 4414,
+"label": "SIDE:AmericaLaserGeneral",
+"ru": "США — Лазерная армия"
+},
+{
+"id": 4415,
+"label": "SIDE:AmericaSuperWeaponGeneral",
+"ru": "США — Супер-Оружие"
+},
+{
+"id": 4416,
+"label": "SIDE:China",
+"ru": "Китай — Термическая армия"
+},
+{
+"id": 4417,
+"label": "SIDE:ChinaInfantryGeneral",
+"ru": "Китай — Пехотная армия"
+},
+{
+"id": 4418,
+"label": "SIDE:ChinaNukeGeneral",
+"ru": "Китай — Ядерная армия"
+},
+{
+"id": 4419,
+"label": "SIDE:ChinaTankGeneral",
+"ru": "Китай — Танковая армия"
+},
+{
+"id": 4420,
+"label": "SIDE:GLA",
+"ru": "ГЛА — Штурмовая армия"
+},
+{
+"id": 4421,
+"label": "SIDE:GLADemolitionGeneral",
+"ru": "ГЛА — Подрывные войска"
+},
+{
+"id": 4422,
+"label": "SIDE:GLAStealthGeneral",
+"ru": "ГЛА — Скрытые войска"
+},
+{
+"id": 4423,
+"label": "SIDE:GLAToxinGeneral",
+"ru": "ГЛА — Химическая армия"
+},
+{
+"id": 4424,
+"label": "SIDE:UN",
+"ru": "ООН"
+},
+{
+"id": 4425,
+"label": "ThingTemplate:BridgeTowerConcreteRight02",
+"ru": "Мост"
+},
+{
+"id": 4426,
+"label": "ThingTemplate:Crypt01",
+"ru": "Склеп"
+},
+{
+"id": 4427,
+"label": "ThingTemplate:SalvageCrate",
+"ru": "Ящик обломков"
+},
+{
+"id": 4428,
+"label": "TOOTIP:Password",
+"ru": "Для подключения к игре необходим пароль"
+},
+{
+"id": 4429,
+"label": "DIALOGEVENT:01_AllCheerSoundSubtitle",
+"ru": "<Веселье>"
+},
+{
+"id": 4430,
+"label": "DIALOGEVENT:EvaChina_AllyUnderAttackSubtitle",
+"ru": "=Нашего союзника атакуют"
+},
+{
+"id": 4431,
+"label": "DIALOGEVENT:EvaChina_BaseDefensesOffLineSubtitle",
+"ru": "=Оборона нашей базы пала"
+},
+{
+"id": 4432,
+"label": "DIALOGEVENT:EvaChina_BeaconDetectedSubtitle",
+"ru": "=Маяк установлен"
+},
+{
+"id": 4433,
+"label": "DIALOGEVENT:EvaChina_BlackLotusEnemySubtitle",
+"ru": "=Мы обнаружили вражеского Чёрного Лотоса"
+},
+{
+"id": 4434,
+"label": "DIALOGEVENT:EvaChina_BlackLotusOursSubtitle",
+"ru": "=Наш Чёрный Лотос обнаружена"
+},
+{
+"id": 4435,
+"label": "DIALOGEVENT:EvaChina_BuildingBeingCapturedSubtitle",
+"ru": "=Наше здание захвачено"
+},
+{
+"id": 4436,
+"label": "DIALOGEVENT:EvaChina_BuildingDisabledSubtitle",
+"ru": "=Здание отключено"
+},
+{
+"id": 4437,
+"label": "DIALOGEVENT:EvaChina_BuildingEnabledSubtitle",
+"ru": "=Здание включено"
+},
+{
+"id": 4438,
+"label": "DIALOGEVENT:EvaChina_BuildingStolenSubtitle",
+"ru": "=Враг захватил одно из наших зданий"
+},
+{
+"id": 4439,
+"label": "DIALOGEVENT:EvaChina_CashStolenSubtitle",
+"ru": "=Генерал, они воруют наши деньги"
+},
+{
+"id": 4440,
+"label": "DIALOGEVENT:EvaChina_ColonelBurtonEnemySubtitle",
+"ru": "=Мы обнаружили вражеского Полковника Бартона"
+},
+{
+"id": 4441,
+"label": "DIALOGEVENT:EvaChina_ColonelBurtonOursSubtitle",
+"ru": "=Наш Полковник Бартон обнаружен"
+},
+{
+"id": 4442,
+"label": "DIALOGEVENT:EvaChina_DefeatSubtitle1",
+"ru": "=Вы потерпели поражение"
+},
+{
+"id": 4443,
+"label": "DIALOGEVENT:EvaChina_DetectedNukeSubtitle",
+"ru": "=Предупреждение: обнаружена ядерная шахта"
+},
+{
+"id": 4444,
+"label": "DIALOGEVENT:EvaChina_DetectedParticleCannonSubtitle",
+"ru": "=Предупреждение: замечена лучевая пушка"
+},
+{
+"id": 4445,
+"label": "DIALOGEVENT:EvaChina_DetectedScudStormSubtitle",
+"ru": "=Предупреждение: замечен стационарный Эльбрус"
+},
+{
+"id": 4446,
+"label": "DIALOGEVENT:EvaChina_FundsReceivedSubtitle",
+"ru": "=Мы получили средства от нашего союзника"
+},
+{
+"id": 4447,
+"label": "DIALOGEVENT:EvaChina_FundsRequestedAllySubtitle",
+"ru": "=Наш союзник просит у нас средства"
+},
+{
+"id": 4448,
+"label": "DIALOGEVENT:EvaChina_FundsRequestedSubtitle",
+"ru": "=Мы запросили средства у нашего союзника"
+},
+{
+"id": 4449,
+"label": "DIALOGEVENT:EvaChina_FundsTransferredSubtitle",
+"ru": "=Мы перевели средства нашему союзнику"
+},
+{
+"id": 4450,
+"label": "DIALOGEVENT:EvaChina_GeneralLevelUpSubtitle",
+"ru": "=Поздравления, Генерал. Вас повысили"
+},
+{
+"id": 4451,
+"label": "DIALOGEVENT:EvaChina_GPSScramblerLaunchedSubtitle",
+"ru": "=Предупреждение. активирован шифратор GPS"
+},
+{
+"id": 4452,
+"label": "DIALOGEVENT:EvaChina_IncomingAnthraxSubtitle",
+"ru": "=Предупреждение: запущена токсиновая бомба"
+},
+{
+"id": 4453,
+"label": "DIALOGEVENT:EvaChina_IncomingEmpPulseSubtitle",
+"ru": "=Предупреждение: запущена электромагнитная бомба"
+},
+{
+"id": 4454,
+"label": "DIALOGEVENT:EvaChina_IncomingFuelAirBombSubtitle",
+"ru": "=Предупреждение: запущена воздушная топливная бомба"
+},
+{
+"id": 4455,
+"label": "DIALOGEVENT:EvaChina_InsufficientFundsSubtitle",
+"ru": "=Недостаточно денег"
+},
+{
+"id": 4456,
+"label": "DIALOGEVENT:EvaChina_JarmenKellEnemySubtitle",
+"ru": "=Мы обнаружили вражеского Джармена Келла"
+},
+{
+"id": 4457,
+"label": "DIALOGEVENT:EvaChina_JarmenKellOursSubtitle",
+"ru": "=Наш Джармен Келл обнаружен"
+},
+{
+"id": 4458,
+"label": "DIALOGEVENT:EvaChina_LaserDefenseSpeechSubtitle",
+"ru": "=Генерал, у вашего противника есть крепость в середине города. У него широкая сеть систем лазерной защиты, но она потребляет слишком много энергии. Ему прийдется направить всю энергию в одну точку защиты. Используйте это для своей победы"
+},
+{
+"id": 4459,
+"label": "DIALOGEVENT:EvaChina_LaunchedNukeSubtitle",
+"ru": "=Предупреждение: запущена ядерная ракета"
+},
+{
+"id": 4460,
+"label": "DIALOGEVENT:EvaChina_LaunchedParticleCannonSubtitle",
+"ru": "=Предупреждение: активирована лучевая пушка"
+},
+{
+"id": 4461,
+"label": "DIALOGEVENT:EvaChina_LaunchedScudStormSubtitle",
+"ru": "=Предупреждение: запущен стационарный Эльбрус"
+},
+{
+"id": 4462,
+"label": "DIALOGEVENT:EvaChina_LowPowerSubtitle",
+"ru": "=У нас мало энергии"
+},
+{
+"id": 4463,
+"label": "DIALOGEVENT:EvaChina_NuclearMissileDetectedAllySubtitle",
+"ru": "=Наш союзник построил ядерную шахту"
+},
+{
+"id": 4464,
+"label": "DIALOGEVENT:EvaChina_NuclearMissileLaunchedAllySubtitle",
+"ru": "=Наш союзник запустил ядерную ракету"
+},
+{
+"id": 4465,
+"label": "DIALOGEVENT:EvaChina_NuclearMissileLaunchedOursSubtitle",
+"ru": "=Мы запустили ядерную ракету"
+},
+{
+"id": 4466,
+"label": "DIALOGEVENT:EvaChina_NuclearMissileReadySubtitle",
+"ru": "=Наша ядерная ракета готова"
+},
+{
+"id": 4467,
+"label": "DIALOGEVENT:EvaChina_OpinionCivilianStructures01Subtitle",
+"ru": "=Генерал. Будьте осторожны гражданские постройки не уничтожены"
+},
+{
+"id": 4468,
+"label": "DIALOGEVENT:EvaChina_OpinionCivilianStructures02Subtitle",
+"ru": "=Уничтожение гражданских построек плохо повлияет на ваше Международное Мнение!"
+},
+{
+"id": 4469,
+"label": "DIALOGEVENT:EvaChina_OpinionDestroyStatuesSubtitle",
+"ru": "=Уничтожьте статуи ВОА для того. чтобы повысить Международное Мнение, сер"
+},
+{
+"id": 4470,
+"label": "DIALOGEVENT:EvaChina_OpinionDestroyStructuresSubtitle",
+"ru": "=Сер. Уничтожение вражеских построек повысит Международное Мнение о нас"
+},
+{
+"id": 4471,
+"label": "DIALOGEVENT:EvaChina_OpinionDestroyTroopsSubtitle",
+"ru": "=Уничтожьте как можно больше вражеских войск чтобы Повысить Международное Мнение"
+},
+{
+"id": 4472,
+"label": "DIALOGEVENT:EvaChina_OpinionFallingSubtitle",
+"ru": "=Наше Международное Мнение падает!"
+},
+{
+"id": 4473,
+"label": "DIALOGEVENT:EvaChina_OpinionLowCriticalSubtitle",
+"ru": "=Наше Международное Мнение критически низко!"
+},
+{
+"id": 4474,
+"label": "DIALOGEVENT:EvaChina_OpinionLowSubtitle",
+"ru": "=Наше Международное Мнение понижается"
+},
+{
+"id": 4475,
+"label": "DIALOGEVENT:EvaChina_OpinionLowVerySubtitle",
+"ru": "=Наше Международное Мнение очень низко"
+},
+{
+"id": 4476,
+"label": "DIALOGEVENT:EvaChina_OpinionProtectCivilianSubtitle",
+"ru": "=Защищайте гражданское добро от повреждений"
+},
+{
+"id": 4477,
+"label": "DIALOGEVENT:EvaChina_OpinionRisingSubtitle",
+"ru": "=Наше Международное Мнение растет!"
+},
+{
+"id": 4478,
+"label": "DIALOGEVENT:EvaChina_ParticleCannonDetectedAllySubtitle",
+"ru": "=Наш союзник построил лучевую пушку"
+},
+{
+"id": 4479,
+"label": "DIALOGEVENT:EvaChina_ParticleCannonLaunchedAllySubtitle",
+"ru": "=Наш союзник задействовал свою лучевую пушку"
+},
+{
+"id": 4480,
+"label": "DIALOGEVENT:EvaChina_ParticleCannonLaunchedOursSubtitle",
+"ru": "=Наша лучевая пушка готова к использованию"
+},
+{
+"id": 4481,
+"label": "DIALOGEVENT:EvaChina_ParticleCannonReadySubtitle",
+"ru": "=Наша лучевая пушка готова, генерал"
+},
+{
+"id": 4482,
+"label": "DIALOGEVENT:EvaChina_ReinforcementsHaveArrivedSubtitle",
+"ru": "=Прибыло подкрепление"
+},
+{
+"id": 4483,
+"label": "DIALOGEVENT:EvaChina_ScudStormDetectedAllySubtitle",
+"ru": "=Наш союзник построил стационарный Эльбрус"
+},
+{
+"id": 4484,
+"label": "DIALOGEVENT:EvaChina_ScudStormLaunchedAllySubtitle",
+"ru": "=Наш союзник запустил свой стационарный Эльбрус"
+},
+{
+"id": 4485,
+"label": "DIALOGEVENT:EvaChina_ScudStormLaunchedOursSubtitle",
+"ru": "=Наш стационарный Эльбрус запущен"
+},
+{
+"id": 4486,
+"label": "DIALOGEVENT:EvaChina_ScudStormReadySubtitle",
+"ru": "=Наш стационарный Эльбрус готов, Генерал"
+},
+{
+"id": 4487,
+"label": "DIALOGEVENT:EvaChina_SelectTargetSubtitle",
+"ru": "=Выбрать цель"
+},
+{
+"id": 4488,
+"label": "DIALOGEVENT:EvaChina_SneakAttackLaunchedSubtitle",
+"ru": "=Предупреждение. Замечена внезапная атака"
+},
+{
+"id": 4489,
+"label": "DIALOGEVENT:EvaChina_UnitLostSubtitle",
+"ru": "=Единица потеряна"
+},
+{
+"id": 4490,
+"label": "DIALOGEVENT:EvaChina_UpgradeCompleteSubtitle",
+"ru": "=Улучшение завершено"
+},
+{
+"id": 4491,
+"label": "DIALOGEVENT:EvaChina_UpgradeEMPminesSubtitle",
+"ru": "=Улучшение нейтронных мин завершено"
+},
+{
+"id": 4492,
+"label": "DIALOGEVENT:EvaChina_UpgradeNeutronShellSubtitle",
+"ru": "=Улучшение нейтронных снарядов завершено"
+},
+{
+"id": 4493,
+"label": "DIALOGEVENT:EvaChina_VehicleStolenSubtitle",
+"ru": "=Машина была украдена"
+},
+{
+"id": 4494,
+"label": "DIALOGEVENT:EvaChina_VictorySubtitle1",
+"ru": "=Мы победили"
+},
+{
+"id": 4495,
+"label": "DIALOGEVENT:EvaGLA_BaseDefensesOffLineSubtitle",
+"ru": "=Защита нашей базы не работает"
+},
+{
+"id": 4496,
+"label": "DIALOGEVENT:EvaGLA_BlackLotusEnemySubtitle",
+"ru": "=Мы обнаружили вражеского Черного Лотоса"
+},
+{
+"id": 4497,
+"label": "DIALOGEVENT:EvaGLA_BlackLotusOursSubtitle",
+"ru": "=Наш Джармен Келл замечен противником"
+},
+{
+"id": 4498,
+"label": "DIALOGEVENT:EvaGLA_BuildingDisabledSubtitle",
+"ru": "=Здание перестало работать"
+},
+{
+"id": 4499,
+"label": "DIALOGEVENT:EvaGLA_BuildingEnabledSubtitle",
+"ru": "=Наше здание снова работает"
+},
+{
+"id": 4500,
+"label": "DIALOGEVENT:EvaGLA_BuildingStolenSubtitle",
+"ru": "=Они захватили наше здание"
+},
+{
+"id": 4501,
+"label": "DIALOGEVENT:EvaGLA_ColonelBurtonOursSubtitle",
+"ru": "=Наш Полковник Бартон замечен противником"
+},
+{
+"id": 4502,
+"label": "DIALOGEVENT:EvaGLA_DetectedNukeSubtitle",
+"ru": "=Осторожно, мы заметили ядерную шахту"
+},
+{
+"id": 4503,
+"label": "DIALOGEVENT:EvaGLA_DetectedParticleCannonSubtitle",
+"ru": "=Будьте бдительны, мы нашли у врага лучевую пушку"
+},
+{
+"id": 4504,
+"label": "DIALOGEVENT:EvaGLA_DetectedScudStormSubtitle",
+"ru": "=Осторожно, враг построил стационарный Эльбрус"
+},
+{
+"id": 4505,
+"label": "DIALOGEVENT:EvaGLA_EliteGuardUpgrade01Subtitle",
+"ru": "=Теперь наши постройки под охраной"
+},
+{
+"id": 4506,
+"label": "DIALOGEVENT:EvaGLA_EliteGuardUpgrade02Subtitle",
+"ru": "=Мы произвели улучшение до Элитной Охраны"
+},
+{
+"id": 4507,
+"label": "DIALOGEVENT:EvaGLA_EliteGuardUpgrade03Subtitle",
+"ru": "=Теперь Элитная Охрана защищает наши постройки"
+},
+{
+"id": 4508,
+"label": "DIALOGEVENT:EvaGLA_GeneralLevelUpSubtitle",
+"ru": "=Отлично, генерал. Вы достигли более высокого ранга"
+},
+{
+"id": 4509,
+"label": "DIALOGEVENT:EvaGLA_GPSScramblerLaunchedSubtitle",
+"ru": "=Генерал, наши враги используют скремблер GPS"
+},
+{
+"id": 4510,
+"label": "DIALOGEVENT:EvaGLA_IncomingAnthraxSubtitle",
+"ru": "=Внимание,  приближается токсиновая бомба"
+},
+{
+"id": 4511,
+"label": "DIALOGEVENT:EvaGLA_IncomingEmpPulseSubtitle",
+"ru": "=Внимание. Приближается ЭМИ бомба"
+},
+{
+"id": 4512,
+"label": "DIALOGEVENT:EvaGLA_IncomingFuelAirBombSubtitle",
+"ru": "=Внимание. Приближается Воздушная топливная бомба"
+},
+{
+"id": 4513,
+"label": "DIALOGEVENT:EvaGLA_InsufficientFundsSubtitle",
+"ru": "=Нам надо больше денег, Генерал"
+},
+{
+"id": 4514,
+"label": "DIALOGEVENT:EvaGLA_JarmenKellEnemySubtitle",
+"ru": "=Вы обнаружили вражеского Джармена Келла"
+},
+{
+"id": 4515,
+"label": "DIALOGEVENT:EvaGLA_LaserDefenseSpeechSubtitle",
+"ru": "=Лазерная оборона может быть активирована лишь в 1 месте одновременно"
+},
+{
+"id": 4516,
+"label": "DIALOGEVENT:EvaGLA_LaunchedNukeSubtitle",
+"ru": "=Генерал, ядерная ракета выпущена!"
+},
+{
+"id": 4517,
+"label": "DIALOGEVENT:EvaGLA_LaunchedParticleCannonSubtitle",
+"ru": "=Генерал, наш враг использует лучевую пушку"
+},
+{
+"id": 4518,
+"label": "DIALOGEVENT:EvaGLA_LaunchedScudStormSubtitle",
+"ru": "=Генерал, стационарный Эльбрус запущен"
+},
+{
+"id": 4519,
+"label": "DIALOGEVENT:EvaGLA_NuclearMissileLaunchedOursSubtitle",
+"ru": "=Запускаем ядерную ракету"
+},
+{
+"id": 4520,
+"label": "DIALOGEVENT:EvaGLA_NuclearMissileReadySubtitle",
+"ru": "=Наша ядерная ракета готова к запуску"
+},
+{
+"id": 4521,
+"label": "DIALOGEVENT:EvaGLA_OpinionDestroyStatuesSubtitle",
+"ru": "=Уничтожьте статуи ВОА для того, чтобы повысить наше Международное Мнение, сер"
+},
+{
+"id": 4522,
+"label": "DIALOGEVENT:EvaGLA_ParticleCannonDetectedAllySubtitle",
+"ru": "=Наши союзники построили лучевую пушку"
+},
+{
+"id": 4523,
+"label": "DIALOGEVENT:EvaGLA_ParticleCannonLaunchedAllySubtitle",
+"ru": "=Наши союзники используют свою лучевую пушку"
+},
+{
+"id": 4524,
+"label": "DIALOGEVENT:EvaGLA_ParticleCannonLaunchedOursSubtitle",
+"ru": "=Активируем лучевую пушку"
+},
+{
+"id": 4525,
+"label": "DIALOGEVENT:EvaGLA_ParticleCannonReadySubtitle",
+"ru": "=Наша лучевая пушка готова"
+},
+{
+"id": 4526,
+"label": "DIALOGEVENT:EvaGLA_ReinforcementsHaveArrivedSubtitle",
+"ru": "=К нам подоспела помощь"
+},
+{
+"id": 4527,
+"label": "DIALOGEVENT:EvaGLA_ScudStormLaunchedAllySubtitle",
+"ru": "=Наш союзник запустил стационарный Эльбрус"
+},
+{
+"id": 4528,
+"label": "DIALOGEVENT:EvaGLA_ScudStormLaunchedOursSubtitle",
+"ru": "=Запускаем стационарный Эльбрус"
+},
+{
+"id": 4529,
+"label": "DIALOGEVENT:EvaGLA_ScudStormReadySubtitle",
+"ru": "=Теперь мы можем использовать наш стационарный Эльбрус"
+},
+{
+"id": 4530,
+"label": "DIALOGEVENT:EvaGLA_SelectTargetSubtitle",
+"ru": "=Куда нам нанести удар?"
+},
+{
+"id": 4531,
+"label": "DIALOGEVENT:EvaGLA_SneakAttackLaunchedSubtitle",
+"ru": "=Генерал, враг использует свою внезапную атаку"
+},
+{
+"id": 4532,
+"label": "DIALOGEVENT:EvaGLA_UnitLostSubtitle",
+"ru": "=Наш воин пал"
+},
+{
+"id": 4533,
+"label": "DIALOGEVENT:EvaGLA_VehicleStolenSubtitle",
+"ru": "=Они украли машину"
+},
+{
+"id": 4534,
+"label": "DIALOGEVENT:EvaUSA_BaseDefensesOffLineSubtitle",
+"ru": "=Защита базы выключена"
+},
+{
+"id": 4535,
+"label": "DIALOGEVENT:EvaUSA_BeaconDetectedSubtitle",
+"ru": "=Обнаружен Маяк"
+},
+{
+"id": 4536,
+"label": "DIALOGEVENT:EvaUSA_BlackLotusEnemySubtitle",
+"ru": "=Обнаружен вражеский Джармен Келл"
+},
+{
+"id": 4537,
+"label": "DIALOGEVENT:EvaUSA_BuildingDisabledSubtitle",
+"ru": "=Здание не работает"
+},
+{
+"id": 4538,
+"label": "DIALOGEVENT:EvaUSA_BuildingEnabledSubtitle",
+"ru": "=Здание вернулось под контроль"
+},
+{
+"id": 4539,
+"label": "DIALOGEVENT:EvaUSA_BuildingStolenSubtitle",
+"ru": "=Здание украдено"
+},
+{
+"id": 4540,
+"label": "DIALOGEVENT:EvaUSA_ColonelBurtonEnemySubtitle",
+"ru": "=Вражеский Полковник Бартон замечен"
+},
+{
+"id": 4541,
+"label": "DIALOGEVENT:EvaUSA_GeneralLevelUpSubtitle",
+"ru": "=Поздравляем генерал. Вас повысили"
+},
+{
+"id": 4542,
+"label": "DIALOGEVENT:EvaUSA_GPSScramblerLaunchedSubtitle",
+"ru": "=Предупреждение: активирован скремблер GPS"
+},
+{
+"id": 4543,
+"label": "DIALOGEVENT:EvaUSA_HeroDiscoveredEnemySubtitle",
+"ru": "=Замечен вражеский герой"
+},
+{
+"id": 4544,
+"label": "DIALOGEVENT:EvaUSA_HeroDiscoveredOursSubtitle",
+"ru": "=Один из наших Героев был раскрыт"
+},
+{
+"id": 4545,
+"label": "DIALOGEVENT:EvaUSA_IncomingAnthraxSubtitle",
+"ru": "=Замечена токсиновая бомба"
+},
+{
+"id": 4546,
+"label": "DIALOGEVENT:EvaUSA_IncomingEmpPulseSubtitle",
+"ru": "=Замечена ЭМИ-бомба"
+},
+{
+"id": 4547,
+"label": "DIALOGEVENT:EvaUSA_IncomingFuelAirBombSubtitle",
+"ru": "=Замечена Воздушная Топливная Бомба"
+},
+{
+"id": 4548,
+"label": "DIALOGEVENT:EvaUSA_InsufficientFundsSubtitle",
+"ru": "=Недостаточно средств"
+},
+{
+"id": 4549,
+"label": "DIALOGEVENT:EvaUSA_JarmenKellEnemySubtitle",
+"ru": "=Замечен вражеский Джармен Келл"
+},
+{
+"id": 4550,
+"label": "DIALOGEVENT:EvaUSA_JarmenKellOursSubtitle",
+"ru": "=Наш Джармен Келл был замечен"
+},
+{
+"id": 4551,
+"label": "DIALOGEVENT:EvaUSA_LowPowerSubtitle",
+"ru": "=Мало энергии"
+},
+{
+"id": 4552,
+"label": "DIALOGEVENT:EvaUSA_NuclearMissileDetectedAllySubtitle",
+"ru": "=Обнаружена ядерная шахта союзников"
+},
+{
+"id": 4553,
+"label": "DIALOGEVENT:EvaUSA_NuclearMissileLaunchedAllySubtitle",
+"ru": "=Запущена ядерная ракета союзников"
+},
+{
+"id": 4554,
+"label": "DIALOGEVENT:EvaUSA_NuclearMissileLaunchedOursSubtitle",
+"ru": "=Запущена ядерная ракета"
+},
+{
+"id": 4555,
+"label": "DIALOGEVENT:EvaUSA_NuclearMissileReadySubtitle",
+"ru": "=Ядерная ракета готова"
+},
+{
+"id": 4556,
+"label": "DIALOGEVENT:EvaUSA_ParticleCannonDetectedAllySubtitle",
+"ru": "=Обнаружена лучевая пушка союзников"
+},
+{
+"id": 4557,
+"label": "DIALOGEVENT:EvaUSA_ParticleCannonLaunchedAllySubtitle",
+"ru": "=Активирована лучевая пушка союзников"
+},
+{
+"id": 4558,
+"label": "DIALOGEVENT:EvaUSA_ParticleCannonLaunchedOursSubtitle",
+"ru": "=Лучевая пушка активирована"
+},
+{
+"id": 4559,
+"label": "DIALOGEVENT:EvaUSA_ParticleCannonReadySubtitle",
+"ru": "=Лучевая пушка готова"
+},
+{
+"id": 4560,
+"label": "DIALOGEVENT:EvaUSA_ReinforcementsHaveArrivedSubtitle",
+"ru": "=Прибыло Подкрепление"
+},
+{
+"id": 4561,
+"label": "DIALOGEVENT:EvaUSA_ScudStormDetectedAllySubtitle",
+"ru": "=Замечен стационарный Эльбрус союзников"
+},
+{
+"id": 4562,
+"label": "DIALOGEVENT:EvaUSA_ScudStormLaunchedAllySubtitle",
+"ru": "=Запущен стационарный Эльбрус союзников"
+},
+{
+"id": 4563,
+"label": "DIALOGEVENT:EvaUSA_ScudStormLaunchedOursSubtitle",
+"ru": "=Запущен стационарный Эльбрус"
+},
+{
+"id": 4564,
+"label": "DIALOGEVENT:EvaUSA_ScudStormReadySubtitle",
+"ru": "=Стационарный Эльбрус готов"
+},
+{
+"id": 4565,
+"label": "DIALOGEVENT:EvaUSA_UpgradeControlRodAdvancedSubtitle",
+"ru": "=Улучшенные графитовые стержни установлены"
+},
+{
+"id": 4566,
+"label": "DIALOGEVENT:EvaUSA_UpgradeControlRodSubtitle",
+"ru": "=Графитовые стержни установлены"
+},
+{
+"id": 4567,
+"label": "DIALOGEVENT:EvaUSA_UpgradeSentryDroneSubtitle",
+"ru": "=Часовой зонд улучшен"
+},
+{
+"id": 4568,
+"label": "DIALOGEVENT:EvaUSA_VehicleStolenSubtitle",
+"ru": "=Машина Украдена"
+},
+{
+"id": 4569,
+"label": "DIALOGEVENT:EvaUSA_VictorySubtitle1",
+"ru": "=Вы одержали победу"
+},
+{
+"id": 4570,
+"label": "DIALOGEVENT:MisUSAChatter01Subtitle",
+"ru": "=В строй, сейчас же!"
+},
+{
+"id": 4571,
+"label": "CREDITS:AUTHOR",
+"ru": "Пестряков Андрей (Creator)"
+},
+{
+"id": 4572,
+"label": "CREDITS:COLLABORATORS",
+"ru": "Сотрудники:"
+},
+{
+"id": 4573,
+"label": "CREDITS:FX",
+"ru": "Эффекты частиц:"
+},
+{
+"id": 4574,
+"label": "CREDITS:MOD01",
+"ru": "мод для C&C Generals Zero Hour"
+},
+{
+"id": 4575,
+"label": "CREDITS:MOD01V",
+"ru": "версия Contra X Бета 2 Патч 1"
+},
+{
+"id": 4576,
+"label": "CREDITS:MOD02",
+"ru": "Автор:"
+},
+{
+"id": 4577,
+"label": "CREDITS:MOD03",
+"ru": "Программный код:"
+},
+{
+"id": 4578,
+"label": "CREDITS:MOD04",
+"ru": "3D графика:"
+},
+{
+"id": 4579,
+"label": "CREDITS:MOD07",
+"ru": "Программирование ИИ:"
+},
+{
+"id": 4580,
+"label": "CREDITS:MOD08",
+"ru": "Благодарности:"
+},
+{
+"id": 4581,
+"label": "CREDITS:MOD09",
+"ru": "Карты:"
+},
+{
+"id": 4582,
+"label": "CREDITS:MODBalance",
+"ru": "Советники по балансу:"
+},
+{
+"id": 4583,
+"label": "CREDITS:MODChinaReplics",
+"ru": "Китайские реплики:"
+},
+{
+"id": 4584,
+"label": "CREDITS:MODLocalEng",
+"ru": "Английская локализация:"
+},
+{
+"id": 4585,
+"label": "CREDITS:MODLocalRus",
+"ru": "Русская локализация:"
+},
+{
+"id": 4586,
+"label": "CREDITS:MODLocalUkr",
+"ru": "Украинская локализация:"
+},
+{
+"id": 4587,
+"label": "CREDITS:MODMODDB",
+"ru": "Поддержка аккаунта на Mod DB:"
+},
+{
+"id": 4588,
+"label": "CREDITS:MODNetwork",
+"ru": "Оптимизация сетевого кода:"
+},
+{
+"id": 4589,
+"label": "CREDITS:MODSITE",
+"ru": "Веб-сайт:"
+},
+{
+"id": 4590,
+"label": "CREDITS:MUSIC",
+"ru": "Новая музыка:"
+},
+{
+"id": 4591,
+"label": "CREDITS:PR",
+"ru": "Стримеры и общий PR:"
+},
+{
+"id": 4592,
+"label": "CREDITS:SPECIAL_THANKS_TO_SUPPORTERS",
+"ru": "Благодарность за поддержку:"
+},
+{
+"id": 4593,
+"label": "CREDITS:TAKENFROM",
+"ru": "Некоторые модели, текстуры и звуки были взяты из:"
+},
+{
+"id": 4594,
+"label": "CREDITS:TESTERS",
+"ru": "Contra X Бета 2 Тестеры:"
+},
+{
+"id": 4595,
+"label": "CREDITS:VOICEACTORS",
+"ru": "Озвучка юнитов:"
+}
+]

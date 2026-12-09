@@ -1,0 +1,3427 @@
+[
+{
+"id": 1630,
+"label": "CONTROLBAR:ToolTipUSAScienceElectricityNet",
+"ru": "Позволяет получить +24 единицы электроэнергии на 1 минуту."
+},
+{
+"id": 1631,
+"label": "CONTROLBAR:ToolTipUSAScienceLaserFence",
+"ru": "Разворачивает временное заграждение,\nнаносящее невероятный урон бьющими вверх\nлазерами по наземным юнитам противника.\n\nНЕ поражают авиацию и безопасны для союзников.\n[ Направление выбирается через зажатие ЛКМ ]\n\n[1] 1 Полоса\n[2] 2 Полосы\n[3] 3 Полосы\n\n| ОТКАТ: 4 мин 30 сек |"
+},
+{
+"id": 1632,
+"label": "CONTROLBAR:ToolTipUSAScienceLasersTraining",
+"ru": "[ Стоит 2 очка ]\n\nВсе лазерные юниты (*кроме Омеги)\nбудут выпускаться уже ВЕТЕРАНАМИ.\n\n +10% прочности\n +10% урона\n +10% скорострельности"
+},
+{
+"id": 1633,
+"label": "CONTROLBAR:ToolTipUSAScienceLasersTraining1",
+"ru": "[ Стоит 2 очка ]\n\nВсе лазерные юниты (*кроме Омеги)\nбудут выпускаться уже ЭЛИТОЙ.\n\n +20% прочности\n +20% урона\n +10% скорострельности\n + авторемонт"
+},
+{
+"id": 1634,
+"label": "CONTROLBAR:ToolTipUSAScienceLasersTraining2",
+"ru": "[ Стоит 2 очка ]\n\nВсе лазерные юниты (*кроме Омеги)\nбудут выпускаться уже ГЕРОЯМИ.\n\n +30% прочности\n +30% урона\n +10% скорострельности\n + авторемонт"
+},
+{
+"id": 1635,
+"label": "CONTROLBAR:ToolTipUSAScienceNemesisN2",
+"ru": "Позволяет Вам построить Немезис N2 с Аэродрома."
+},
+{
+"id": 1636,
+"label": "CONTROLBAR:ToolTipUSASciencePilotTraining",
+"ru": "Позволяет повысить авиацию в указанной области.\n\n| ОТКАТ: 4 мин |"
+},
+{
+"id": 1637,
+"label": "CONTROLBAR:ToolTipUSASciencePlasmaBarrage",
+"ru": "Классический артудар указанного места.\nНЕ поражает авиацию.\n \n[1] 10 снарядов:\nНе в состоянии уничтожить здания, только юниты.\nМожно сбросить на Рабочих ГЛА и грузовики Китая.\n\n\n[2] 20 снарядов:\nСносит даже крепкие здания, вроде Завода.\nОставит Супер-Оружию половину ХП.\n\n\n[3] 30 снарядов:\nСнесёт несколько крепких зданий рядом.\nПочти сносит Супер-Оружие или половину Штаба.\n\n| ОТКАТ: 5 мин 45 сек |"
+},
+{
+"id": 1638,
+"label": "CONTROLBAR:ToolTipUSAScienceSpySattelite",
+"ru": "Просвечивает указанное место.\n\n| ОТКАТ: 1 мин |"
+},
+{
+"id": 1639,
+"label": "CONTROLBAR:ToolTipUSAStrategicCommandUplink",
+"ru": "[ Супер-Оружие ]\n\nВызывает ковровую кассетную бомбардировку\nс трёх быстрых недимых бомбардировщиков\nB-2 «Spirit» в любую точку карты.\n\nНЕ поражает авиацию.\n\n| ОТКАТ: 5 мин |\n\n Энергии потребляет: 5"
+},
+{
+"id": 1640,
+"label": "CONTROLBAR:TooltipUSAUpgradeAdvancedControlRods",
+"ru": "Улучшить этот плазменный реактор.\n[ +50% выработки энергии ]"
+},
+{
+"id": 1641,
+"label": "CONTROLBAR:TooltipUSAUpgradeAdvancedControlRodsBoss",
+"ru": "Улучшить этот плазменный реактор.\n\n+150% выработки энергии"
+},
+{
+"id": 1642,
+"label": "CONTROLBAR:TooltipUSAUpgradeAdvancedTraining",
+"ru": "Боевые юниты будут зарабатывать\nдля себя в 2 раза больше опыта."
+},
+{
+"id": 1643,
+"label": "CONTROLBAR:TooltipUSAUpgradeBuildingCompositeArmor",
+"ru": "Внедрить передовые технологии\nпроизводства танковой многослойной брони.\n\n[ +20% брони получат: ]\n- Крестоносец\n- Мобильный Томагавк"
+},
+{
+"id": 1644,
+"label": "CONTROLBAR:TooltipUSAUpgradeBunkerBusters",
+"ru": "Ракеты истребителя-невидимки становятся способными поражать гарнизоны бункеров и зданий."
+},
+{
+"id": 1645,
+"label": "CONTROLBAR:TooltipUSAUpgradeCompositeArmor",
+"ru": "Внедрить передовые технологии\nпроизводства танковой многослойной брони.\n\n[ +20% брони для всех танков, кроме «Омеги» ]"
+},
+{
+"id": 1646,
+"label": "CONTROLBAR:TooltipUSAUpgradeCountermeasures",
+"ru": "Будучи под ракетным обстрелом, вся авиация США\nиногда начнёт выпускать тепловые ловушки, \nотвлекающие на себя до 50% ракет.\n\n[ НЕ работает с вихревыми пушками ]\n"
+},
+{
+"id": 1647,
+"label": "CONTROLBAR:TooltipUSAUpgradeDozerSpeed",
+"ru": "Установить на бульдозеры США мощный двигатель.\n[ +50% скорости передвижения ]"
+},
+{
+"id": 1648,
+"label": "CONTROLBAR:TooltipUSAUpgradeDroneARmor",
+"ru": "Внедрить новые лёгкие и прочные сплавы\nдля летающих дронов и наземных ботов.\n\n[ +25% брони для дронов и ботов ]"
+},
+{
+"id": 1649,
+"label": "CONTROLBAR:TooltipUSAUpgradeExosceletons",
+"ru": "Вживляет в киборгов экзоскелеты.\nУсиливает гидравлику пехотных роботов.\n\n[ +50% скорости для всех пехотных юнитов ]"
+},
+{
+"id": 1650,
+"label": "CONTROLBAR:TooltipUSAUpgradeFlashBangGrenades",
+"ru": "Светошумовые гранаты позволяют наносить\nпротивопехотный урон по площади и\nуничтожать пехоту внутри зданий.\n\n[ ИХ ПОЛУЧАТ: ]\n- Рейнджер\n- Противопехотная турель"
+},
+{
+"id": 1651,
+"label": "CONTROLBAR:TooltipUSAUpgradeFrogMissile",
+"ru": "Ракеты F-18 «Шершня» будут наводиться на\nследующую цель, если первая была уничтожена.\n\n\nF-22A «Королевский Раптор» получает ракету,\nкоторая проходит сквозь цель и врезается в другую,\nпри этом нанося урон обоим.\n"
+},
+{
+"id": 1652,
+"label": "CONTROLBAR:TooltipUSAUpgradeImprovedCarpetBomb",
+"ru": "Ковровая бомбардировка будет производиться кассетными бомбами. \n \n Для покупки улучшения, необходимо приобрести генеральскую способность \"Ковровая бомбардировка\"."
+},
+{
+"id": 1653,
+"label": "CONTROLBAR:TooltipUSAUpgradeImpulseEngines",
+"ru": "Установка авиадвигателей нового поколения.\n\n[ +30% скорости получат: ]\n - F-18 «Шершень»\n - F-35 «Молния»\n|\n - F-22А «Королевский Раптор»\n"
+},
+{
+"id": 1654,
+"label": "CONTROLBAR:TooltipUSAUpgradeInfantryDrones",
+"ru": "Позволяет снабжать пехоту летающими дронами."
+},
+{
+"id": 1655,
+"label": "CONTROLBAR:TooltipUSAUpgradeMissileAI",
+"ru": "Артиллерийский ангел и паук получат\nувеличенную область поражения ракетами.\n\n[ +20% урона ракетам этих юнитов И они смогут\nпередавать координаты цели другим юнитам ]\n|\n( Если по цели стреляет ракетный юнит, то\nон воспроизведёт зелёный луч, зацепившись за\nкоторый вторичные юниты смогут атаковать\nс более дальней дистанции ту же цель )\n\n- Ракетчик\n- Ворон (ракеты)\n- Цербер\n\n- Контроллер дронов\n- Артиллерийский ангел и паук"
+},
+{
+"id": 1656,
+"label": "CONTROLBAR:TooltipUSAUpgradeMOAB",
+"ru": "Усилить фугасную бомбу до Матери Всех Бомб.\n \n Для покупки улучшения, необходимо приобрести генеральскую способность «Фугасная бомба»."
+},
+{
+"id": 1657,
+"label": "CONTROLBAR:TooltipUSAUpgradeOmegaControlRods",
+"ru": "Увеличивает огневую мощь на 30%."
+},
+{
+"id": 1658,
+"label": "CONTROLBAR:TooltipUSAUpgradeOmegaSpeed",
+"ru": "Установить более мощный двигатель."
+},
+{
+"id": 1659,
+"label": "CONTROLBAR:ToolTipUSAUpgradeRangerCaptureBuilding",
+"ru": "Рейнджеры смогут захватывать здания"
+},
+{
+"id": 1660,
+"label": "controlbar:tooltipusaupgraderangercapturebuildingcybr",
+"ru": "Пулемётные киборги смогут захватывать здания"
+},
+{
+"id": 1661,
+"label": "CONTROLBAR:TooltipUSAUpgradeSentryDroneGunBoss",
+"ru": "Бот «Часовой» вооружается пулемётом"
+},
+{
+"id": 1662,
+"label": "CONTROLBAR:TooltipUSAUpgradeSentryDroneGunCybr",
+"ru": "Внедрить бронебойные патроны для пулемётов.\n- НЕ распространяется на пулемётный дрон.\n\n[ Увеличение урона: ]\n+40% | Пулемётный киборг \n+40% | Бот «Гончая»\n+25% | Противопехотный ангел «Ремиэль»\n\n+25% | Бот «Копейщик»\n+25% | Сокрушитель небес\n\n+25% | Коготь\n+25% | Ворон"
+},
+{
+"id": 1663,
+"label": "CONTROLBAR:TooltipUSAUpgradeSupplyLines",
+"ru": "[ Очень важное улучшение! ]\n\nСборщики ресурсов США и Зоны сброса\nначнут приносить больше денег.\n\n[ +10% приносимых ресурсов ]\n*при этом забирается столько же "
+},
+{
+"id": 1664,
+"label": "CONTROLBAR:TooltipUSAUpgradeTOW",
+"ru": "Хаммеры получат малые ракеты ТОУ,\nэффективные против техники.\n\nОни не могут быть запущены\nпо авиации или пехоте."
+},
+{
+"id": 1665,
+"label": "CONTROLBAR:TooltipUSAUpgradeTransmitionCodes",
+"ru": "Делает юниты в 8 раз более устойчивыми\nк ЕЦМ-полю и отключению.\n\nДелает здания в 4 раза более устойчивыми\nк микроволновому и ЕЦМ-отлючению."
+},
+{
+"id": 1666,
+"label": "CONTROLBAR:TooltipUSAUpgradeWebDefenseSystem",
+"ru": "Построить ионную пушку."
+},
+{
+"id": 1667,
+"label": "CONTROLBAR:TooltipUSAUseElectricityNet",
+"ru": "Даёт 24 энергии на время.\n\n| ОТКАТ: 4 мин |"
+},
+{
+"id": 1668,
+"label": "CONTROLBAR:TooltipUseCapsule",
+"ru": "Разместить предварительно заказанную капсулу с пехотой."
+},
+{
+"id": 1669,
+"label": "CONTROLBAR:TooltipUseMARPRepair",
+"ru": "МАРП подъедет к указанной области и починит\nвсе здания и наземные юниты в ней\nодновременно, включая себя.\n\n| ОТКАТ: 30 сек |"
+},
+{
+"id": 1670,
+"label": "CONTROLBAR:ToolTipWayPoints",
+"ru": "Задайте путь перемещения юнита, нажимая по земле."
+},
+{
+"id": 1671,
+"label": "CONTROLBAR:ToolTipWeatherDevice",
+"ru": "[ Супер-Оружие ]\n\nУправляет погодой в регионе и вызывает аномальный шторм в указанном месте, наносящий повсюду удары молний, которые всё повреждают и отключают.\n\n | ОТКАТ: 6 мин |\n\n Энергии потребляет: 15"
+},
+{
+"id": 1672,
+"label": "CONTROLBAR:ToolTipWidowJumpAbility",
+"ru": "Позволяет быстро избежать опасности\nи перепрыгнуть препятствия на своём пути.\n\nНаносит урон вражеским войскам\nпри приземлении на них.\n\n| ОТКАТ: 20 сек |"
+},
+{
+"id": 1673,
+"label": "CONTROLBAR:TransportExit",
+"ru": "Выйти из транспорта"
+},
+{
+"id": 1674,
+"label": "CONTROLBAR:UnderConstructionDesc",
+"ru": "Постройка: %.0f%%"
+},
+{
+"id": 1675,
+"label": "CONTROLBAR:UpDown",
+"ru": "Показать/скрыть панель команд"
+},
+{
+"id": 1676,
+"label": "CONTROLBAR:UpDownDescription",
+"ru": "Скрывает и показывает панель команд"
+},
+{
+"id": 1677,
+"label": "CONTROLBAR:UpgradeAdvancedAI",
+"ru": "Улучшенный ИИ"
+},
+{
+"id": 1678,
+"label": "CONTROLBAR:UpgradeAmericaAdvancedControlRods",
+"ru": "Графитовые стержни"
+},
+{
+"id": 1679,
+"label": "CONTROLBAR:UpgradeAmericaAdvancedControlRodsBoss",
+"ru": "Продвинутые графитовые стержни"
+},
+{
+"id": 1680,
+"label": "CONTROLBAR:UpgradeAmericaAdvancedEnergyCapacitors",
+"ru": "Крио-Звуковое усиление"
+},
+{
+"id": 1681,
+"label": "CONTROLBAR:UpgradeAmericaAdvancedTraining",
+"ru": "Продвинутое обучение "
+},
+{
+"id": 1682,
+"label": "CONTROLBAR:UpgradeAmericaArgonLasers",
+"ru": "Аргоновые лазеры"
+},
+{
+"id": 1683,
+"label": "CONTROLBAR:UpgradeAmericaBunkerBusters",
+"ru": "Убийцы бункеров"
+},
+{
+"id": 1684,
+"label": "CONTROLBAR:UpgradeAmericaCarbonLasers",
+"ru": "Углекислотные лазеры"
+},
+{
+"id": 1685,
+"label": "CONTROLBAR:UpgradeAmericaCompositeArmor",
+"ru": "Комбинированная броня"
+},
+{
+"id": 1686,
+"label": "CONTROLBAR:UpgradeAmericaCountermeasures",
+"ru": "Тепловые ловушки"
+},
+{
+"id": 1687,
+"label": "CONTROLBAR:UpgradeAmericaDefenseEmitter",
+"ru": "Излучатель"
+},
+{
+"id": 1688,
+"label": "CONTROLBAR:UpgradeAmericaDozerSpeed",
+"ru": "Тракторный двигатель"
+},
+{
+"id": 1689,
+"label": "CONTROLBAR:UpgradeAmericaDroneArmor",
+"ru": "Броня для дронов"
+},
+{
+"id": 1690,
+"label": "CONTROLBAR:UpgradeAmericaEMPMines",
+"ru": "ЭМ Мины"
+},
+{
+"id": 1691,
+"label": "CONTROLBAR:UpgradeAmericaEMPRockets",
+"ru": "ЭМИ-боеголовки"
+},
+{
+"id": 1692,
+"label": "CONTROLBAR:UpgradeAmericaExosceletons",
+"ru": "Экзоскелеты"
+},
+{
+"id": 1693,
+"label": "CONTROLBAR:UpgradeAmericaFrogMissile",
+"ru": "Умные ракеты"
+},
+{
+"id": 1694,
+"label": "CONTROLBAR:UpgradeAmericaImprovedCarpetBomb",
+"ru": "Кассетные бомбы"
+},
+{
+"id": 1695,
+"label": "CONTROLBAR:UpgradeAmericaIsotopeStability",
+"ru": "Стабильность изотопов"
+},
+{
+"id": 1696,
+"label": "CONTROLBAR:UpgradeAmericaLaserMissiles",
+"ru": "Лазерные ГСН"
+},
+{
+"id": 1697,
+"label": "CONTROLBAR:UpgradeAmericaLaserWavelengthIntensifier",
+"ru": "Усилитель лазерной волны"
+},
+{
+"id": 1698,
+"label": "CONTROLBAR:UpgradeAmericaOmegaSpeed",
+"ru": "Гибридный двигатель"
+},
+{
+"id": 1699,
+"label": "CONTROLBAR:UpgradeAmericaRangerCaptureBuilding",
+"ru": "Захват зданий"
+},
+{
+"id": 1700,
+"label": "CONTROLBAR:UpgradeAmericaSentryDroneGun",
+"ru": "Бронебойные патроны"
+},
+{
+"id": 1701,
+"label": "CONTROLBAR:UpgradeAmericaSentryDroneGunBoss",
+"ru": "Пулемёт для ботов"
+},
+{
+"id": 1702,
+"label": "CONTROLBAR:UpgradeAmericaSolarPanels",
+"ru": "Солнечные батареи"
+},
+{
+"id": 1703,
+"label": "CONTROLBAR:UpgradeAmericaStealthField",
+"ru": "Поле невидимости"
+},
+{
+"id": 1704,
+"label": "CONTROLBAR:UpgradeAmericaSupplyLines",
+"ru": "Линии снабжения"
+},
+{
+"id": 1705,
+"label": "CONTROLBAR:UpgradeAmericaTOWMissile",
+"ru": "Ракеты ТОУ"
+},
+{
+"id": 1706,
+"label": "CONTROLBAR:UpgradeAmericaTransmitionCodes",
+"ru": "Шифрование данных"
+},
+{
+"id": 1707,
+"label": "CONTROLBAR:UpgradeAmericaWebDefenseSystem",
+"ru": "Расщепляющий луч"
+},
+{
+"id": 1708,
+"label": "CONTROLBAR:UpgradeChemicalWarheads",
+"ru": "Химические боеголовки"
+},
+{
+"id": 1709,
+"label": "CONTROLBAR:UpgradeChinaAdvancedNuke",
+"ru": "Множественная боеголовка"
+},
+{
+"id": 1710,
+"label": "CONTROLBAR:UpgradeChinaAircraftArmor",
+"ru": "Авиационная броня"
+},
+{
+"id": 1711,
+"label": "CONTROLBAR:UpgradeChinaArmorJackets",
+"ru": "Бронежилеты"
+},
+{
+"id": 1712,
+"label": "CONTROLBAR:UpgradeChinaAutoCannonShells",
+"ru": "Бронебойные снаряды автопушек"
+},
+{
+"id": 1713,
+"label": "CONTROLBAR:UpgradeChinaBlackNapalm",
+"ru": "Чёрный напалм"
+},
+{
+"id": 1714,
+"label": "CONTROLBAR:UpgradeChinaChainGuns",
+"ru": "Многоствольный пулемёт"
+},
+{
+"id": 1715,
+"label": "CONTROLBAR:UpgradeChinaECMPower",
+"ru": "Сверхмощные помехи"
+},
+{
+"id": 1716,
+"label": "CONTROLBAR:UpgradeChinaFanaticism",
+"ru": "Патриотизм"
+},
+{
+"id": 1717,
+"label": "CONTROLBAR:UpgradeChinaHelixBomb",
+"ru": "Броня + Бомбы"
+},
+{
+"id": 1718,
+"label": "CONTROLBAR:UpgradeChinaImmolatorMagmaCannon",
+"ru": "Магматическая пушка"
+},
+{
+"id": 1719,
+"label": "CONTROLBAR:UpgradeChinaNationalism",
+"ru": "Национализм"
+},
+{
+"id": 1720,
+"label": "CONTROLBAR:UpgradeChinaNuclearBullets",
+"ru": "Ядерные боеприпасы"
+},
+{
+"id": 1721,
+"label": "CONTROLBAR:UpgradeChinaNuclearTanks",
+"ru": "Ядерные двигатели"
+},
+{
+"id": 1722,
+"label": "CONTROLBAR:UpgradeChinaOverlordArmor",
+"ru": "Броня"
+},
+{
+"id": 1723,
+"label": "CONTROLBAR:UpgradeChinaOverlordBiohazardCleaner",
+"ru": "Очищает загрязнения поблизости"
+},
+{
+"id": 1724,
+"label": "CONTROLBAR:UpgradeChinaOverlordECM",
+"ru": "ЕЦМ-глушитель"
+},
+{
+"id": 1725,
+"label": "CONTROLBAR:UpgradeChinaOverlordFlamethrower",
+"ru": "Огнемёт"
+},
+{
+"id": 1726,
+"label": "CONTROLBAR:UpgradeChinaOverlordNukeRL",
+"ru": "Ядерная ракетница"
+},
+{
+"id": 1727,
+"label": "CONTROLBAR:UpgradeChinaOverlordRadar",
+"ru": "Мини-радар"
+},
+{
+"id": 1728,
+"label": "CONTROLBAR:UpgradeChinaRadiationDefense",
+"ru": "Радиационная защита"
+},
+{
+"id": 1729,
+"label": "CONTROLBAR:UpgradeChinaRadioactiveShells",
+"ru": "Радиоактивные снаряды"
+},
+{
+"id": 1730,
+"label": "CONTROLBAR:UpgradeChinaReactiveShells",
+"ru": "Активно-реактивные снаряды"
+},
+{
+"id": 1731,
+"label": "CONTROLBAR:UpgradeChinaRedGuardGun",
+"ru": "Автоматические винтовки"
+},
+{
+"id": 1732,
+"label": "CONTROLBAR:UpgradeChinaSatelliteHackOne",
+"ru": "Взлом спутников I"
+},
+{
+"id": 1733,
+"label": "CONTROLBAR:UpgradeChinaSatelliteHackThree",
+"ru": "Взлом спутников III"
+},
+{
+"id": 1734,
+"label": "CONTROLBAR:UpgradeChinaSatelliteHackTwo",
+"ru": "Взлом спутников II [15 сек]"
+},
+{
+"id": 1735,
+"label": "CONTROLBAR:UpgradeChinaSubliminalMessaging",
+"ru": "Подсознательное внушение"
+},
+{
+"id": 1736,
+"label": "CONTROLBAR:UpgradeChinaTankAutoLoader",
+"ru": "Автомат заряжания"
+},
+{
+"id": 1737,
+"label": "CONTROLBAR:UpgradeChinaTankHunterPower",
+"ru": "Бронебойные ракеты"
+},
+{
+"id": 1738,
+"label": "CONTROLBAR:UpgradeChinaTBM",
+"ru": "Термобарические смеси"
+},
+{
+"id": 1739,
+"label": "CONTROLBAR:UpgradeChinaTurbineEngine",
+"ru": "Водная подушка и Броня БТР-ов"
+},
+{
+"id": 1740,
+"label": "CONTROLBAR:UpgradeChinaUraniumShells",
+"ru": "Урановые снаряды"
+},
+{
+"id": 1741,
+"label": "CONTROLBAR:UpgradeChinaZTZArmor",
+"ru": "Динамическая защита"
+},
+{
+"id": 1742,
+"label": "CONTROLBAR:UpgradeComancheRocketPods",
+"ru": "Блоки неуправляемых ракет"
+},
+{
+"id": 1743,
+"label": "CONTROLBAR:UpgradeCombustion",
+"ru": "Разжигание"
+},
+{
+"id": 1744,
+"label": "CONTROLBAR:UpgradeEmergencyRepair2",
+"ru": "Срочный ремонт [2]"
+},
+{
+"id": 1745,
+"label": "CONTROLBAR:UpgradeEmergencyRepair3",
+"ru": "Срочный ремонт [3]"
+},
+{
+"id": 1746,
+"label": "CONTROLBAR:UpgradeGLAAnthraxBeta",
+"ru": "Бета-Язва"
+},
+{
+"id": 1747,
+"label": "CONTROLBAR:UpgradeGLAAnthraxGamma",
+"ru": "Гамма-Язва"
+},
+{
+"id": 1748,
+"label": "CONTROLBAR:UpgradeGLAAntiRadarMissiles",
+"ru": "Противорадарные ракеты"
+},
+{
+"id": 1749,
+"label": "CONTROLBAR:UpgradeGLAAPSniperGun",
+"ru": "Бронебойные винтовки"
+},
+{
+"id": 1750,
+"label": "CONTROLBAR:UpgradeGLAArmTheMob",
+"ru": "Вооружить толпу"
+},
+{
+"id": 1751,
+"label": "CONTROLBAR:UpgradeGLABombTruckBioBomb",
+"ru": "Биобомбы"
+},
+{
+"id": 1752,
+"label": "CONTROLBAR:UpgradeGLABombTruckHighExplosiveBomb",
+"ru": "Мега-Взрывчатка"
+},
+{
+"id": 1753,
+"label": "CONTROLBAR:UpgradeGLABoobyTrap",
+"ru": "Контактная противопехотная мина"
+},
+{
+"id": 1754,
+"label": "CONTROLBAR:UpgradeGLABuggyAmmo",
+"ru": "Боезапас Ракетного багги"
+},
+{
+"id": 1755,
+"label": "CONTROLBAR:UpgradeGLACamoNetting",
+"ru": "Камуфляжая сеть"
+},
+{
+"id": 1756,
+"label": "CONTROLBAR:UpgradeGLACamouflage",
+"ru": "Камуфляж"
+},
+{
+"id": 1757,
+"label": "CONTROLBAR:UpgradeGLACommandTruck",
+"ru": "Вооружить Командный Грузовик"
+},
+{
+"id": 1758,
+"label": "CONTROLBAR:UpgradeGLAFortifiedStructure",
+"ru": "Укреплённые здания"
+},
+{
+"id": 1759,
+"label": "CONTROLBAR:UpgradeGLAGasGrenades",
+"ru": "Газовые снаряды"
+},
+{
+"id": 1760,
+"label": "CONTROLBAR:UpgradeGLAInflammableAcids",
+"ru": "Воспламенение кислот"
+},
+{
+"id": 1761,
+"label": "CONTROLBAR:UpgradeGLAJunkRepair",
+"ru": "Ремонт рухляди"
+},
+{
+"id": 1762,
+"label": "CONTROLBAR:UpgradeGLAKamikazeSpeed",
+"ru": "Турбодизель"
+},
+{
+"id": 1763,
+"label": "CONTROLBAR:UpgradeGLAMineSweeper",
+"ru": "Минный трал"
+},
+{
+"id": 1764,
+"label": "CONTROLBAR:UpgradeGLANeutralizers",
+"ru": "Нейтрализаторы"
+},
+{
+"id": 1765,
+"label": "CONTROLBAR:UpgradeGLAPoisonLongivity",
+"ru": "Концентраты"
+},
+{
+"id": 1766,
+"label": "CONTROLBAR:UpgradeGLARebelEquipment",
+"ru": "Снаряжение повстанцев"
+},
+{
+"id": 1767,
+"label": "CONTROLBAR:UpgradeGLARebelToxinPump",
+"ru": "Токсонасос"
+},
+{
+"id": 1768,
+"label": "CONTROLBAR:UpgradeGLAScorpionRocket",
+"ru": "Ракеты для Скорпиона"
+},
+{
+"id": 1769,
+"label": "CONTROLBAR:UpgradeGLAShrapnelShells",
+"ru": "Шрапнель"
+},
+{
+"id": 1770,
+"label": "CONTROLBAR:UpgradeGLASiliconWarheads",
+"ru": "Пыльные боеголовки"
+},
+{
+"id": 1771,
+"label": "CONTROLBAR:UpgradeGLASulfurAcid",
+"ru": "Катализатор коррозии"
+},
+{
+"id": 1772,
+"label": "CONTROLBAR:UpgradeGLATankCamouflage",
+"ru": "Особый камуфляж"
+},
+{
+"id": 1773,
+"label": "CONTROLBAR:UpgradeGLAToxinShells",
+"ru": "Токсиновые снаряды"
+},
+{
+"id": 1774,
+"label": "CONTROLBAR:UpgradeGLAWorkerShoes",
+"ru": "Обувь для рабочих"
+},
+{
+"id": 1775,
+"label": "CONTROLBAR:UpgradeImpulseEngines",
+"ru": "Гиперзвуковые двигатели"
+},
+{
+"id": 1776,
+"label": "CONTROLBAR:UpgradeNeutronMines",
+"ru": "Нейтронные мины"
+},
+{
+"id": 1777,
+"label": "CONTROLBAR:UpgradeSuicideBomb",
+"ru": "Самоподрывы"
+},
+{
+"id": 1778,
+"label": "CONTROLBAR:UpgradeTBMines",
+"ru": "Термобарические мины"
+},
+{
+"id": 1779,
+"label": "CONTROLBAR:UpgradeUSAAutomatizedProduction",
+"ru": "Автоматизированное производство"
+},
+{
+"id": 1780,
+"label": "CONTROLBAR:UpgradeUSABuildingDefense",
+"ru": "Оборонительная турель"
+},
+{
+"id": 1781,
+"label": "CONTROLBAR:UpgradeUSABuildingLaserFence",
+"ru": "Лазерный забор"
+},
+{
+"id": 1782,
+"label": "CONTROLBAR:UpgradeUSAInfantryDrones",
+"ru": "Чип связи с дронами"
+},
+{
+"id": 1783,
+"label": "CONTROLBAR:USABunkerDrop",
+"ru": "Десант турелей"
+},
+{
+"id": 1784,
+"label": "CONTROLBAR:USADeployLaserFence",
+"ru": "Лазерная преграда [45 сек]"
+},
+{
+"id": 1785,
+"label": "CONTROLBAR:USAStrategicCommandUplink",
+"ru": "Центр связи Стратегических Бомбардировок"
+},
+{
+"id": 1786,
+"label": "CONTROLBAR:USAUpgradeRocketPods",
+"ru": "ЭТОТ команч будет вооружён блоками\nдополнительных неуправляемых ракет\nдля совершения разовых залпов по команде.\n\n\n+ Эффективны против зданий\nи групп юнитов (даже пехоты)\n\n- Не могут поразить авиацию\n\n| ОТКАТ: 40 сек |"
+},
+{
+"id": 1787,
+"label": "CONTROLBAR:UseChinaSatelliteHackTwo",
+"ru": "Взлом спутников II"
+},
+{
+"id": 1788,
+"label": "CONTROLBAR:UseElectricityNet",
+"ru": "Резервное питание [2 мин]"
+},
+{
+"id": 1789,
+"label": "CONTROLBAR:VolumeDetonationBomb",
+"ru": "Объёмно-детонирующая бомба"
+},
+{
+"id": 1790,
+"label": "CONTROLBAR:WangHouLaunch",
+"ru": "ПРОБУДИТЬ ДРАКОНА"
+},
+{
+"id": 1791,
+"label": "CONTROLBAR:WaspAirPollution",
+"ru": "Распылить облако [20 сек]"
+},
+{
+"id": 1792,
+"label": "CONTROLBAR:Waypoints",
+"ru": "Точка маршрута"
+},
+{
+"id": 1793,
+"label": "CONTROLBAR:WFDrop",
+"ru": "Полевой Военный Завод"
+},
+{
+"id": 1794,
+"label": "CONTROLBAR:WidowJumpAbility",
+"ru": "Прыжок"
+},
+{
+"id": 1795,
+"label": "CONTROLBAR:ZipperCall",
+"ru": "Вызоз Зипперов"
+},
+{
+"id": 1796,
+"label": "OBJECT:A10Thunderbolt",
+"ru": "А-10 «Thunderbolt»"
+},
+{
+"id": 1797,
+"label": "OBJECT:AAMine",
+"ru": "Мина ПВМ"
+},
+{
+"id": 1798,
+"label": "OBJECT:AdrianeCollabStatue",
+"ru": "Статуя признания Адриана\n Для создания этой карты"
+},
+{
+"id": 1799,
+"label": "OBJECT:Ahmad",
+"ru": "Ахмад"
+},
+{
+"id": 1800,
+"label": "OBJECT:AircraftCarrier",
+"ru": "Авианосец"
+},
+{
+"id": 1801,
+"label": "OBJECT:AirF_Chinook",
+"ru": "Боевой Чинук"
+},
+{
+"id": 1802,
+"label": "OBJECT:Airport",
+"ru": "Гражданский аэропорт"
+},
+{
+"id": 1803,
+"label": "OBJECT:Akmola",
+"ru": "Акмола"
+},
+{
+"id": 1804,
+"label": "OBJECT:AlHanad",
+"ru": "Аль Ханад"
+},
+{
+"id": 1805,
+"label": "OBJECT:Almaty",
+"ru": "Алма-Ата"
+},
+{
+"id": 1806,
+"label": "OBJECT:Ambassador",
+"ru": "Посол"
+},
+{
+"id": 1807,
+"label": "OBJECT:AmmoCache",
+"ru": "Резерв боеприпасов"
+},
+{
+"id": 1808,
+"label": "OBJECT:AngryMob",
+"ru": "Разъяренная толпа"
+},
+{
+"id": 1809,
+"label": "OBJECT:Apartment",
+"ru": "Жильё"
+},
+{
+"id": 1810,
+"label": "OBJECT:ApartmentComplex",
+"ru": "Жилищный комплекс"
+},
+{
+"id": 1811,
+"label": "OBJECT:AralSea",
+"ru": "Аральское море"
+},
+{
+"id": 1812,
+"label": "OBJECT:Arcade",
+"ru": "Аркада"
+},
+{
+"id": 1813,
+"label": "OBJECT:ArmorAddon",
+"ru": "Взрывостойкая броня"
+},
+{
+"id": 1814,
+"label": "OBJECT:AsianCar",
+"ru": "Автомобиль"
+},
+{
+"id": 1815,
+"label": "OBJECT:AsianFishingBoat",
+"ru": "Лодка для рыбалки"
+},
+{
+"id": 1816,
+"label": "OBJECT:Astana",
+"ru": "Астана"
+},
+{
+"id": 1817,
+"label": "OBJECT:Atacms",
+"ru": "Артиллерийский паук «Доминатор»"
+},
+{
+"id": 1818,
+"label": "OBJECT:ATMine",
+"ru": "ПТМ"
+},
+{
+"id": 1819,
+"label": "OBJECT:AutoFerry",
+"ru": "Паром"
+},
+{
+"id": 1820,
+"label": "OBJECT:AVBHawk",
+"ru": "Чёрный Ястреб"
+},
+{
+"id": 1821,
+"label": "OBJECT:B1BLancer",
+"ru": "Б-1 Лансер"
+},
+{
+"id": 1822,
+"label": "OBJECT:B52",
+"ru": "В-52 «StratoFortress»"
+},
+{
+"id": 1823,
+"label": "OBJECT:Backhoe",
+"ru": "Экскаватор"
+},
+{
+"id": 1824,
+"label": "OBJECT:Baghdad",
+"ru": "Багдад"
+},
+{
+"id": 1825,
+"label": "OBJECT:Baikonur",
+"ru": "Байконур"
+},
+{
+"id": 1826,
+"label": "OBJECT:Balykchy",
+"ru": "Баликчи"
+},
+{
+"id": 1827,
+"label": "OBJECT:Bank",
+"ru": "Ян Ван"
+},
+{
+"id": 1828,
+"label": "OBJECT:BarbedWires",
+"ru": "Колючая проволока"
+},
+{
+"id": 1829,
+"label": "OBJECT:BarnCoop",
+"ru": "Тюрьма"
+},
+{
+"id": 1830,
+"label": "OBJECT:BarnShed",
+"ru": "Ангар"
+},
+{
+"id": 1831,
+"label": "OBJECT:Barrel",
+"ru": "Бочка"
+},
+{
+"id": 1832,
+"label": "OBJECT:Barrel_Nuke",
+"ru": "Ядерная бочка"
+},
+{
+"id": 1833,
+"label": "OBJECT:BarrelFlame",
+"ru": "Воспламеняющаяся бочка"
+},
+{
+"id": 1834,
+"label": "OBJECT:BarrelNuke",
+"ru": "Опасная бочка"
+},
+{
+"id": 1835,
+"label": "OBJECT:BattleDrone",
+"ru": "Боевой зонд"
+},
+{
+"id": 1836,
+"label": "OBJECT:BattleFortress",
+"ru": "Суан Ни"
+},
+{
+"id": 1837,
+"label": "OBJECT:Battleship",
+"ru": "Линкор"
+},
+{
+"id": 1838,
+"label": "OBJECT:BigGate",
+"ru": "Ворота"
+},
+{
+"id": 1839,
+"label": "OBJECT:BigLightpost",
+"ru": "Легкий пост"
+},
+{
+"id": 1840,
+"label": "OBJECT:BigMine",
+"ru": "Кассетная мина."
+},
+{
+"id": 1841,
+"label": "OBJECT:BigRig",
+"ru": "Продвинутое обмундирование"
+},
+{
+"id": 1842,
+"label": "OBJECT:BikeRack",
+"ru": "Мотоциклетная мастерская"
+},
+{
+"id": 1843,
+"label": "OBJECT:Billboard",
+"ru": "Доска для объявлений"
+},
+{
+"id": 1844,
+"label": "OBJECT:BioHazardTech",
+"ru": "Чистильщик"
+},
+{
+"id": 1845,
+"label": "OBJECT:Birch",
+"ru": "Дерево"
+},
+{
+"id": 1846,
+"label": "OBJECT:Bird",
+"ru": "Птица"
+},
+{
+"id": 1847,
+"label": "OBJECT:Bishkek",
+"ru": "Бишкек"
+},
+{
+"id": 1848,
+"label": "OBJECT:BlackoutSystem",
+"ru": "Электромагнитный ракетный комплекс"
+},
+{
+"id": 1849,
+"label": "OBJECT:Boss_DemoTrap",
+"ru": "Комбинированная Мина-ловушка"
+},
+{
+"id": 1850,
+"label": "OBJECT:Boulders",
+"ru": "Валуны"
+},
+{
+"id": 1851,
+"label": "OBJECT:Boxes",
+"ru": "Ящики"
+},
+{
+"id": 1852,
+"label": "OBJECT:BrickWall",
+"ru": "Кирпичная стена"
+},
+{
+"id": 1853,
+"label": "OBJECT:BridgeTower",
+"ru": "Мостовая башня"
+},
+{
+"id": 1854,
+"label": "OBJECT:BrokenWall",
+"ru": "Сломанная стена"
+},
+{
+"id": 1855,
+"label": "OBJECT:Building",
+"ru": "Здание"
+},
+{
+"id": 1856,
+"label": "OBJECT:BurningBarricade",
+"ru": "Горящая баррикада"
+},
+{
+"id": 1857,
+"label": "OBJECT:Bush",
+"ru": "Куст"
+},
+{
+"id": 1858,
+"label": "OBJECT:BusStop",
+"ru": "Автобусная остановка"
+},
+{
+"id": 1859,
+"label": "OBJECT:CactusTree",
+"ru": "Кактус"
+},
+{
+"id": 1860,
+"label": "OBJECT:CandyStick",
+"ru": "Конфета"
+},
+{
+"id": 1861,
+"label": "OBJECT:CannonAddon",
+"ru": "Пушка"
+},
+{
+"id": 1862,
+"label": "OBJECT:CargoLoadingCranes",
+"ru": "Грузовые краны"
+},
+{
+"id": 1863,
+"label": "OBJECT:CargoNet",
+"ru": "Грузовая сетка"
+},
+{
+"id": 1864,
+"label": "OBJECT:CargoPlane",
+"ru": "Транспортный Самолет"
+},
+{
+"id": 1865,
+"label": "OBJECT:Cart",
+"ru": "Тележка"
+},
+{
+"id": 1866,
+"label": "OBJECT:Cathedral",
+"ru": "Собор"
+},
+{
+"id": 1867,
+"label": "OBJECT:Cave",
+"ru": "Пещера"
+},
+{
+"id": 1868,
+"label": "OBJECT:Cessna",
+"ru": "Самолет"
+},
+{
+"id": 1869,
+"label": "OBJECT:ChainLinkFence",
+"ru": "Забор"
+},
+{
+"id": 1870,
+"label": "OBJECT:Chalet",
+"ru": "Хата"
+},
+{
+"id": 1871,
+"label": "OBJECT:Checkpoint",
+"ru": "Ориентир"
+},
+{
+"id": 1872,
+"label": "OBJECT:Chem_TunnelNetwork",
+"ru": "Токсиновая Сеть"
+},
+{
+"id": 1873,
+"label": "OBJECT:ChemicalFactory",
+"ru": "Химический завод"
+},
+{
+"id": 1874,
+"label": "OBJECT:ChickenTruck",
+"ru": "Грузовик с курятиной"
+},
+{
+"id": 1875,
+"label": "OBJECT:Church",
+"ru": "Церковь"
+},
+{
+"id": 1876,
+"label": "OBJECT:CINE_Carrier",
+"ru": "ЛА-носитель"
+},
+{
+"id": 1877,
+"label": "OBJECT:CivilianTech",
+"ru": "Гражданская постройка -- войдите, чтобы получить исцеление и защиту для вашей пехоты"
+},
+{
+"id": 1878,
+"label": "OBJECT:Clete",
+"ru": "Зажим"
+},
+{
+"id": 1879,
+"label": "OBJECT:ClothesLine",
+"ru": "Веревка для белья"
+},
+{
+"id": 1880,
+"label": "OBJECT:ClusterMine",
+"ru": "Мина"
+},
+{
+"id": 1881,
+"label": "OBJECT:Cockroach",
+"ru": "Таракан"
+},
+{
+"id": 1882,
+"label": "OBJECT:ColdFusionReactor",
+"ru": "Реактор холодного синтеза"
+},
+{
+"id": 1883,
+"label": "OBJECT:ComancheHull",
+"ru": "Корпус от Команча"
+},
+{
+"id": 1884,
+"label": "OBJECT:CombatTrain",
+"ru": "Бронепоезд"
+},
+{
+"id": 1885,
+"label": "OBJECT:Combine",
+"ru": "Комбайн"
+},
+{
+"id": 1886,
+"label": "OBJECT:CompactCar",
+"ru": "Компактный автомобиль"
+},
+{
+"id": 1887,
+"label": "OBJECT:ConcreteWall",
+"ru": "Бетонная стена"
+},
+{
+"id": 1888,
+"label": "OBJECT:ConstructionBarricade",
+"ru": "Баррикады"
+},
+{
+"id": 1889,
+"label": "OBJECT:ConstructionMaterial",
+"ru": "Строительные материалы"
+},
+{
+"id": 1890,
+"label": "OBJECT:ConvenienceStore",
+"ru": "Магазин"
+},
+{
+"id": 1891,
+"label": "OBJECT:ConvoyTruck",
+"ru": "Ядерный грузовик"
+},
+{
+"id": 1892,
+"label": "OBJECT:Cottage",
+"ru": "Котедж"
+},
+{
+"id": 1893,
+"label": "OBJECT:Crane",
+"ru": "Кран"
+},
+{
+"id": 1894,
+"label": "OBJECT:Crate",
+"ru": "Ящик"
+},
+{
+"id": 1895,
+"label": "OBJECT:CrossingGuard",
+"ru": "Охрана"
+},
+{
+"id": 1896,
+"label": "OBJECT:CybCom",
+"ru": "Кибер-Командос"
+},
+{
+"id": 1897,
+"label": "OBJECT:CyborgElite",
+"ru": "Элитный киборг"
+},
+{
+"id": 1898,
+"label": "OBJECT:Dam",
+"ru": "Дамба"
+},
+{
+"id": 1899,
+"label": "OBJECT:Dealership",
+"ru": "Агенство"
+},
+{
+"id": 1900,
+"label": "OBJECT:DefenceDrone",
+"ru": "Лазерный зонд"
+},
+{
+"id": 1901,
+"label": "OBJECT:DefenseCoreContainer",
+"ru": "Контейнер с турелью"
+},
+{
+"id": 1902,
+"label": "OBJECT:DefenseSite",
+"ru": "ДОТ"
+},
+{
+"id": 1903,
+"label": "OBJECT:DefenseSiteAntiTank",
+"ru": "Противотанковый ёж"
+},
+{
+"id": 1904,
+"label": "OBJECT:Defiler",
+"ru": "Осквернитель"
+},
+{
+"id": 1905,
+"label": "OBJECT:DesignatorTrooper",
+"ru": "Глушитель"
+},
+{
+"id": 1906,
+"label": "OBJECT:DetentionCamp",
+"ru": "Исследовательский центр"
+},
+{
+"id": 1907,
+"label": "OBJECT:Dirt",
+"ru": "Грязь"
+},
+{
+"id": 1908,
+"label": "OBJECT:Dock",
+"ru": "Док"
+},
+{
+"id": 1909,
+"label": "OBJECT:Docks",
+"ru": "Доки"
+},
+{
+"id": 1910,
+"label": "OBJECT:DropPod",
+"ru": "Площадка выброски подкрепления"
+},
+{
+"id": 1911,
+"label": "OBJECT:Dushanbe",
+"ru": "Душанбе"
+},
+{
+"id": 1912,
+"label": "OBJECT:ElectricalTransformer",
+"ru": "Трансформатор"
+},
+{
+"id": 1913,
+"label": "OBJECT:ElectricRetail",
+"ru": "Торговля электроэнергией"
+},
+{
+"id": 1914,
+"label": "OBJECT:EMPPulseBomb",
+"ru": "ЭМИ"
+},
+{
+"id": 1915,
+"label": "OBJECT:Entrance",
+"ru": "Вход"
+},
+{
+"id": 1916,
+"label": "OBJECT:EuroPoliceVan",
+"ru": "Полицейский фургон"
+},
+{
+"id": 1917,
+"label": "OBJECT:EuroVan",
+"ru": "Фургон"
+},
+{
+"id": 1918,
+"label": "OBJECT:Fafnir",
+"ru": "Фафнир"
+},
+{
+"id": 1919,
+"label": "OBJECT:FarmerTruck",
+"ru": "Фермерский грузовик"
+},
+{
+"id": 1920,
+"label": "OBJECT:FarmHouse",
+"ru": "Фермерский дом"
+},
+{
+"id": 1921,
+"label": "OBJECT:FenceControlCenter",
+"ru": "Центр управления лазерными стенами"
+},
+{
+"id": 1922,
+"label": "OBJECT:Field",
+"ru": "Поле"
+},
+{
+"id": 1923,
+"label": "OBJECT:FireHydrant",
+"ru": "Пожарный гидрант"
+},
+{
+"id": 1924,
+"label": "OBJECT:FireTruck",
+"ru": "Пожарная машина"
+},
+{
+"id": 1925,
+"label": "OBJECT:FishingTrowler",
+"ru": "Рыболовецкий траулер"
+},
+{
+"id": 1926,
+"label": "OBJECT:FoodCart",
+"ru": "Тележка с едой"
+},
+{
+"id": 1927,
+"label": "OBJECT:Fountain",
+"ru": "Фонтан"
+},
+{
+"id": 1928,
+"label": "OBJECT:Frosty",
+"ru": "Снежный человек"
+},
+{
+"id": 1929,
+"label": "OBJECT:FruitStand",
+"ru": "Лоток с фруктами"
+},
+{
+"id": 1930,
+"label": "OBJECT:FuelAirBomb",
+"ru": "ОДАБ"
+},
+{
+"id": 1931,
+"label": "OBJECT:Garage",
+"ru": "Гараж"
+},
+{
+"id": 1932,
+"label": "OBJECT:Gargoyle",
+"ru": "Горгулья"
+},
+{
+"id": 1933,
+"label": "OBJECT:GasStation",
+"ru": "Бензоколонка"
+},
+{
+"id": 1934,
+"label": "OBJECT:GasStorageFacility",
+"ru": "Оборудование для хранения бензина"
+},
+{
+"id": 1935,
+"label": "OBJECT:GenericFemale",
+"ru": "Гражданский"
+},
+{
+"id": 1936,
+"label": "OBJECT:GLAHole",
+"ru": "Дыра"
+},
+{
+"id": 1937,
+"label": "OBJECT:GLARock",
+"ru": "Скала"
+},
+{
+"id": 1938,
+"label": "OBJECT:GLASniper",
+"ru": "Асассин"
+},
+{
+"id": 1939,
+"label": "OBJECT:GovBuilding",
+"ru": "Здание правительства"
+},
+{
+"id": 1940,
+"label": "OBJECT:GrassHut",
+"ru": "Лачуга"
+},
+{
+"id": 1941,
+"label": "OBJECT:Gravel",
+"ru": "Гравий"
+},
+{
+"id": 1942,
+"label": "OBJECT:GrendelCannon",
+"ru": "Грэндэл"
+},
+{
+"id": 1943,
+"label": "OBJECT:GuardTower",
+"ru": "Смотровая башня"
+},
+{
+"id": 1944,
+"label": "OBJECT:Hadriel",
+"ru": "Артиллерийский ангел «Хадриэль»"
+},
+{
+"id": 1945,
+"label": "OBJECT:Harbinger",
+"ru": "Предвестник"
+},
+{
+"id": 1946,
+"label": "OBJECT:HarvardsOffice",
+"ru": "Урна"
+},
+{
+"id": 1947,
+"label": "OBJECT:Hedge",
+"ru": "Изгородь"
+},
+{
+"id": 1948,
+"label": "OBJECT:HellfireDrone",
+"ru": "Огневой зонд"
+},
+{
+"id": 1949,
+"label": "OBJECT:Highrise",
+"ru": "Высотное здание"
+},
+{
+"id": 1950,
+"label": "OBJECT:HighwaySign",
+"ru": "Дорожный знак"
+},
+{
+"id": 1951,
+"label": "OBJECT:HongKong",
+"ru": "Гонконг "
+},
+{
+"id": 1952,
+"label": "OBJECT:Hotel",
+"ru": "Отель"
+},
+{
+"id": 1953,
+"label": "OBJECT:HuNanProvince",
+"ru": "Пекин"
+},
+{
+"id": 1954,
+"label": "OBJECT:Illusion",
+"ru": "Иллюзия"
+},
+{
+"id": 1955,
+"label": "OBJECT:Incirlik",
+"ru": "Инкирлик"
+},
+{
+"id": 1956,
+"label": "OBJECT:IndustrialBuilding",
+"ru": "Промышленное здание"
+},
+{
+"id": 1957,
+"label": "OBJECT:Infa_Helix",
+"ru": "Ка-29 Хеликс"
+},
+{
+"id": 1958,
+"label": "OBJECT:InfernoCannonG",
+"ru": "Фенъюн"
+},
+{
+"id": 1959,
+"label": "OBJECT:JapaneseLantern",
+"ru": "Японский фонарик"
+},
+{
+"id": 1960,
+"label": "OBJECT:jpncherry",
+"ru": "Вишневое дерево"
+},
+{
+"id": 1961,
+"label": "OBJECT:JunkCar",
+"ru": "Рухлядь"
+},
+{
+"id": 1962,
+"label": "OBJECT:KazakhstanCoast",
+"ru": "Казахстанское побережье"
+},
+{
+"id": 1963,
+"label": "OBJECT:KazakhstanDMZ",
+"ru": "Казахстанский ДМЗ"
+},
+{
+"id": 1964,
+"label": "OBJECT:LargeForklift",
+"ru": "Большой погрузчик"
+},
+{
+"id": 1965,
+"label": "OBJECT:LaserFence",
+"ru": "Лазерное заграждение"
+},
+{
+"id": 1966,
+"label": "OBJECT:Lenger",
+"ru": "Ленгер"
+},
+{
+"id": 1967,
+"label": "OBJECT:Limo",
+"ru": "Лимузин"
+},
+{
+"id": 1968,
+"label": "OBJECT:LittleBird",
+"ru": "Литл Берд"
+},
+{
+"id": 1969,
+"label": "OBJECT:Lumber",
+"ru": "Бревна"
+},
+{
+"id": 1970,
+"label": "OBJECT:MailBox",
+"ru": "Почтовый ящик"
+},
+{
+"id": 1971,
+"label": "OBJECT:ManHoleCover",
+"ru": "Крышка люка"
+},
+{
+"id": 1972,
+"label": "OBJECT:MarketVendor",
+"ru": "Рыночный торговец"
+},
+{
+"id": 1973,
+"label": "OBJECT:MARP",
+"ru": "МШРП"
+},
+{
+"id": 1974,
+"label": "OBJECT:Mazar",
+"ru": "Мазар"
+},
+{
+"id": 1975,
+"label": "OBJECT:MedicDrone",
+"ru": "Дрон-медик"
+},
+{
+"id": 1976,
+"label": "OBJECT:MegaMall",
+"ru": "Мегакувалда"
+},
+{
+"id": 1977,
+"label": "OBJECT:MilitaryWall",
+"ru": "Укрепленная стена"
+},
+{
+"id": 1978,
+"label": "OBJECT:MilitiaTank",
+"ru": "Т-55 Ополчения"
+},
+{
+"id": 1979,
+"label": "OBJECT:MinigunDrone",
+"ru": "Снайперский зонд"
+},
+{
+"id": 1980,
+"label": "OBJECT:Missile",
+"ru": "Ракета"
+},
+{
+"id": 1981,
+"label": "OBJECT:Moat",
+"ru": "Ров"
+},
+{
+"id": 1982,
+"label": "OBJECT:Monument",
+"ru": "Монумент"
+},
+{
+"id": 1983,
+"label": "OBJECT:MTHEL",
+"ru": "Лазерная защитная система «MTHEL» "
+},
+{
+"id": 1984,
+"label": "OBJECT:NeutronCannon",
+"ru": "Нейтронная пушка"
+},
+{
+"id": 1985,
+"label": "OBJECT:NewsStand",
+"ru": "Новостной стенд"
+},
+{
+"id": 1986,
+"label": "OBJECT:NightClub",
+"ru": "Ночной клуб"
+},
+{
+"id": 1987,
+"label": "OBJECT:NorthKazakhstan",
+"ru": "Северный Казахстан"
+},
+{
+"id": 1988,
+"label": "OBJECT:NotAMosque",
+"ru": "Купол"
+},
+{
+"id": 1989,
+"label": "OBJECT:NukeLauncher",
+"ru": "Ядерная Пушка "
+},
+{
+"id": 1990,
+"label": "OBJECT:NukeMaster",
+"ru": "ZTZ-88N «Ядерный Мастер»"
+},
+{
+"id": 1991,
+"label": "OBJECT:OceanCenter",
+"ru": "Дворец съездов"
+},
+{
+"id": 1992,
+"label": "OBJECT:Office",
+"ru": "Офис"
+},
+{
+"id": 1993,
+"label": "OBJECT:Officer",
+"ru": "Офицер"
+},
+{
+"id": 1994,
+"label": "OBJECT:OilDepot",
+"ru": "Хранилище нефти"
+},
+{
+"id": 1995,
+"label": "OBJECT:OilRefinery",
+"ru": "Нефтеперерабатывающий завод"
+},
+{
+"id": 1996,
+"label": "OBJECT:OilTank",
+"ru": "Нефтяной бак"
+},
+{
+"id": 1997,
+"label": "OBJECT:OldWoodenTelephonePole",
+"ru": "Телефонный столб"
+},
+{
+"id": 1998,
+"label": "OBJECT:OscarTheGrouch",
+"ru": "Наркоторговец"
+},
+{
+"id": 1999,
+"label": "OBJECT:Outpost",
+"ru": "Аванпост"
+},
+{
+"id": 2000,
+"label": "OBJECT:Ox",
+"ru": "Бык"
+},
+{
+"id": 2001,
+"label": "OBJECT:ParkBench",
+"ru": "Парковая лавка"
+},
+{
+"id": 2002,
+"label": "OBJECT:ParkGazebo",
+"ru": "Парковый фонарь"
+},
+{
+"id": 2003,
+"label": "OBJECT:ParkingGarage",
+"ru": "Автостоянка"
+},
+{
+"id": 2004,
+"label": "OBJECT:ParkingMeter",
+"ru": "Парковочный счетчик"
+},
+{
+"id": 2005,
+"label": "OBJECT:ParkPavillion",
+"ru": "Павильон"
+},
+{
+"id": 2006,
+"label": "OBJECT:PatriotBattery",
+"ru": "Ракетный комплекс Патриот"
+},
+{
+"id": 2007,
+"label": "OBJECT:PatriotMissile",
+"ru": "Ракета Патриот"
+},
+{
+"id": 2008,
+"label": "OBJECT:PharmaceuticalFactory",
+"ru": "Фармацевтический завод"
+},
+{
+"id": 2009,
+"label": "OBJECT:PhoneBooth",
+"ru": "Телефонная будка"
+},
+{
+"id": 2010,
+"label": "OBJECT:PicketFence",
+"ru": "Частокол"
+},
+{
+"id": 2011,
+"label": "OBJECT:PoisonerTrap",
+"ru": "Токсиновая мина"
+},
+{
+"id": 2012,
+"label": "OBJECT:PoliceCar",
+"ru": "Полицейская машина"
+},
+{
+"id": 2013,
+"label": "OBJECT:PowTruck",
+"ru": "Тюремный грузовик"
+},
+{
+"id": 2014,
+"label": "OBJECT:PTBoat",
+"ru": "Дэрил Нуб"
+},
+{
+"id": 2015,
+"label": "OBJECT:Pub",
+"ru": "Пивная"
+},
+{
+"id": 2016,
+"label": "OBJECT:Pump",
+"ru": "Насос"
+},
+{
+"id": 2017,
+"label": "OBJECT:QuonsetHut",
+"ru": "Халупа"
+},
+{
+"id": 2018,
+"label": "OBJECT:RailroadBridge",
+"ru": "Железнодорожный мост"
+},
+{
+"id": 2019,
+"label": "OBJECT:RailTie",
+"ru": "Шпала"
+},
+{
+"id": 2020,
+"label": "OBJECT:RangerTeamMissile",
+"ru": "Ракета рейнджеров"
+},
+{
+"id": 2021,
+"label": "OBJECT:Remiel",
+"ru": "Противопехотный ангел «Ремиэль»"
+},
+{
+"id": 2022,
+"label": "OBJECT:Restaurant",
+"ru": "Ресторан"
+},
+{
+"id": 2023,
+"label": "OBJECT:RiverHouse",
+"ru": "Дом на воде"
+},
+{
+"id": 2024,
+"label": "OBJECT:RoadCone",
+"ru": "Дорожный конус"
+},
+{
+"id": 2025,
+"label": "OBJECT:RoboAvenger",
+"ru": "Робо-Мститель"
+},
+{
+"id": 2026,
+"label": "OBJECT:RocketBuggyDebris",
+"ru": "Обломки легкой ракеты"
+},
+{
+"id": 2027,
+"label": "OBJECT:RocketBuggyMissile",
+"ru": "Легкая ракета"
+},
+{
+"id": 2028,
+"label": "OBJECT:Rocks",
+"ru": "Скалы"
+},
+{
+"id": 2029,
+"label": "OBJECT:RopeCoil",
+"ru": "Бухта троса"
+},
+{
+"id": 2030,
+"label": "OBJECT:Rubble",
+"ru": "Валун"
+},
+{
+"id": 2031,
+"label": "OBJECT:SandBagWall",
+"ru": "Стена из мешков с песком"
+},
+{
+"id": 2032,
+"label": "OBJECT:Schoolhouse",
+"ru": "Школа"
+},
+{
+"id": 2033,
+"label": "OBJECT:ScorpionII",
+"ru": "Безоткатный Скорпион II"
+},
+{
+"id": 2034,
+"label": "OBJECT:Scourge",
+"ru": "Зиппер"
+},
+{
+"id": 2035,
+"label": "OBJECT:ScoutDrone",
+"ru": "Разведывательный зонд"
+},
+{
+"id": 2036,
+"label": "OBJECT:ScrapCar",
+"ru": "Мусоровоз"
+},
+{
+"id": 2037,
+"label": "OBJECT:SecretLab",
+"ru": "Секретная лаборатория"
+},
+{
+"id": 2038,
+"label": "OBJECT:SecretPolice",
+"ru": "Секретная полиция"
+},
+{
+"id": 2039,
+"label": "OBJECT:SecurityDrone",
+"ru": "Защитный зонд"
+},
+{
+"id": 2040,
+"label": "OBJECT:SecurityFence",
+"ru": "Ограждение"
+},
+{
+"id": 2041,
+"label": "OBJECT:Sedan",
+"ru": "Седан"
+},
+{
+"id": 2042,
+"label": "OBJECT:Selector",
+"ru": "Селектор"
+},
+{
+"id": 2043,
+"label": "OBJECT:Shack",
+"ru": "Радиобудка"
+},
+{
+"id": 2044,
+"label": "OBJECT:Shield",
+"ru": "Щит"
+},
+{
+"id": 2045,
+"label": "OBJECT:ShippingContainer",
+"ru": "Транспортный контейнер"
+},
+{
+"id": 2046,
+"label": "OBJECT:ShippingCrate",
+"ru": "Транспортная тара"
+},
+{
+"id": 2047,
+"label": "OBJECT:Shymkent",
+"ru": "Шимкент"
+},
+{
+"id": 2048,
+"label": "OBJECT:SignalLights",
+"ru": "Сигнальные огни"
+},
+{
+"id": 2049,
+"label": "OBJECT:Slide",
+"ru": "Каток"
+},
+{
+"id": 2050,
+"label": "OBJECT:SmallForklift",
+"ru": "Погрузчик"
+},
+{
+"id": 2051,
+"label": "OBJECT:SniperSite",
+"ru": "Позиция снайперов"
+},
+{
+"id": 2052,
+"label": "OBJECT:SoccerStadium",
+"ru": "Футбольный стадион"
+},
+{
+"id": 2053,
+"label": "OBJECT:SoccerStadiumGoal",
+"ru": "Цель"
+},
+{
+"id": 2054,
+"label": "OBJECT:SouthKazkahstan",
+"ru": "Юго-восточный Казахстан"
+},
+{
+"id": 2055,
+"label": "OBJECT:SovietBuilding",
+"ru": "Старое офисное здание"
+},
+{
+"id": 2056,
+"label": "OBJECT:SovietGovtBuildingSmall",
+"ru": "Старое правительственное здание"
+},
+{
+"id": 2057,
+"label": "OBJECT:SovietRadioBuilding",
+"ru": "Старое здание радиостанции"
+},
+{
+"id": 2058,
+"label": "OBJECT:Sparrowhawk",
+"ru": "Сперроухок"
+},
+{
+"id": 2059,
+"label": "OBJECT:SportCar",
+"ru": "Спортивный автомобиль"
+},
+{
+"id": 2060,
+"label": "OBJECT:Sprinkler",
+"ru": "Поливальная машина"
+},
+{
+"id": 2061,
+"label": "OBJECT:SpyDrone",
+"ru": "Шпионский зонд"
+},
+{
+"id": 2062,
+"label": "OBJECT:SpyPost",
+"ru": "Шпионская почта"
+},
+{
+"id": 2063,
+"label": "OBJECT:SquidDrone",
+"ru": "Спрут"
+},
+{
+"id": 2064,
+"label": "OBJECT:StanTallTower",
+"ru": "Высокая башня"
+},
+{
+"id": 2065,
+"label": "OBJECT:Starlifter",
+"ru": "Старлифтер2"
+},
+{
+"id": 2066,
+"label": "OBJECT:Statue",
+"ru": "Просто статуя"
+},
+{
+"id": 2067,
+"label": "OBJECT:StatueAngel",
+"ru": "Статуя ангела"
+},
+{
+"id": 2068,
+"label": "OBJECT:StatueLenin",
+"ru": "Статуя"
+},
+{
+"id": 2069,
+"label": "OBJECT:StatueRoman",
+"ru": "Римская статуя"
+},
+{
+"id": 2070,
+"label": "OBJECT:StingerMissile",
+"ru": "Ракета Стингер"
+},
+{
+"id": 2071,
+"label": "OBJECT:StixCannon",
+"ru": "Стикс"
+},
+{
+"id": 2072,
+"label": "OBJECT:StoneArch",
+"ru": "Каменная арка"
+},
+{
+"id": 2073,
+"label": "OBJECT:StoneWall",
+"ru": "Каменная стена"
+},
+{
+"id": 2074,
+"label": "OBJECT:StopLight",
+"ru": "Стоп-сигнал"
+},
+{
+"id": 2075,
+"label": "OBJECT:StorageTank",
+"ru": "Складской резервуар"
+},
+{
+"id": 2076,
+"label": "OBJECT:StrategicCommandUplink",
+"ru": "Центр связи\nСтратегических Бомбардировок"
+},
+{
+"id": 2077,
+"label": "OBJECT:StreetLamp",
+"ru": "Уличный фонарь"
+},
+{
+"id": 2078,
+"label": "OBJECT:StreetLight",
+"ru": "Уличный свет"
+},
+{
+"id": 2079,
+"label": "OBJECT:StreetSign",
+"ru": "Уличный знак"
+},
+{
+"id": 2080,
+"label": "OBJECT:Structure",
+"ru": "Гражданская постройка"
+},
+{
+"id": 2081,
+"label": "OBJECT:StructureNeutronMine",
+"ru": "Нейтронная мина"
+},
+{
+"id": 2082,
+"label": "OBJECT:SuperNukeCannon",
+"ru": "Берта"
+},
+{
+"id": 2083,
+"label": "OBJECT:SuperOverlord",
+"ru": "Гуан Юй"
+},
+{
+"id": 2084,
+"label": "OBJECT:SupplyDock",
+"ru": "Ресурсный док"
+},
+{
+"id": 2085,
+"label": "OBJECT:SupplyPile",
+"ru": "Ресурсы"
+},
+{
+"id": 2086,
+"label": "OBJECT:SupW_PatriotBattery",
+"ru": "Усиленный комплекс «Патриот» "
+},
+{
+"id": 2087,
+"label": "OBJECT:Swing",
+"ru": "Качели"
+},
+{
+"id": 2088,
+"label": "OBJECT:Tangula",
+"ru": "Горы Тангула"
+},
+{
+"id": 2089,
+"label": "OBJECT:TankerTruck",
+"ru": "Заправочный грузовик"
+},
+{
+"id": 2090,
+"label": "OBJECT:TankShell",
+"ru": "Танковый снаряд"
+},
+{
+"id": 2091,
+"label": "OBJECT:TankTrap",
+"ru": "Танковая ловушка"
+},
+{
+"id": 2092,
+"label": "OBJECT:TaxiCab",
+"ru": "Такси"
+},
+{
+"id": 2093,
+"label": "OBJECT:TBMortar",
+"ru": "Зу Ронг"
+},
+{
+"id": 2094,
+"label": "OBJECT:TechArtilleryPlatform",
+"ru": "| Защитная гаубица |\nСтационарная крепкая артиллерия\n"
+},
+{
+"id": 2095,
+"label": "OBJECT:TechFieldBunker",
+"ru": "| Непроницаемый бункер |\nЗащищён от противогарнизонного оружия\n"
+},
+{
+"id": 2096,
+"label": "OBJECT:TechFlag_DamageBonus",
+"ru": "| Флаг с бонусом урона |\nЗахват будет прибавлять вам очки победы и даст\n+25% урона юнитам в области"
+},
+{
+"id": 2097,
+"label": "OBJECT:TechFlag_HealthBonus",
+"ru": "| Флаг с бонусом лечения |\nЗахват будет прибавлять вам очки победы и даст\nрегенерацию юнитам в области"
+},
+{
+"id": 2098,
+"label": "OBJECT:TechFlag_RangeBonus",
+"ru": "| Флаг с бонусом дальности |\nЗахват будет прибавлять вам очки победы и даст\n+15% дальности стрельбы юнитам в области"
+},
+{
+"id": 2099,
+"label": "OBJECT:TechHospital",
+"ru": "| Больница |\nДаёт регенерацию всей пехоте.\nМожно зайти внутрь для лечения.\n"
+},
+{
+"id": 2100,
+"label": "OBJECT:TechOilDerrick",
+"ru": "| Нефтяная вышка |\nПассивно приносит деньги.\nКПД в 2 раза ниже Ресурсного Центра\n"
+},
+{
+"id": 2101,
+"label": "OBJECT:TechOilRefinery",
+"ru": "Нефте-Перерабатывающий Завод (НПЗ)\nСнижает стоимость всей\nтехники и авиации на 15%\n"
+},
+{
+"id": 2102,
+"label": "OBJECT:TechRadar",
+"ru": "Радар большой мощности"
+},
+{
+"id": 2103,
+"label": "OBJECT:TechRadioStation",
+"ru": "| ЭМИ-станция |\nПозволяет раз в 2 минуты\nотключать технику и авиацию.\n"
+},
+{
+"id": 2104,
+"label": "OBJECT:TechReinforcementPad",
+"ru": "| Десантная площадка |\nРаз в 3 минуты присылает юниты\n"
+},
+{
+"id": 2105,
+"label": "OBJECT:TechRepairBay",
+"ru": "| Полевой ремонтник |\nДаёт авторемонт всей наземной технике\n"
+},
+{
+"id": 2106,
+"label": "OBJECT:Tent",
+"ru": "Палатка"
+},
+{
+"id": 2107,
+"label": "OBJECT:TheLoo",
+"ru": "Туалет"
+},
+{
+"id": 2108,
+"label": "OBJECT:ThunderGod",
+"ru": "Бог грома"
+},
+{
+"id": 2109,
+"label": "OBJECT:Tire",
+"ru": "Автопокрышка"
+},
+{
+"id": 2110,
+"label": "OBJECT:TireObstacle",
+"ru": "Преграда из автопокрышек"
+},
+{
+"id": 2111,
+"label": "OBJECT:Tollbooth",
+"ru": "Кабинка"
+},
+{
+"id": 2112,
+"label": "OBJECT:TomahawkMissile",
+"ru": "Ракета Томагавк"
+},
+{
+"id": 2113,
+"label": "OBJECT:TourBus",
+"ru": "Автобус"
+},
+{
+"id": 2114,
+"label": "OBJECT:TownHall",
+"ru": "Городская Ратуша"
+},
+{
+"id": 2115,
+"label": "OBJECT:TownHouse",
+"ru": "Городской дом"
+},
+{
+"id": 2116,
+"label": "OBJECT:TrainCar",
+"ru": "Прицеп поезда"
+},
+{
+"id": 2117,
+"label": "OBJECT:TrainDepot",
+"ru": "Железнодорожное депо"
+},
+{
+"id": 2118,
+"label": "OBJECT:TrainGuide",
+"ru": "Машинист поезда"
+},
+{
+"id": 2119,
+"label": "OBJECT:TrainLoading",
+"ru": "Погрузочная платформа"
+},
+{
+"id": 2120,
+"label": "OBJECT:TrainStation",
+"ru": "Железнодорожная станция"
+},
+{
+"id": 2121,
+"label": "OBJECT:TrainWreckBridge",
+"ru": "Мост Упавшего Поезда"
+},
+{
+"id": 2122,
+"label": "OBJECT:TrashPaper",
+"ru": "Мусор"
+},
+{
+"id": 2123,
+"label": "OBJECT:TrashPile",
+"ru": "Куча мусора"
+},
+{
+"id": 2124,
+"label": "OBJECT:TreeStump",
+"ru": "Пень"
+},
+{
+"id": 2125,
+"label": "OBJECT:TroopCrawler",
+"ru": "БТР"
+},
+{
+"id": 2126,
+"label": "OBJECT:TroopCrawlerArty",
+"ru": "БТР с миномётом"
+},
+{
+"id": 2127,
+"label": "OBJECT:TroopCrawlerAT",
+"ru": "БТР с пушкой "
+},
+{
+"id": 2128,
+"label": "OBJECT:TugBoat",
+"ru": "Буксир"
+},
+{
+"id": 2129,
+"label": "OBJECT:TVStation",
+"ru": "Телестанция"
+},
+{
+"id": 2130,
+"label": "OBJECT:UNHumvee",
+"ru": "Джип ООН"
+},
+{
+"id": 2131,
+"label": "OBJECT:UNSoldier",
+"ru": "Солдат ООН"
+},
+{
+"id": 2132,
+"label": "OBJECT:UpgradePod",
+"ru": "Модуль улучшений"
+},
+{
+"id": 2133,
+"label": "OBJECT:Uriel",
+"ru": "Противотанковый ангел «Уриэль»"
+},
+{
+"id": 2134,
+"label": "OBJECT:ValveStation",
+"ru": "Насосная станция"
+},
+{
+"id": 2135,
+"label": "OBJECT:VendingMachine",
+"ru": "Торговый автомат"
+},
+{
+"id": 2136,
+"label": "OBJECT:WaterPlant",
+"ru": "Водоочистительная станция"
+},
+{
+"id": 2137,
+"label": "OBJECT:WeatherStorm",
+"ru": "Грозовой Шторм "
+},
+{
+"id": 2138,
+"label": "OBJECT:Well",
+"ru": "Колодец"
+},
+{
+"id": 2139,
+"label": "OBJECT:WineVat",
+"ru": "Бак"
+},
+{
+"id": 2140,
+"label": "OBJECT:WoodBeams",
+"ru": "Деревянные брусья"
+},
+{
+"id": 2141,
+"label": "OBJECT:WoodenBarrels",
+"ru": "Деревянные бочки"
+},
+{
+"id": 2142,
+"label": "OBJECT:WoodTower",
+"ru": "Деревянная вышка"
+},
+{
+"id": 2143,
+"label": "OBJECT:WoodWall",
+"ru": "Деревянная стена"
+},
+{
+"id": 2144,
+"label": "OBJECT:WorkTruck",
+"ru": "Грузовик"
+},
+{
+"id": 2145,
+"label": "OBJECT:XmasTree",
+"ru": "Рождественская ёлка"
+},
+{
+"id": 2146,
+"label": "OBJECT:Zambul",
+"ru": "Замбул"
+},
+{
+"id": 2147,
+"label": "UPGRADE:AdvancedNuke",
+"ru": "Усовершенствованная РГЧ"
+},
+{
+"id": 2148,
+"label": "UPGRADE:AdvancedTraining",
+"ru": "Продвинутое обучение"
+},
+{
+"id": 2149,
+"label": "UPGRADE:ArmTheMob",
+"ru": "Вооружить разъярённую толпу"
+},
+{
+"id": 2150,
+"label": "UPGRADE:BattleDrone",
+"ru": "Зонд-механик"
+},
+{
+"id": 2151,
+"label": "UPGRADE:BioBomb",
+"ru": "Биобомба"
+},
+{
+"id": 2152,
+"label": "UPGRADE:BoobyTrap",
+"ru": "Объектная мина"
+},
+{
+"id": 2153,
+"label": "UPGRADE:BuildingDefense",
+"ru": "Защитная турель на здание"
+},
+{
+"id": 2154,
+"label": "UPGRADE:CamoNetting",
+"ru": "Камуфляжная сеть"
+},
+{
+"id": 2155,
+"label": "UPGRADE:ChinaFloats",
+"ru": "Водная подушка и Броня для бульдозеров"
+},
+{
+"id": 2156,
+"label": "UPGRADE:ComancheRocketPods",
+"ru": "Блоки неуправляемых ракет для Команча"
+},
+{
+"id": 2157,
+"label": "UPGRADE:DefenseSiteRocketLauncher",
+"ru": "Ракетница"
+},
+{
+"id": 2158,
+"label": "UPGRADE:FireWall",
+"ru": "Огненная стена"
+},
+{
+"id": 2159,
+"label": "UPGRADE:FortifiedStructure",
+"ru": "Укрепленные здания"
+},
+{
+"id": 2160,
+"label": "UPGRADE:GLASmokeBarrage",
+"ru": "Дымовая завеса"
+},
+{
+"id": 2161,
+"label": "UPGRADE:HellfireDrone",
+"ru": "Ракетный зонд"
+},
+{
+"id": 2162,
+"label": "UPGRADE:ImproovedCommandTruck",
+"ru": "Улучшение передвижного штаба"
+},
+{
+"id": 2163,
+"label": "UPGRADE:InfantryDrones",
+"ru": "Чип связи с зондами"
+},
+{
+"id": 2164,
+"label": "UPGRADE:LaserIntensifier",
+"ru": "Усилитель длины лазерной волны"
+},
+{
+"id": 2165,
+"label": "UPGRADE:NuclearBullets",
+"ru": "Ядерные пули"
+},
+{
+"id": 2166,
+"label": "UPGRADE:OverlordDragonTail",
+"ru": "Драконий Хвост"
+},
+{
+"id": 2167,
+"label": "UPGRADE:OverlordPropagandaTower",
+"ru": "Малая Башня Пропаганды"
+},
+{
+"id": 2168,
+"label": "UPGRADE:SelectAngelsClassRobots",
+"ru": "Открыть производство роботов класса \"Ангелы\""
+},
+{
+"id": 2169,
+"label": "UPGRADE:SelectSpidersClassRobots",
+"ru": "Открыть производство роботов класса \"Пауки\""
+},
+{
+"id": 2170,
+"label": "UPGRADE:ShrapnelShells",
+"ru": "Осколочные снаряды"
+},
+{
+"id": 2171,
+"label": "UPGRADE:StingerDrone",
+"ru": "Стингерный зонд"
+},
+{
+"id": 2172,
+"label": "UPGRADE:TechnologyPath",
+"ru": "Технологический путь"
+},
+{
+"id": 2173,
+"label": "UPGRADE:UpgradeComplete",
+"ru": "Готово улучшение  «%s»"
+},
+{
+"id": 2174,
+"label": "SCIENCE:AAlaser1",
+"ru": "ПВО-Лазеры [1]"
+},
+{
+"id": 2175,
+"label": "SCIENCE:AAlaser2",
+"ru": "ПВО-Лазеры [2]"
+},
+{
+"id": 2176,
+"label": "SCIENCE:AAlaser3",
+"ru": "ПВО-Лазеры [3]"
+},
+{
+"id": 2177,
+"label": "SCIENCE:AAMissiles1",
+"ru": "Ионизация [1]"
+},
+{
+"id": 2178,
+"label": "SCIENCE:AAMissiles2",
+"ru": "Ионизация [2]"
+},
+{
+"id": 2179,
+"label": "SCIENCE:AAMissiles3",
+"ru": "Ионизация [3]"
+},
+{
+"id": 2180,
+"label": "SCIENCE:AcidPollution1",
+"ru": "Сброс кислот [1]"
+},
+{
+"id": 2181,
+"label": "SCIENCE:AcidPollution2",
+"ru": "Сброс кислот [2]"
+},
+{
+"id": 2182,
+"label": "SCIENCE:AcidPollution3",
+"ru": "Сброс кислот [3]"
+},
+{
+"id": 2183,
+"label": "SCIENCE:AmericaScienceAircraftTraining",
+"ru": "Повышение пилотов"
+},
+{
+"id": 2184,
+"label": "SCIENCE:AmericaScienceBomberTraining",
+"ru": "Повышение бомбардировочной авиации"
+},
+{
+"id": 2185,
+"label": "SCIENCE:AmericaScienceFighterTraining",
+"ru": "Повышение истребительной авиации"
+},
+{
+"id": 2186,
+"label": "SCIENCE:AmericaScienceHelicopterTraining",
+"ru": "Повышение вертолётов"
+},
+{
+"id": 2187,
+"label": "SCIENCE:BunkerDeploy",
+"ru": "Полевой Бункер"
+},
+{
+"id": 2188,
+"label": "SCIENCE:BunkerDrop1",
+"ru": "Десант турелей [1]"
+},
+{
+"id": 2189,
+"label": "SCIENCE:BunkerDrop2",
+"ru": "Десант турелей [2]"
+},
+{
+"id": 2190,
+"label": "SCIENCE:BunkerDrop3",
+"ru": "Десант турелей [3]"
+},
+{
+"id": 2191,
+"label": "SCIENCE:BunkerDrop4",
+"ru": "Десант турелей [4]"
+},
+{
+"id": 2192,
+"label": "SCIENCE:ChemicTraining",
+"ru": "Повышение распылителей"
+},
+{
+"id": 2193,
+"label": "SCIENCE:ChinaArtilleryBarrage",
+"ru": "Артудар [1]"
+},
+{
+"id": 2194,
+"label": "SCIENCE:ChinaArtilleryBarrage2",
+"ru": "Артудар [2]"
+},
+{
+"id": 2195,
+"label": "SCIENCE:ChinaArtilleryBarrage3",
+"ru": "Артудар [3]"
+},
+{
+"id": 2196,
+"label": "SCIENCE:ChinaArtilleryTraining",
+"ru": "Повышение артиллерии"
+},
+{
+"id": 2197,
+"label": "SCIENCE:ChinaBlitz1",
+"ru": "Блиц [1]"
+},
+{
+"id": 2198,
+"label": "SCIENCE:ChinaBlitz2",
+"ru": "Блиц [2]"
+},
+{
+"id": 2199,
+"label": "SCIENCE:ChinaBlitz3",
+"ru": "Блиц [3]"
+},
+{
+"id": 2200,
+"label": "SCIENCE:ChinaBreakthroughTeamParadrop1",
+"ru": "Штурмовой десант [1]"
+},
+{
+"id": 2201,
+"label": "SCIENCE:ChinaBreakthroughTeamParadrop2",
+"ru": "Штурмовой десант [2]"
+},
+{
+"id": 2202,
+"label": "SCIENCE:ChinaBreakthroughTeamTraining",
+"ru": "Повышение тяжёлой пехоты"
+},
+{
+"id": 2203,
+"label": "SCIENCE:ChinaCashHack1",
+"ru": "Воровство [1]"
+},
+{
+"id": 2204,
+"label": "SCIENCE:ChinaCashHack2",
+"ru": "Воровство [2]"
+},
+{
+"id": 2205,
+"label": "SCIENCE:ChinaCashHack3",
+"ru": "Воровство [3]"
+},
+{
+"id": 2206,
+"label": "SCIENCE:ChinaClusterMines",
+"ru": "Минирование"
+},
+{
+"id": 2207,
+"label": "SCIENCE:ChinaFrenzy1",
+"ru": "ЯРОСТЬ [1]"
+},
+{
+"id": 2208,
+"label": "SCIENCE:ChinaFrenzy2",
+"ru": "ЯРОСТЬ [2]"
+},
+{
+"id": 2209,
+"label": "SCIENCE:ChinaFrenzy3",
+"ru": "ЯРОСТЬ [3]"
+},
+{
+"id": 2210,
+"label": "SCIENCE:ChinaHackerTraining",
+"ru": "Повышение хакеров"
+},
+{
+"id": 2211,
+"label": "SCIENCE:ChinaHazardTeamParadrop1",
+"ru": "Технический десант [1]"
+},
+{
+"id": 2212,
+"label": "SCIENCE:ChinaHazardTeamParadrop2",
+"ru": "Технический десант [2]"
+},
+{
+"id": 2213,
+"label": "SCIENCE:ChinaHazardTeamTraining",
+"ru": "Повышение технических специалистов"
+},
+{
+"id": 2214,
+"label": "SCIENCE:ChinaHeavyTankTraining",
+"ru": "Повышение тяжёлых танков"
+},
+{
+"id": 2215,
+"label": "SCIENCE:ChinaImmortality",
+"ru": "Бессмертие"
+},
+{
+"id": 2216,
+"label": "SCIENCE:ChinaInfantryParadrop1",
+"ru": "Десант пехоты [1]"
+},
+{
+"id": 2217,
+"label": "SCIENCE:ChinaInfantryParadrop2",
+"ru": "Десант пехоты [2]"
+},
+{
+"id": 2218,
+"label": "SCIENCE:ChinaInfantryParadrop3",
+"ru": "Десант пехоты [3]"
+},
+{
+"id": 2219,
+"label": "SCIENCE:ChinaRedGuardTraining",
+"ru": "Повышение пехоты"
+},
+{
+"id": 2220,
+"label": "SCIENCE:ChinaSpecOpsTeamParadrop1",
+"ru": "Противопехтный десант [1]"
+},
+{
+"id": 2221,
+"label": "SCIENCE:ChinaSpecOpsTeamParadrop2",
+"ru": "Противопехтный десант [2]"
+},
+{
+"id": 2222,
+"label": "SCIENCE:ChinaSpecOpsTeamTraining",
+"ru": "Повышение стрелков"
+},
+{
+"id": 2223,
+"label": "SCIENCE:ChinaTankParadrop1",
+"ru": "Доставка танков [1]"
+},
+{
+"id": 2224,
+"label": "SCIENCE:ChinaTankParadrop2",
+"ru": "Доставка танков [2]"
+},
+{
+"id": 2225,
+"label": "SCIENCE:ChinaTankParadrop3",
+"ru": "Доставка танков [3]"
+},
+{
+"id": 2226,
+"label": "SCIENCE:ChinaTankTraining",
+"ru": "Повышение средних танков"
+},
+{
+"id": 2227,
+"label": "SCIENCE:ComancheReinforcement1",
+"ru": "Сброс «Команчей» [1]"
+},
+{
+"id": 2228,
+"label": "SCIENCE:ComancheReinforcement2",
+"ru": "Сброс «Команчей» [2]"
+},
+{
+"id": 2229,
+"label": "SCIENCE:ComancheReinforcement3",
+"ru": "Сброс «Команчей» [3]"
+},
+{
+"id": 2230,
+"label": "SCIENCE:CropDusterAmbush1",
+"ru": "Засада распылителей [1]"
+},
+{
+"id": 2231,
+"label": "SCIENCE:CropDusterAmbush2",
+"ru": "Засада распылителей [2]"
+},
+{
+"id": 2232,
+"label": "SCIENCE:CropDusterAmbush3",
+"ru": "Засада распылителей [3]"
+},
+{
+"id": 2233,
+"label": "SCIENCE:CylonDrop",
+"ru": "Сброс сайлонов"
+},
+{
+"id": 2234,
+"label": "SCIENCE:DefenseTrain",
+"ru": "Повышение обороны"
+},
+{
+"id": 2235,
+"label": "SCIENCE:deployaamines",
+"ru": "ПВО-мины"
+},
+{
+"id": 2236,
+"label": "SCIENCE:DeployATMines",
+"ru": "Сброс противотанковых мин [1]"
+},
+{
+"id": 2237,
+"label": "SCIENCE:DeployClusterMines",
+"ru": "Кассетные Мины"
+},
+{
+"id": 2238,
+"label": "SCIENCE:DeployClusterMines1",
+"ru": "Сброс кассетных мин [3]"
+},
+{
+"id": 2239,
+"label": "SCIENCE:DeployClusterMines2",
+"ru": "Кассетные мины [2]"
+},
+{
+"id": 2240,
+"label": "SCIENCE:DeployClusterMines3",
+"ru": "Кассетные мины [3]"
+},
+{
+"id": 2241,
+"label": "SCIENCE:DeployDemoTraps",
+"ru": "Фугасы"
+},
+{
+"id": 2242,
+"label": "SCIENCE:DeployDemoTraps1",
+"ru": "Сброс мин-бочек [2]"
+},
+{
+"id": 2243,
+"label": "SCIENCE:DeployDemoTraps2",
+"ru": "Мины-бочки [2]"
+},
+{
+"id": 2244,
+"label": "SCIENCE:DroneParadrop1",
+"ru": "Сброс элитных киборгов [1]"
+},
+{
+"id": 2245,
+"label": "SCIENCE:DroneParadrop2",
+"ru": "Сброс элитных киборгов [2]"
+},
+{
+"id": 2246,
+"label": "SCIENCE:DroneParadrop3",
+"ru": "Сброс элитных киборгов [3]"
+},
+{
+"id": 2247,
+"label": "SCIENCE:EmergencyRepair1",
+"ru": "Срочный ремонт [1]"
+},
+{
+"id": 2248,
+"label": "SCIENCE:EmperorDrop",
+"ru": "Доставка Императоров [4]"
+},
+{
+"id": 2249,
+"label": "SCIENCE:FlameMixturesTraining",
+"ru": "Повышение поджигателей"
+},
+{
+"id": 2250,
+"label": "SCIENCE:GeneralName",
+"ru": "<Введите Имя>"
+},
+{
+"id": 2251,
+"label": "SCIENCE:GLACashBounty1",
+"ru": "Денежная прибавка [1]"
+},
+{
+"id": 2252,
+"label": "SCIENCE:GLACashBounty2",
+"ru": "Денежная прибавка [2]"
+},
+{
+"id": 2253,
+"label": "SCIENCE:GLACashBounty3",
+"ru": "Денежная прибавка [3]"
+},
+{
+"id": 2254,
+"label": "SCIENCE:GLADeployStinger",
+"ru": "Полевая оборона"
+},
+{
+"id": 2255,
+"label": "SCIENCE:GLAExploders",
+"ru": "Повышение подрывников [1]"
+},
+{
+"id": 2256,
+"label": "SCIENCE:GLAExplodersElite",
+"ru": "Повышение подрывников [2]"
+},
+{
+"id": 2257,
+"label": "SCIENCE:GLAFrequencyTower1",
+"ru": "Частотная башня [1]"
+},
+{
+"id": 2258,
+"label": "SCIENCE:GLAFrequencyTower2",
+"ru": "Частотная башня [2]"
+},
+{
+"id": 2259,
+"label": "SCIENCE:GLAFrequencyTower3",
+"ru": "Частотная башня [3]"
+},
+{
+"id": 2260,
+"label": "SCIENCE:GLAJammer",
+"ru": "Глушащее поле"
+},
+{
+"id": 2261,
+"label": "SCIENCE:GLAPanic1",
+"ru": "Паника [1]"
+},
+{
+"id": 2262,
+"label": "SCIENCE:GLAPanic2",
+"ru": "Паника [2]"
+},
+{
+"id": 2263,
+"label": "SCIENCE:GLAPanic3",
+"ru": "Паника [3]"
+},
+{
+"id": 2264,
+"label": "SCIENCE:GLARebelAmbush1",
+"ru": "Засада пехоты [1]"
+},
+{
+"id": 2265,
+"label": "SCIENCE:GLARebelAmbush2",
+"ru": "Засада пехоты [2]"
+},
+{
+"id": 2266,
+"label": "SCIENCE:GLARebelAmbush3",
+"ru": "Засада пехоты [3]"
+},
+{
+"id": 2267,
+"label": "SCIENCE:GLASalvageDrop1",
+"ru": "Сброс металлолома [1]"
+},
+{
+"id": 2268,
+"label": "SCIENCE:GLASalvageDrop2",
+"ru": "Сброс металлолома [2]"
+},
+{
+"id": 2269,
+"label": "SCIENCE:GLASalvageDrop3",
+"ru": "Сброс металлолома [3]"
+},
+{
+"id": 2270,
+"label": "SCIENCE:GLASCUDLauncher",
+"ru": "Усиленная ракета «СКАД»"
+},
+{
+"id": 2271,
+"label": "SCIENCE:GLATrain",
+"ru": "Повышение войск ГЛА"
+},
+{
+"id": 2272,
+"label": "SCIENCE:HijackerTraining",
+"ru": "Повышение лазутчиков"
+},
+{
+"id": 2273,
+"label": "SCIENCE:LasersTraining",
+"ru": "Повышение лазерных юнитов [1]"
+},
+{
+"id": 2274,
+"label": "SCIENCE:LasersTraining1",
+"ru": "Повышение лазерных юнитов [2]"
+},
+{
+"id": 2275,
+"label": "SCIENCE:LasersTraining2",
+"ru": "Повышение лазерных юнитов [3]"
+},
+{
+"id": 2276,
+"label": "SCIENCE:MosquitoSwarm1",
+"ru": "Рой Москитов [1]"
+},
+{
+"id": 2277,
+"label": "SCIENCE:MosquitoSwarm2",
+"ru": "Рой Москитов [2]"
+},
+{
+"id": 2278,
+"label": "SCIENCE:MosquitoSwarm3",
+"ru": "Рой Москитов [3]"
+},
+{
+"id": 2279,
+"label": "SCIENCE:nanoswarm1",
+"ru": "Нано-рой [1]"
+},
+{
+"id": 2280,
+"label": "SCIENCE:nanoswarm2",
+"ru": "Нано-рой [2]"
+},
+{
+"id": 2281,
+"label": "SCIENCE:nanoswarm3",
+"ru": "Нано-рой [3]"
+},
+{
+"id": 2282,
+"label": "SCIENCE:NukeStorm",
+"ru": "Ядерный шторм"
+},
+{
+"id": 2283,
+"label": "SCIENCE:Paradrop1",
+"ru": "Десант [1]"
+},
+{
+"id": 2284,
+"label": "SCIENCE:Paradrop2",
+"ru": "Десант [2]"
+},
+{
+"id": 2285,
+"label": "SCIENCE:Paradrop3",
+"ru": "Десант [3]"
+},
+{
+"id": 2286,
+"label": "SCIENCE:PaveLowReinforcement1",
+"ru": "Сброс «Пэйв Лоу» [1]"
+},
+{
+"id": 2287,
+"label": "SCIENCE:PaveLowReinforcement2",
+"ru": "Сброс «Пэйв Лоу» [2]"
+},
+{
+"id": 2288,
+"label": "SCIENCE:PaveLowReinforcement3",
+"ru": "Сброс «Пэйв Лоу» [3]"
+},
+{
+"id": 2289,
+"label": "SCIENCE:PumaReinforcement1",
+"ru": "Сброс «Пум» [1]"
+},
+{
+"id": 2290,
+"label": "SCIENCE:PumaReinforcement2",
+"ru": "Сброс «Пум» [2]"
+},
+{
+"id": 2291,
+"label": "SCIENCE:PumaReinforcement3",
+"ru": "Сброс «Пум» [3]"
+},
+{
+"id": 2292,
+"label": "SCIENCE:Rank",
+"ru": "Ранг %d"
+},
+{
+"id": 2293,
+"label": "SCIENCE:Rank1",
+"ru": "|  Текущий ранг: 1 |"
+},
+{
+"id": 2294,
+"label": "SCIENCE:Rank2",
+"ru": "||  Текущий ранг: 2 ||"
+},
+{
+"id": 2295,
+"label": "SCIENCE:Rank3",
+"ru": "| | |  Текущий ранг: 3 | | |"
+},
+{
+"id": 2296,
+"label": "SCIENCE:Rank4",
+"ru": "|| ||  Текущий ранг: 4 || ||"
+},
+{
+"id": 2297,
+"label": "SCIENCE:Rank5",
+"ru": "||*|*||  Текущий ранг: 5 ||*|*||"
+},
+{
+"id": 2298,
+"label": "SCIENCE:Rank6",
+"ru": "6 звезд"
+},
+{
+"id": 2299,
+"label": "SCIENCE:Rank7",
+"ru": "7 звезд"
+},
+{
+"id": 2300,
+"label": "SCIENCE:Rank8",
+"ru": "8 звезд"
+},
+{
+"id": 2301,
+"label": "SCIENCE:ScienceFireShaft",
+"ru": "Огненный столб"
+},
+{
+"id": 2302,
+"label": "SCIENCE:SealDrop1",
+"ru": "Доставка морпехов [1]"
+},
+{
+"id": 2303,
+"label": "SCIENCE:SealDrop2",
+"ru": "Доставка морпехов [2]"
+},
+{
+"id": 2304,
+"label": "SCIENCE:SealDrop3",
+"ru": "Доставка морпехов [3]"
+},
+{
+"id": 2305,
+"label": "SCIENCE:Sensors",
+"ru": "Улучшенная спутниковая разведка"
+},
+{
+"id": 2306,
+"label": "SCIENCE:SkillPoints",
+"ru": "Количество опыта: %d"
+},
+{
+"id": 2307,
+"label": "SCIENCE:SniperAmbush1",
+"ru": "Засада снайперов [1]"
+},
+{
+"id": 2308,
+"label": "SCIENCE:SniperAmbush2",
+"ru": "Засада снайперов [2]"
+},
+{
+"id": 2309,
+"label": "SCIENCE:SniperAmbush3",
+"ru": "Засада снайперов [3]"
+},
+{
+"id": 2310,
+"label": "SCIENCE:StealthTunnel",
+"ru": "Невидимый тоннель"
+},
+{
+"id": 2311,
+"label": "SCIENCE:StingerDrop1",
+"ru": "Сброс ПВО-дронов [1]"
+},
+{
+"id": 2312,
+"label": "SCIENCE:StingerDrop2",
+"ru": "Сброс ПВО-дронов [2]"
+},
+{
+"id": 2313,
+"label": "SCIENCE:StingerDrop3",
+"ru": "Сброс ПВО-дронов [3]"
+},
+{
+"id": 2314,
+"label": "SCIENCE:SupWCarpetBomb1",
+"ru": "Ковровая бомбардировка [1]"
+}
+]

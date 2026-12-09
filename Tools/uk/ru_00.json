@@ -1,0 +1,3017 @@
+[
+{
+"id": 0,
+"label": "CONTROLBAR:A10ThunderboltMissileStrike",
+"ru": "Авиаудар штурмовика A-10"
+},
+{
+"id": 1,
+"label": "CONTROLBAR:AALaser",
+"ru": "ПВО-Лазеры"
+},
+{
+"id": 2,
+"label": "CONTROLBAR:AAMissiles",
+"ru": "Ионизация"
+},
+{
+"id": 3,
+"label": "CONTROLBAR:AcidPollution",
+"ru": "Сброс кислот"
+},
+{
+"id": 4,
+"label": "CONTROLBAR:AcidSprayer",
+"ru": "Кислота"
+},
+{
+"id": 5,
+"label": "CONTROLBAR:AcidWarhead",
+"ru": "Кислотная боеголовка"
+},
+{
+"id": 6,
+"label": "CONTROLBAR:ActivateShield",
+"ru": "Автоматический режим"
+},
+{
+"id": 7,
+"label": "CONTROLBAR:ActivateShieldManual",
+"ru": "ВКЛ"
+},
+{
+"id": 8,
+"label": "CONTROLBAR:AircraftCarrierFire",
+"ru": "Удар авианосца"
+},
+{
+"id": 9,
+"label": "CONTROLBAR:AirF_ToolTipScienceComancheReinforcement",
+"ru": "Сброс диверсионных вертолётов \nRAH-66 «Команч» в указанное место.\n\n[1]   2 «Команчa»\n[2]   4 «Команча»\n[3]   6 «Команчей»\n\n| ОТКАТ: 5 мин |"
+},
+{
+"id": 10,
+"label": "CONTROLBAR:AirF_ToolTipSciencePaveLowReinforcement",
+"ru": "Сброс бомбардировочных вертолётов \nMH-53 «Пэйв Лоу» в указанное место.\n\n[1]   1 «Пэйв Лоу»\n[2]   2 «Пэйв Лоу»\n[3]   3 «Пэйв Лоу»\n\n| ОТКАТ: 5 мин |"
+},
+{
+"id": 11,
+"label": "CONTROLBAR:AirF_ToolTipSciencePumaReinforcement",
+"ru": "Сброс противопехотных вертолётов \nSA 330 «Пума» в указанное место.\n\n[1]   1 «Пума»\n[2]   2 «Пумы»\n[3]   3 «Пумы»\n\n| ОТКАТ: 5 мин |"
+},
+{
+"id": 12,
+"label": "CONTROLBAR:AirF_ToolTipUSABuildAvenger",
+"ru": "Мобильное лазерное ПВО.\n - Атакует только авиацию\n\nПодсвечивает наземные цели:\n - цель получает на 30% урона больше"
+},
+{
+"id": 13,
+"label": "CONTROLBAR:airf_tooltipusabuildpuma",
+"ru": "Боевой противопехотный вертолёт,\nстреляющий светошумовыми гранатами."
+},
+{
+"id": 14,
+"label": "CONTROLBAR:AirF_ToolTipUSAScienceSpectreGunship",
+"ru": "Штурмовики Спектр кружат над полем боя и обстреливают врагов из гаубиц и пулемётов.\n \n Уровень 1: 10 секунд \n Уровень 2: 15 секунд \n Уровень 3: 30 секунд \n \n Запускается из командного центра"
+},
+{
+"id": 15,
+"label": "CONTROLBAR:AirF_TooltipUSAUpgradeBunkerBusters",
+"ru": "Бомбы F-16XL «Сокол» станут уничтожать пехоту изнутри бункеров и зданий."
+},
+{
+"id": 16,
+"label": "CONTROLBAR:AirF_TooltipUSAUpgradeFlashBangGrenades",
+"ru": "Светошумовые гранаты позволяют наносить\nпротивопехотный урон по площади и\nуничтожать пехоту внутри зданий.\n\n[ ИХ ПОЛУЧАТ: ]\n- Рейнджер\n- Вулкан\n- Противопехотная турель"
+},
+{
+"id": 17,
+"label": "CONTROLBAR:AirF_TooltipUSAUpgradeLaserMissiles",
+"ru": "Установить систему Лазерного Захвата\nна ракетные установки Ракетчиков.\n\n[ Атаки с использованием новой способности\nувеличивают дальность и скорострельность ]"
+},
+{
+"id": 18,
+"label": "CONTROLBAR:AirPollution",
+"ru": "Сброс кремниевого распыления"
+},
+{
+"id": 19,
+"label": "CONTROLBAR:AmbulanceCleanupArea",
+"ru": "Очистить от загрязнений"
+},
+{
+"id": 20,
+"label": "CONTROLBAR:Ambush",
+"ru": "Засада пехоты"
+},
+{
+"id": 21,
+"label": "CONTROLBAR:AmericaJetSuicideDrone",
+"ru": "Москит"
+},
+{
+"id": 22,
+"label": "CONTROLBAR:AmericaUpgradeLeech",
+"ru": "Взлом"
+},
+{
+"id": 23,
+"label": "CONTROLBAR:AmericaVehicleMARP",
+"ru": "М.А.Р.П."
+},
+{
+"id": 24,
+"label": "CONTROLBAR:AmericaVehicleNemesis",
+"ru": "Немезис"
+},
+{
+"id": 25,
+"label": "CONTROLBAR:americavehiclenemesis2",
+"ru": "Немезис N2"
+},
+{
+"id": 26,
+"label": "CONTROLBAR:AmericaVehicleSaturn",
+"ru": "Сатурн"
+},
+{
+"id": 27,
+"label": "CONTROLBAR:AnnihilatorSwitchToBeam",
+"ru": "Плазменный луч"
+},
+{
+"id": 28,
+"label": "CONTROLBAR:AnnihilatorSwitchToBolt",
+"ru": "Плазменный заряд"
+},
+{
+"id": 29,
+"label": "CONTROLBAR:AnthraxBomb",
+"ru": "Токсиновая бомба"
+},
+{
+"id": 30,
+"label": "CONTROLBAR:AnthraxSprayer",
+"ru": "Токсины"
+},
+{
+"id": 31,
+"label": "CONTROLBAR:AnthraxWarhead",
+"ru": "Боеголовка с токсинами"
+},
+{
+"id": 32,
+"label": "CONTROLBAR:ArtilleryBarrage",
+"ru": "Артудар"
+},
+{
+"id": 33,
+"label": "CONTROLBAR:ArtilleryBarrageCall",
+"ru": "Артобстрел"
+},
+{
+"id": 34,
+"label": "CONTROLBAR:Aslt_TooltipFireRebelAmbush",
+"ru": "Организовать засаду воинов в указанном месте.\n\n| ОТКАТ: 4 мин |"
+},
+{
+"id": 35,
+"label": "CONTROLBAR:AssassinAIMode",
+"ru": "Прицел на пехоту"
+},
+{
+"id": 36,
+"label": "CONTROLBAR:AssassinAVMode",
+"ru": "Прицел на технику"
+},
+{
+"id": 37,
+"label": "CONTROLBAR:AtmoLenzWeapon",
+"ru": "ЗАПУСТИТЬ СУПЕР-ОРУЖИЕ"
+},
+{
+"id": 38,
+"label": "CONTROLBAR:AtmoLenzWeaponShortcut",
+"ru": "Атмосферная линза"
+},
+{
+"id": 39,
+"label": "CONTROLBAR:AttackArea",
+"ru": "Атаковать зону"
+},
+{
+"id": 40,
+"label": "CONTROLBAR:AttackMove",
+"ru": "Наступление"
+},
+{
+"id": 41,
+"label": "CONTROLBAR:BattleBusBigMine",
+"ru": "Кассетная мина"
+},
+{
+"id": 42,
+"label": "CONTROLBAR:BattleshipFire",
+"ru": "Обстрел орудиями крейсера"
+},
+{
+"id": 43,
+"label": "CONTROLBAR:BDrop",
+"ru": "Полевая Казарма"
+},
+{
+"id": 44,
+"label": "CONTROLBAR:Beacon",
+"ru": "Маяк"
+},
+{
+"id": 45,
+"label": "CONTROLBAR:BeaconDescription",
+"ru": "Нажмите здесь и затем по месту в игре,\nчтобы установить маяк, видимый для союзников.\n\nМаяк можно выбрать и назвать. \n\nПолезно, чтобы отмечать невидимые здания врага.\n\n[ Максимум — 3 ]"
+},
+{
+"id": 46,
+"label": "CONTROLBAR:BeamsOfJudgement",
+"ru": "Лучевой залп"
+},
+{
+"id": 47,
+"label": "CONTROLBAR:BenzinDrop",
+"ru": "Сброс бензина"
+},
+{
+"id": 48,
+"label": "CONTROLBAR:BenzinSpill",
+"ru": "Разлить бензин"
+},
+{
+"id": 49,
+"label": "CONTROLBAR:bfighterstrike",
+"ru": "Вызвать авиаудар"
+},
+{
+"id": 50,
+"label": "CONTROLBAR:BlackoutMissileLauncher",
+"ru": "ЭМИ-ракетный комплекс"
+},
+{
+"id": 51,
+"label": "CONTROLBAR:BLHologram",
+"ru": "Голограмма [1 мин]"
+},
+{
+"id": 52,
+"label": "CONTROLBAR:Blitz",
+"ru": "Блиц"
+},
+{
+"id": 53,
+"label": "CONTROLBAR:BlitzLotus",
+"ru": "Блиц [20 сек]"
+},
+{
+"id": 54,
+"label": "CONTROLBAR:BoobyTrapAttack",
+"ru": "Контактная мина"
+},
+{
+"id": 55,
+"label": "CONTROLBAR:Boss_ConstructGLADemoTrap",
+"ru": "Комбинированная мина"
+},
+{
+"id": 56,
+"label": "CONTROLBAR:Boss_ToolTipChinaBuildAirField",
+"ru": "Производит самолёты и вертолёты Китая.\n \n Энергии потребляет: 1"
+},
+{
+"id": 57,
+"label": "CONTROLBAR:Boss_ToolTipChinaBuildBarracks",
+"ru": "Обучает пехоту Китая.\n\nПехота нужны для поддержки армии\nи захвата зданий."
+},
+{
+"id": 58,
+"label": "CONTROLBAR:Boss_ToolTipChinaBuildBunker",
+"ru": "Крепкая оборонительная позиция\nдля размещения 8 пехотинцев.\n\n[ Фишка: если пехота зайдет с Бонусом Орды,\nто бонус внутри объекта сохранится,\nдаже если в нём будет менее 5 солдат ]"
+},
+{
+"id": 59,
+"label": "CONTROLBAR:Boss_ToolTipChinaBuildSupplyCenter",
+"ru": "Место доставки ресурсов для Грузовиков Снабжения.\nТребуется по 2 Грузовика на один Ресурсный Центр.\n \n Энергии потребляет: 1"
+},
+{
+"id": 60,
+"label": "CONTROLBAR:boss_tooltipchinabuildtroopcrawler",
+"ru": "Бронированный штурмовой транспорт.\nВмещает 8 пехотинцев для стрельбы изнутри.\n\nСтроится сразу загруженным:\n- 4 ракетчика\n- 4 огнемётчика\n\n[ Высадите пехоту после постройки и посадите\nеё обратно, чтобы она села с Бонус Орды ]\n"
+},
+{
+"id": 61,
+"label": "CONTROLBAR:Boss_ToolTipChinaBuildWarFactory",
+"ru": "Производит наземную технику Китая.\n \n Энергии потребляет: 1"
+},
+{
+"id": 62,
+"label": "CONTROLBAR:Boss_ToolTipChinaUpgraderedguardcapturebuilding",
+"ru": "Пулемётчики и Огнемётчики\nсмогут захватывать здания"
+},
+{
+"id": 63,
+"label": "CONTROLBAR:Boss_TooltipGLAMineSweeper",
+"ru": "Оборудовать танк Скорпион минным тралом. \n Скорпион становится неуязвим для мин."
+},
+{
+"id": 64,
+"label": "CONTROLBAR:Boss_TooltipUSAUpgradeLaserMissiles",
+"ru": "Внедрить лазерное наведение снарядов на цель.\n\n[ +25% урона получат: ]\n- RAH-66 «Команч»\n- F-117 «Стелс»"
+},
+{
+"id": 65,
+"label": "CONTROLBAR:Boss_UpgradeChinaMines",
+"ru": "Мины"
+},
+{
+"id": 66,
+"label": "CONTROLBAR:BossDesignatorCallA10",
+"ru": "Вызвать штурмовиков"
+},
+{
+"id": 67,
+"label": "CONTROLBAR:BreakthroughTeamParadrop",
+"ru": "Штурмовой десант"
+},
+{
+"id": 68,
+"label": "CONTROLBAR:BriefingHistory",
+"ru": "Задание на миссию"
+},
+{
+"id": 69,
+"label": "CONTROLBAR:BriefingHistoryDescription",
+"ru": "Щёлкните чтобы просмотреть задания миссии"
+},
+{
+"id": 70,
+"label": "CONTROLBAR:BTRATMine",
+"ru": "Противотанковые мины"
+},
+{
+"id": 71,
+"label": "CONTROLBAR:BuildingContaminationOnOff",
+"ru": "Заражение (вкл/выкл)"
+},
+{
+"id": 72,
+"label": "CONTROLBAR:BunkerExit",
+"ru": "Выйти из бункера"
+},
+{
+"id": 73,
+"label": "CONTROLBAR:BurtonGrenadeLauncher",
+"ru": "Гранатомёт"
+},
+{
+"id": 74,
+"label": "CONTROLBAR:BurtonIonCannonStrike",
+"ru": "Вызвать ионный залп"
+},
+{
+"id": 75,
+"label": "CONTROLBAR:BurtonLaserRifle",
+"ru": "Лазерный пулемёт"
+},
+{
+"id": 76,
+"label": "CONTROLBAR:BurtonTomahawkStrike",
+"ru": "Удар ракетой «Томагавк»"
+},
+{
+"id": 77,
+"label": "CONTROLBAR:C27LaserSpartan",
+"ru": "Авиационная Лазерная Защита «ABL»"
+},
+{
+"id": 78,
+"label": "CONTROLBAR:CancelBuild",
+"ru": "Отменить постройку"
+},
+{
+"id": 79,
+"label": "CONTROLBAR:CaptureBuilding",
+"ru": "Захватить здание"
+},
+{
+"id": 80,
+"label": "CONTROLBAR:CarBomb",
+"ru": "Автомобильная бомба"
+},
+{
+"id": 81,
+"label": "CONTROLBAR:CarpetBomb",
+"ru": "Ковровая бомбардировка"
+},
+{
+"id": 82,
+"label": "CONTROLBAR:carpetbombchem",
+"ru": "Кислотная бомбардировка"
+},
+{
+"id": 83,
+"label": "CONTROLBAR:CashHack",
+"ru": "Украсть деньги"
+},
+{
+"id": 84,
+"label": "CONTROLBAR:ChangeTime",
+"ru": "Скорость игры (привязана к FPS)"
+},
+{
+"id": 85,
+"label": "CONTROLBAR:Chem_ConstructGLAInfantryRebel",
+"ru": "Токсиновый повстанец"
+},
+{
+"id": 86,
+"label": "CONTROLBAR:Chem_ConstructGLAInfantryTerrorist",
+"ru": "Токсиновый подрывник"
+},
+{
+"id": 87,
+"label": "CONTROLBAR:Chem_ConstructGLATunnelNetwork",
+"ru": "Токсиновые туннели"
+},
+{
+"id": 88,
+"label": "CONTROLBAR:Chem_ConstructGLAVehicleQuadCannon",
+"ru": "Оса"
+},
+{
+"id": 89,
+"label": "CONTROLBAR:Chem_TooltipFireRebelAmbush",
+"ru": "Группа воинов вылезет в указанном месте.\n\n[1] 3 Повстанца + 2 РПГ + Стингер \n[2] 6 Повстанцев + 4 РПГ + 2 Стингера \n[3] 9 Повстанцев + 6 РПГ + 3 Стингера \n\n| ОТКАТ: 4 мин |"
+},
+{
+"id": 90,
+"label": "CONTROLBAR:Chem_ToolTipGLABuildRebel",
+"ru": "Усиленный воин для борьбы с пехотой.\nЗахватывает здания.\n\nВытравляет пехоту внутри гражданских зданий. "
+},
+{
+"id": 91,
+"label": "CONTROLBAR:Chem_ToolTipGLABuildTerrorist",
+"ru": "Подрывник-самоубийца с токсиновым послевкусием.\n \n + Эффективен против наземных целей\n - Не может задеть авиацию\n\n[ Фишка: если отдать приказ через «Охрану» и в этой\nобласти будет враг, то подрывник поднимет руки,\nдаже если наличие противника там неизвестно ]"
+},
+{
+"id": 92,
+"label": "CONTROLBAR:Chem_TooltipGLAMineSweeper",
+"ru": "Оборудовать Токсотанк минным тралом. \n Токсотанки становится неуязвимыми для мин."
+},
+{
+"id": 93,
+"label": "CONTROLBAR:ChinaBunkerDeploy",
+"ru": "Построить бункер"
+},
+{
+"id": 94,
+"label": "CONTROLBAR:ChinaEmperorDrop",
+"ru": "Доставка Императоров"
+},
+{
+"id": 95,
+"label": "CONTROLBAR:ChinaFloats",
+"ru": "Водная подушка и Броня"
+},
+{
+"id": 96,
+"label": "CONTROLBAR:ChinaMinigun",
+"ru": "Пулемет"
+},
+{
+"id": 97,
+"label": "CONTROLBAR:ChinaNukeBM",
+"ru": "Ядерные снаряды"
+},
+{
+"id": 98,
+"label": "CONTROLBAR:ChinaShaitanImmortality",
+"ru": "Жертвенная Неуязвимость"
+},
+{
+"id": 99,
+"label": "CONTROLBAR:ChinaSignalMines",
+"ru": "Сигнальные мины"
+},
+{
+"id": 100,
+"label": "CONTROLBAR:ChinaTurbulence",
+"ru": "Турбулентность"
+},
+{
+"id": 101,
+"label": "CONTROLBAR:ChinaVehicleTrolley",
+"ru": "Броневагон"
+},
+{
+"id": 102,
+"label": "CONTROLBAR:CIAIntelligence",
+"ru": "Открыть всю карту [30 сек]"
+},
+{
+"id": 103,
+"label": "CONTROLBAR:CleanupAreaDescription",
+"ru": "Очистить указанную область от загрязнений.\n\n[ На самом деле ничего не делает и\nравноценно обычному перемещению юнита.\n|\nДля большего контроля используйте CTRL ]"
+},
+{
+"id": 104,
+"label": "CONTROLBAR:ClearMines",
+"ru": "Сапёрная ракета"
+},
+{
+"id": 105,
+"label": "CONTROLBAR:ClimbCliff",
+"ru": "Взобраться на скалу"
+},
+{
+"id": 106,
+"label": "CONTROLBAR:Cloning",
+"ru": "Экстренное клонирование"
+},
+{
+"id": 107,
+"label": "CONTROLBAR:CloseRange",
+"ru": "Ближний бой"
+},
+{
+"id": 108,
+"label": "CONTROLBAR:ClusterBomb",
+"ru": "Умная кассетная бомба"
+},
+{
+"id": 109,
+"label": "CONTROLBAR:ClusterMines",
+"ru": "Кассетные мины"
+},
+{
+"id": 110,
+"label": "CONTROLBAR:ClusterTomahawk",
+"ru": "Кассетный Томагавк"
+},
+{
+"id": 111,
+"label": "CONTROLBAR:ComancheReinforcement",
+"ru": "Сброс «Команчей»"
+},
+{
+"id": 112,
+"label": "CONTROLBAR:ComandoParadrop",
+"ru": "Сброс Кибер-Командоса"
+},
+{
+"id": 113,
+"label": "CONTROLBAR:CombatDrop",
+"ru": "Рейд гражданского здания"
+},
+{
+"id": 114,
+"label": "CONTROLBAR:Communicator",
+"ru": "Список игроков"
+},
+{
+"id": 115,
+"label": "CONTROLBAR:CommunicatorDescription",
+"ru": "Показать список игроков в игре (TAB)"
+},
+{
+"id": 116,
+"label": "CONTROLBAR:ConstructAmericaAIDE",
+"ru": "Пулемётная турель"
+},
+{
+"id": 117,
+"label": "CONTROLBAR:ConstructAmericaAIDEBolt",
+"ru": "Молниеносная турель"
+},
+{
+"id": 118,
+"label": "CONTROLBAR:ConstructAmericaAIDECore",
+"ru": "Ядро Пулемётной турели"
+},
+{
+"id": 119,
+"label": "CONTROLBAR:ConstructAmericaAirfield",
+"ru": "Аэродром"
+},
+{
+"id": 120,
+"label": "CONTROLBAR:ConstructAmericaAirfieldAFG",
+"ru": "Левитационная площадка"
+},
+{
+"id": 121,
+"label": "CONTROLBAR:ConstructAmericaAnnihilator",
+"ru": "Аннигилятор"
+},
+{
+"id": 122,
+"label": "CONTROLBAR:ConstructAmericaBarracks",
+"ru": "Казарма"
+},
+{
+"id": 123,
+"label": "CONTROLBAR:ConstructAmericaBeetleMine",
+"ru": "Мина-жук"
+},
+{
+"id": 124,
+"label": "CONTROLBAR:ConstructAmericaBigAirfield",
+"ru": "Спец-площадка "
+},
+{
+"id": 125,
+"label": "CONTROLBAR:ConstructAmericaBoltAIDECore",
+"ru": "Ядро Молниеносной турели"
+},
+{
+"id": 126,
+"label": "CONTROLBAR:ConstructAmericaBomberB52",
+"ru": "B-4 «Химера»"
+},
+{
+"id": 127,
+"label": "CONTROLBAR:ConstructAmericaBossDesignatorBase",
+"ru": "Авиаударная огневая база"
+},
+{
+"id": 128,
+"label": "CONTROLBAR:ConstructAmericaBuilderMech",
+"ru": "Робо-Бульдозер"
+},
+{
+"id": 129,
+"label": "CONTROLBAR:ConstructAmericaCapsuleMedic",
+"ru": "Сброс медиков"
+},
+{
+"id": 130,
+"label": "CONTROLBAR:ConstructAmericaCapsuleMissileDefender",
+"ru": "Сброс ракетных киборгов"
+},
+{
+"id": 131,
+"label": "CONTROLBAR:ConstructAmericaCapsuleRanger",
+"ru": "Сброс киборгов"
+},
+{
+"id": 132,
+"label": "CONTROLBAR:ConstructAmericaCarrierDrone",
+"ru": "Защитный дрон"
+},
+{
+"id": 133,
+"label": "CONTROLBAR:ConstructAmericaCerberusTurret",
+"ru": "Цербер"
+},
+{
+"id": 134,
+"label": "CONTROLBAR:ConstructAmericaCommandCenter",
+"ru": "Командный Центр"
+},
+{
+"id": 135,
+"label": "CONTROLBAR:ConstructAmericaCryoCore",
+"ru": "Ядро криогенной ПВО"
+},
+{
+"id": 136,
+"label": "CONTROLBAR:ConstructAmericaCyberDog",
+"ru": "Кибер-пёс"
+},
+{
+"id": 137,
+"label": "CONTROLBAR:ConstructAmericaCyberGattlingDefenseTurret",
+"ru": "Тяжёлая пулемётная турель"
+},
+{
+"id": 138,
+"label": "CONTROLBAR:ConstructAmericaCyberMissileDefenseSystem",
+"ru": "Тяжёлая ракетная турель"
+},
+{
+"id": 139,
+"label": "controlbar:constructamericacyborgfactory",
+"ru": "Завод киборгов"
+},
+{
+"id": 140,
+"label": "CONTROLBAR:ConstructAmericaDefenseNode",
+"ru": "Турельное гнездо"
+},
+{
+"id": 141,
+"label": "CONTROLBAR:ConstructAmericaDesignatorBase",
+"ru": "Колосс"
+},
+{
+"id": 142,
+"label": "CONTROLBAR:ConstructAmericaDozer",
+"ru": "Бульдозер"
+},
+{
+"id": 143,
+"label": "CONTROLBAR:ConstructAmericaDroneCarrier",
+"ru": "Контроллер дронов"
+},
+{
+"id": 144,
+"label": "CONTROLBAR:ConstructAmericaEMPTower",
+"ru": "ЭМИ-башня"
+},
+{
+"id": 145,
+"label": "CONTROLBAR:ConstructAmericaFireBase",
+"ru": "Огневая база"
+},
+{
+"id": 146,
+"label": "CONTROLBAR:ConstructAmericaFireBaseCore",
+"ru": "Ядро Огневой базы"
+},
+{
+"id": 147,
+"label": "CONTROLBAR:ConstructAmericaFireBaseCybr",
+"ru": "Цефей"
+},
+{
+"id": 148,
+"label": "CONTROLBAR:ConstructAmericaGrendelATCannon",
+"ru": "Пушка «Грэндэл»"
+},
+{
+"id": 149,
+"label": "CONTROLBAR:ConstructAmericaGrendelCore",
+"ru": "Ядро пушки «Грэндэл»"
+},
+{
+"id": 150,
+"label": "CONTROLBAR:ConstructAmericaHeavyDozer",
+"ru": "Тяжёлый бульдозер"
+},
+{
+"id": 151,
+"label": "CONTROLBAR:ConstructAmericaHercules",
+"ru": "C-27 «Спартанец»"
+},
+{
+"id": 152,
+"label": "CONTROLBAR:ConstructAmericaICBM",
+"ru": "Шахта МБР"
+},
+{
+"id": 153,
+"label": "CONTROLBAR:ConstructAmericaInfantryAndroid",
+"ru": "Сайлон"
+},
+{
+"id": 154,
+"label": "CONTROLBAR:ConstructAmericaInfantryColonelBurton",
+"ru": "Полковник Бартон"
+},
+{
+"id": 155,
+"label": "CONTROLBAR:ConstructAmericaInfantryCryoMissileDefender",
+"ru": "Криогенный Ракетчик"
+},
+{
+"id": 156,
+"label": "CONTROLBAR:ConstructAmericaInfantryCyborg",
+"ru": "Пулемётный киборг"
+},
+{
+"id": 157,
+"label": "CONTROLBAR:ConstructAmericaInfantryEira",
+"ru": "Командос Айра"
+},
+{
+"id": 158,
+"label": "CONTROLBAR:ConstructAmericaInfantryLaserDefender",
+"ru": "Лазерщик"
+},
+{
+"id": 159,
+"label": "CONTROLBAR:ConstructAmericaInfantryMissileCyborg",
+"ru": "Ракетный киборг"
+},
+{
+"id": 160,
+"label": "CONTROLBAR:ConstructAmericaInfantryMissileDefender",
+"ru": "Ракетчик"
+},
+{
+"id": 161,
+"label": "CONTROLBAR:ConstructAmericaInfantryPathfinder",
+"ru": "Снайпер"
+},
+{
+"id": 162,
+"label": "CONTROLBAR:ConstructAmericaInfantryPilot",
+"ru": "Пилот"
+},
+{
+"id": 163,
+"label": "CONTROLBAR:ConstructAmericaInfantryPilotElite",
+"ru": "Элитный пилот"
+},
+{
+"id": 164,
+"label": "CONTROLBAR:ConstructAmericaInfantryPilotHeroic",
+"ru": "Героический пилот"
+},
+{
+"id": 165,
+"label": "CONTROLBAR:ConstructAmericaInfantryPilotVeteran",
+"ru": "Пилот-ветеран"
+},
+{
+"id": 166,
+"label": "CONTROLBAR:ConstructAmericaInfantryRanger",
+"ru": "Рейнджер"
+},
+{
+"id": 167,
+"label": "CONTROLBAR:ConstructAmericaInfantryRangerFuturistic",
+"ru": "Вольт-Рейнджер"
+},
+{
+"id": 168,
+"label": "CONTROLBAR:ConstructAmericaInfantrySeal",
+"ru": "Морской Котик"
+},
+{
+"id": 169,
+"label": "CONTROLBAR:ConstructAmericaInfantryTanya",
+"ru": "Таня Командос"
+},
+{
+"id": 170,
+"label": "CONTROLBAR:ConstructAmericaInfantryTerminator",
+"ru": "Терминатор"
+},
+{
+"id": 171,
+"label": "CONTROLBAR:ConstructAmericaIonCore",
+"ru": "Ядро Ионной башни"
+},
+{
+"id": 172,
+"label": "CONTROLBAR:ConstructAmericaIonTower",
+"ru": "Ионная башня"
+},
+{
+"id": 173,
+"label": "CONTROLBAR:ConstructAmericaJetAurora",
+"ru": "Лазерная Аврора"
+},
+{
+"id": 174,
+"label": "CONTROLBAR:ConstructAmericaJetAuroraBeta",
+"ru": "Аврора Бета"
+},
+{
+"id": 175,
+"label": "CONTROLBAR:ConstructAmericaJetAuroraCryo",
+"ru": "Криогенная Аврора"
+},
+{
+"id": 176,
+"label": "CONTROLBAR:ConstructAmericaJetDarkStar",
+"ru": "RQ-9 «Тёмная звезда»"
+},
+{
+"id": 177,
+"label": "CONTROLBAR:ConstructAmericaJetF16XL",
+"ru": "F-16XL «Сокол»"
+},
+{
+"id": 178,
+"label": "CONTROLBAR:ConstructAmericaJetF18",
+"ru": "F-18 «Шершень»"
+},
+{
+"id": 179,
+"label": "CONTROLBAR:ConstructAmericaJetF35",
+"ru": "F-35 «Молния»"
+},
+{
+"id": 180,
+"label": "CONTROLBAR:ConstructAmericaJetFuelAirAurora",
+"ru": "Аврора Альфа"
+},
+{
+"id": 181,
+"label": "CONTROLBAR:ConstructAmericaJetKingRaptor",
+"ru": "F-22A «Королевский Раптор»"
+},
+{
+"id": 182,
+"label": "CONTROLBAR:ConstructAmericaJetPegas",
+"ru": "Пегас"
+},
+{
+"id": 183,
+"label": "CONTROLBAR:ConstructAmericaJetRaptor",
+"ru": "F-22 «Раптор»"
+},
+{
+"id": 184,
+"label": "CONTROLBAR:ConstructAmericaJetRoboRaptor",
+"ru": "Робо-Раптор"
+},
+{
+"id": 185,
+"label": "CONTROLBAR:ConstructAmericaJetStealthFighter",
+"ru": "F-117 «Стелс»"
+},
+{
+"id": 186,
+"label": "CONTROLBAR:ConstructAmericaJetSuperBomber",
+"ru": "B-3 «Виверна»"
+},
+{
+"id": 187,
+"label": "CONTROLBAR:ConstructAmericaLaserAIDE",
+"ru": "Противопехотная турель"
+},
+{
+"id": 188,
+"label": "CONTROLBAR:ConstructAmericaLaserControlStation",
+"ru": "Станция контроля лазеров"
+},
+{
+"id": 189,
+"label": "CONTROLBAR:ConstructAmericaLeoMech",
+"ru": "Леонидас."
+},
+{
+"id": 190,
+"label": "CONTROLBAR:ConstructAmericaParticleCannonUplink",
+"ru": "Лучевая пушка"
+},
+{
+"id": 191,
+"label": "CONTROLBAR:ConstructAmericaPatriotBattery",
+"ru": "Ракетный комплекс «Патриот»"
+},
+{
+"id": 192,
+"label": "CONTROLBAR:ConstructAmericaPatriotCore",
+"ru": "Ядро усиленного комплекса «Патриот»"
+},
+{
+"id": 193,
+"label": "CONTROLBAR:ConstructAmericaPowerGenerator",
+"ru": "Генератор энергии"
+},
+{
+"id": 194,
+"label": "CONTROLBAR:ConstructAmericaPowerPlant",
+"ru": "Плазменный реактор"
+},
+{
+"id": 195,
+"label": "CONTROLBAR:ConstructAmericaSDI",
+"ru": "Орудие ПРО"
+},
+{
+"id": 196,
+"label": "CONTROLBAR:ConstructAmericaSonicCore",
+"ru": "Ядро Звуковой турели"
+},
+{
+"id": 197,
+"label": "CONTROLBAR:ConstructAmericaSpiderNest",
+"ru": "Паучье гнездо"
+},
+{
+"id": 198,
+"label": "CONTROLBAR:ConstructAmericaSpiderWeb",
+"ru": "Паучья сеть"
+},
+{
+"id": 199,
+"label": "CONTROLBAR:ConstructAmericaStixAACannon",
+"ru": "Зенитный комплекс «Стикс»"
+},
+{
+"id": 200,
+"label": "CONTROLBAR:ConstructAmericaStrategyCenter",
+"ru": "Стратегический Центр"
+},
+{
+"id": 201,
+"label": "CONTROLBAR:ConstructAmericaSupplyCenter",
+"ru": "Ресурсный центр"
+},
+{
+"id": 202,
+"label": "CONTROLBAR:ConstructAmericaSupplyDropZone",
+"ru": "Зона сброса ресурсов"
+},
+{
+"id": 203,
+"label": "CONTROLBAR:constructamericasupwatlas",
+"ru": "Атлас"
+},
+{
+"id": 204,
+"label": "CONTROLBAR:ConstructAmericaSupWFireBase",
+"ru": "Ракетная огневая база"
+},
+{
+"id": 205,
+"label": "CONTROLBAR:ConstructAmericaTalonTurret",
+"ru": "Коготь"
+},
+{
+"id": 206,
+"label": "CONTROLBAR:ConstructAmericaTankAvenger",
+"ru": "Мститель"
+},
+{
+"id": 207,
+"label": "CONTROLBAR:ConstructAmericaTankAvengerCybr",
+"ru": "Бот «Копейщик»"
+},
+{
+"id": 208,
+"label": "CONTROLBAR:ConstructAmericaTankCenturion",
+"ru": "Звуковой танк"
+},
+{
+"id": 209,
+"label": "CONTROLBAR:ConstructAmericaTankChallenger",
+"ru": "Челленджер II"
+},
+{
+"id": 210,
+"label": "CONTROLBAR:ConstructAmericaTankCrusader",
+"ru": "Крестоносец"
+},
+{
+"id": 211,
+"label": "CONTROLBAR:ConstructAmericaTankCutter",
+"ru": "Противопехотный «Краб»"
+},
+{
+"id": 212,
+"label": "CONTROLBAR:constructamericatanklaseravenger",
+"ru": "Лазерный Мститель"
+},
+{
+"id": 213,
+"label": "CONTROLBAR:ConstructAmericaTankMammoth",
+"ru": "Мамонт"
+},
+{
+"id": 214,
+"label": "CONTROLBAR:ConstructAmericaTankMCV",
+"ru": "Койот"
+},
+{
+"id": 215,
+"label": "CONTROLBAR:ConstructAmericaTankMicrowave",
+"ru": "Микроволновый танк"
+},
+{
+"id": 216,
+"label": "CONTROLBAR:ConstructAmericaTankPaladin",
+"ru": "Паладин"
+},
+{
+"id": 217,
+"label": "CONTROLBAR:ConstructAmericaTankPaladinLaser",
+"ru": "Лазерный Паладин"
+},
+{
+"id": 218,
+"label": "CONTROLBAR:ConstructAmericaTankSpider",
+"ru": "Противотанковый паук"
+},
+{
+"id": 219,
+"label": "CONTROLBAR:ConstructAmericaTomahawkStorm",
+"ru": "Томагавк-Шторм"
+},
+{
+"id": 220,
+"label": "CONTROLBAR:ConstructAmericaTowerPlant",
+"ru": "Ионная электростанция"
+},
+{
+"id": 221,
+"label": "CONTROLBAR:constructamericavehicleamphtransp",
+"ru": "Амфибия"
+},
+{
+"id": 222,
+"label": "CONTROLBAR:ConstructAmericaVehicleAPC",
+"ru": "Вулкан"
+},
+{
+"id": 223,
+"label": "CONTROLBAR:ConstructAmericaVehicleBattleDrone",
+"ru": "Дрон-механик"
+},
+{
+"id": 224,
+"label": "CONTROLBAR:ConstructAmericaVehicleBlackhawk",
+"ru": "UH-60 «Чёрный ястреб»"
+},
+{
+"id": 225,
+"label": "CONTROLBAR:ConstructAmericaVehicleBossSLID",
+"ru": "Защитная система «SLID»"
+},
+{
+"id": 226,
+"label": "CONTROLBAR:ConstructAmericaVehicleBossTomahawk",
+"ru": "Мобильный Томагавк"
+},
+{
+"id": 227,
+"label": "CONTROLBAR:ConstructAmericaVehicleBossTomahawkLauncher",
+"ru": "Мобильный Супер-Томагавк"
+},
+{
+"id": 228,
+"label": "CONTROLBAR:ConstructAmericaVehicleChinook",
+"ru": "Чинук"
+},
+{
+"id": 229,
+"label": "CONTROLBAR:ConstructAmericaVehicleCOLD",
+"ru": "Холод"
+},
+{
+"id": 230,
+"label": "CONTROLBAR:ConstructAmericaVehicleComanche",
+"ru": "RAH-66 «Команч»"
+},
+{
+"id": 231,
+"label": "CONTROLBAR:constructamericavehiclecombatpuma",
+"ru": "SA 330 «Пума»"
+},
+{
+"id": 232,
+"label": "CONTROLBAR:ConstructAmericaVehicleF6",
+"ru": "F-6 «Перехватчик будущего»"
+},
+{
+"id": 233,
+"label": "CONTROLBAR:ConstructAmericaVehicleGuardianDrone",
+"ru": "Бот «Страж»"
+},
+{
+"id": 234,
+"label": "CONTROLBAR:ConstructAmericaVehicleHadriel",
+"ru": "Артиллерийский «Хадриэль»"
+},
+{
+"id": 235,
+"label": "CONTROLBAR:ConstructAmericaVehicleHarbinger",
+"ru": "Робо-Чинук"
+},
+{
+"id": 236,
+"label": "CONTROLBAR:ConstructAmericaVehicleHellfireDrone",
+"ru": "Противотанковый дрон"
+},
+{
+"id": 237,
+"label": "CONTROLBAR:ConstructAmericaVehicleHoundDrone",
+"ru": "Бот «Гончая»"
+},
+{
+"id": 238,
+"label": "CONTROLBAR:ConstructAmericaVehicleHumvee",
+"ru": "Хаммер"
+},
+{
+"id": 239,
+"label": "CONTROLBAR:ConstructAmericaVehicleLaserComanche",
+"ru": "Лазерный Команч"
+},
+{
+"id": 240,
+"label": "CONTROLBAR:ConstructAmericaVehicleLaserHumvee",
+"ru": "Лазерный Хаммер"
+},
+{
+"id": 241,
+"label": "CONTROLBAR:ConstructAmericaVehicleLittleBird",
+"ru": "MH-6 «Литл Бёрд»"
+},
+{
+"id": 242,
+"label": "CONTROLBAR:ConstructAmericaVehicleMedic",
+"ru": "Скорая помощь"
+},
+{
+"id": 243,
+"label": "CONTROLBAR:constructamericavehiclemedicdrone",
+"ru": "Бот-медик"
+},
+{
+"id": 244,
+"label": "CONTROLBAR:ConstructAmericaVehicleMinigunDrone",
+"ru": "Пулемётный дрон"
+},
+{
+"id": 245,
+"label": "CONTROLBAR:ConstructAmericaVehicleMissileAvenger",
+"ru": "Ракетный мститель"
+},
+{
+"id": 246,
+"label": "CONTROLBAR:ConstructAmericaVehicleMTHEL",
+"ru": "Лазерная защитная система «MTHEL»"
+},
+{
+"id": 247,
+"label": "CONTROLBAR:ConstructAmericaVehiclePaveLow",
+"ru": "MH-53 «Пэйв Лоу»"
+},
+{
+"id": 248,
+"label": "controlbar:constructamericavehiclephobos",
+"ru": "Фобос"
+},
+{
+"id": 249,
+"label": "CONTROLBAR:ConstructAmericaVehicleRemiel",
+"ru": "Противопехотный «Ремиэль»"
+},
+{
+"id": 250,
+"label": "CONTROLBAR:ConstructAmericaVehicleRepairDrone",
+"ru": "Бот-инженер"
+},
+{
+"id": 251,
+"label": "CONTROLBAR:ConstructAmericaVehicleScoutDrone",
+"ru": "Дрон-разведчик"
+},
+{
+"id": 252,
+"label": "CONTROLBAR:ConstructAmericaVehicleSentryDrone",
+"ru": "Развед-бот «Часовой»"
+},
+{
+"id": 253,
+"label": "CONTROLBAR:ConstructAmericaVehicleShield",
+"ru": "Антарэс"
+},
+{
+"id": 254,
+"label": "CONTROLBAR:ConstructAmericaVehicleSirius",
+"ru": "Сириус"
+},
+{
+"id": 255,
+"label": "CONTROLBAR:ConstructAmericaVehicleSkybreaker",
+"ru": "Сокрушитель небес"
+},
+{
+"id": 256,
+"label": "CONTROLBAR:ConstructAmericaVehicleSLID",
+"ru": "Глаз"
+},
+{
+"id": 257,
+"label": "CONTROLBAR:ConstructAmericaVehicleSpiderMine",
+"ru": "Мина-паук"
+},
+{
+"id": 258,
+"label": "CONTROLBAR:ConstructAmericaVehicleSquidDrone",
+"ru": "Боевой дрон"
+},
+{
+"id": 259,
+"label": "CONTROLBAR:ConstructAmericaVehicleStingerDrone",
+"ru": "ПВО-дрон"
+},
+{
+"id": 260,
+"label": "CONTROLBAR:ConstructAmericaVehicleStrykerEMP",
+"ru": "Гидра"
+},
+{
+"id": 261,
+"label": "CONTROLBAR:ConstructAmericaVehicleStrykerEng",
+"ru": "Бобкэт"
+},
+{
+"id": 262,
+"label": "CONTROLBAR:ConstructAmericaVehicleThorBolt",
+"ru": "Молниеносный Тор"
+},
+{
+"id": 263,
+"label": "controlbar:constructamericavehiclethorlaser",
+"ru": "Лазерный Тор"
+},
+{
+"id": 264,
+"label": "controlbar:constructamericavehiclethorsupw",
+"ru": "Тор"
+},
+{
+"id": 265,
+"label": "CONTROLBAR:ConstructAmericaVehicleTiger2",
+"ru": "Ворон"
+},
+{
+"id": 266,
+"label": "CONTROLBAR:ConstructAmericaVehicleTomahawk",
+"ru": "Артиллерийский «Доминатор»"
+},
+{
+"id": 267,
+"label": "CONTROLBAR:ConstructAmericaVehicleUriel",
+"ru": "Противотанковый «Уриэль»"
+},
+{
+"id": 268,
+"label": "CONTROLBAR:ConstructAmericaVehicleValanx",
+"ru": "Валанкс"
+},
+{
+"id": 269,
+"label": "CONTROLBAR:constructamericavehiclevorta",
+"ru": "Ворта"
+},
+{
+"id": 270,
+"label": "CONTROLBAR:ConstructAmericaVehicleWuldor",
+"ru": "Вульдор"
+},
+{
+"id": 271,
+"label": "CONTROLBAR:ConstructAmericaWarFactory",
+"ru": "Военный завод"
+},
+{
+"id": 272,
+"label": "CONTROLBAR:ConstructAmericaWebDefenseSystem",
+"ru": "Сетевая система защиты"
+},
+{
+"id": 273,
+"label": "controlbar:constructamericawebdefensesystem",
+"ru": "Сетевая защитная система"
+},
+{
+"id": 274,
+"label": "CONTROLBAR:ConstructChinaApocalypseDevice",
+"ru": "АДРОННЫЙ КОЛЛАЙДЕР"
+},
+{
+"id": 275,
+"label": "CONTROLBAR:ConstructChinaBattery",
+"ru": "Артиллерийская батарея"
+},
+{
+"id": 276,
+"label": "CONTROLBAR:ConstructChinaBunker",
+"ru": "Бункер"
+},
+{
+"id": 277,
+"label": "CONTROLBAR:ConstructChinaCloningVats",
+"ru": "Чан для клонирования"
+},
+{
+"id": 278,
+"label": "CONTROLBAR:ConstructChinaDragonsLair",
+"ru": "Логово Дракона"
+},
+{
+"id": 279,
+"label": "CONTROLBAR:ConstructChinaECMTower",
+"ru": "Башня EЦM-глушения"
+},
+{
+"id": 280,
+"label": "CONTROLBAR:ConstructChinaFlameTower",
+"ru": "Огнемётная турель"
+},
+{
+"id": 281,
+"label": "CONTROLBAR:ConstructChinaFuelTube",
+"ru": "Бензиновый насос"
+},
+{
+"id": 282,
+"label": "CONTROLBAR:ConstructChinaFuelTubeGroup",
+"ru": "Группа Бензиновых насосов "
+},
+{
+"id": 283,
+"label": "CONTROLBAR:ConstructChinaGattlingCannon",
+"ru": "Гатлинг-пулемёт"
+},
+{
+"id": 284,
+"label": "CONTROLBAR:ConstructChinaGaussCannon",
+"ru": "Гаусс-пушка"
+},
+{
+"id": 285,
+"label": "CONTROLBAR:ConstructChinaHeavyTankECM",
+"ru": "Банши"
+},
+{
+"id": 286,
+"label": "CONTROLBAR:ConstructChinaInfantryAGLTrooper",
+"ru": "Гренадёр"
+},
+{
+"id": 287,
+"label": "CONTROLBAR:ConstructChinaInfantryBiohazard",
+"ru": "Полевой инженер"
+},
+{
+"id": 288,
+"label": "CONTROLBAR:ConstructChinaInfantryBlackLotus",
+"ru": "Чёрный Лотос"
+},
+{
+"id": 289,
+"label": "CONTROLBAR:ConstructChinaInfantryDesignator",
+"ru": "Солдат EЦM-глушения"
+},
+{
+"id": 290,
+"label": "CONTROLBAR:ConstructChinaInfantryFlameTrooper",
+"ru": "Огнемётчик"
+},
+{
+"id": 291,
+"label": "CONTROLBAR:ConstructChinaInfantryFN6",
+"ru": "Красная Стрела"
+},
+{
+"id": 292,
+"label": "CONTROLBAR:ConstructChinaInfantryFN6Super",
+"ru": "Супер Красная Стрела"
+},
+{
+"id": 293,
+"label": "CONTROLBAR:ConstructChinaInfantryHacker",
+"ru": "Хакер"
+},
+{
+"id": 294,
+"label": "CONTROLBAR:ConstructChinaInfantryJammer",
+"ru": "Солдат ЕЦМ-глушения "
+},
+{
+"id": 295,
+"label": "CONTROLBAR:ConstructChinaInfantryMiniGunner",
+"ru": "Пулемётчик"
+},
+{
+"id": 296,
+"label": "CONTROLBAR:ConstructChinaInfantryMortarSquad",
+"ru": "Миномётчики"
+},
+{
+"id": 297,
+"label": "CONTROLBAR:ConstructChinaInfantryPropagandaOfficer",
+"ru": "Офицер Пропаганды"
+},
+{
+"id": 298,
+"label": "CONTROLBAR:ConstructChinaInfantryPTRK",
+"ru": "Оператор ПТРК"
+},
+{
+"id": 299,
+"label": "CONTROLBAR:ConstructChinaInfantryRedguard",
+"ru": "Красногвардеец"
+},
+{
+"id": 300,
+"label": "CONTROLBAR:ConstructChinaInfantryTankHunter",
+"ru": "Танковый Охотник"
+},
+{
+"id": 301,
+"label": "CONTROLBAR:ConstructChinaInfantryTankHunterNuke",
+"ru": "Ядерный Охотник"
+},
+{
+"id": 302,
+"label": "CONTROLBAR:ConstructChinaInternetCenter",
+"ru": "Интернет-центр"
+},
+{
+"id": 303,
+"label": "CONTROLBAR:ConstructChinaJetIronDragon",
+"ru": "Белый Дракон"
+},
+{
+"id": 304,
+"label": "CONTROLBAR:ConstructChinaJetMIG",
+"ru": "Огненный МиГ"
+},
+{
+"id": 305,
+"label": "CONTROLBAR:ConstructChinaJetMIGNuke",
+"ru": "Ядерный МиГ"
+},
+{
+"id": 306,
+"label": "CONTROLBAR:ConstructChinaJetSU",
+"ru": "МиГ-31"
+},
+{
+"id": 307,
+"label": "CONTROLBAR:ConstructChinaNuclearFacility",
+"ru": "Ядерная лаборатория"
+},
+{
+"id": 308,
+"label": "CONTROLBAR:ConstructChinaNuclearMissileLauncher",
+"ru": "Ядерная ракета"
+},
+{
+"id": 309,
+"label": "CONTROLBAR:ConstructChinaNuclearStorm",
+"ru": "Ядерный Шторм"
+},
+{
+"id": 310,
+"label": "CONTROLBAR:ConstructChinaOvrlrdHQ",
+"ru": "Центр улучшений «Оверлорд»"
+},
+{
+"id": 311,
+"label": "CONTROLBAR:ConstructChinaPowerPlant",
+"ru": "АЭС"
+},
+{
+"id": 312,
+"label": "CONTROLBAR:ConstructChinaPropagandaCenter",
+"ru": "Центр Пропаганды"
+},
+{
+"id": 313,
+"label": "CONTROLBAR:ConstructChinaRadTank",
+"ru": "Иррадиатор"
+},
+{
+"id": 314,
+"label": "CONTROLBAR:ConstructChinaSmerch",
+"ru": "А-100 «Смерч»"
+},
+{
+"id": 315,
+"label": "CONTROLBAR:ConstructChinaSmerchBoss",
+"ru": "A-100 «Смерч»"
+},
+{
+"id": 316,
+"label": "CONTROLBAR:ConstructChinaSpeakerTower",
+"ru": "Башня Пропаганды"
+},
+{
+"id": 317,
+"label": "CONTROLBAR:ConstructChinaTankBunker",
+"ru": "Танковый бункер"
+},
+{
+"id": 318,
+"label": "CONTROLBAR:ConstructChinaTankDragon",
+"ru": "Дракон"
+},
+{
+"id": 319,
+"label": "CONTROLBAR:ConstructChinaTankDragonMass",
+"ru": "Партия из 10 танков «Дракон»"
+},
+{
+"id": 320,
+"label": "CONTROLBAR:ConstructChinaTankDualMaster",
+"ru": "ZTZ-88D «Дабл-Мастер»"
+},
+{
+"id": 321,
+"label": "CONTROLBAR:ConstructChinaTankECM",
+"ru": "Танк ЕЦМ-глушения"
+},
+{
+"id": 322,
+"label": "CONTROLBAR:ConstructChinaTankEmperor",
+"ru": "Император"
+},
+{
+"id": 323,
+"label": "CONTROLBAR:ConstructChinaTankGattling",
+"ru": "Гатлинг-танк"
+},
+{
+"id": 324,
+"label": "CONTROLBAR:ConstructChinaTankGattlingBoss",
+"ru": "Двойной Гатлинг"
+},
+{
+"id": 325,
+"label": "CONTROLBAR:ConstructChinaTankGattlingMass",
+"ru": "Партия из 10 Гатлинг-танков"
+},
+{
+"id": 326,
+"label": "CONTROLBAR:ConstructChinaTankMongoose",
+"ru": "Мангуст"
+},
+{
+"id": 327,
+"label": "CONTROLBAR:ConstructChinaTankNapalmMaster",
+"ru": "ZTZ-88 «Мастер Боя»"
+},
+{
+"id": 328,
+"label": "CONTROLBAR:ConstructChinaTankNukeMaster",
+"ru": "ZTZ-88N «Ядерный Мастер» "
+},
+{
+"id": 329,
+"label": "CONTROLBAR:ConstructChinaTankOverlord",
+"ru": "Оверлорд"
+},
+{
+"id": 330,
+"label": "CONTROLBAR:ConstructChinaTankRetaliator",
+"ru": "Каратель"
+},
+{
+"id": 331,
+"label": "CONTROLBAR:ConstructChinaTankSeismic",
+"ru": "Шейкер"
+},
+{
+"id": 332,
+"label": "CONTROLBAR:ConstructChinaTankSuperOverlord",
+"ru": "Гуан Юй «Шайтан»"
+},
+{
+"id": 333,
+"label": "CONTROLBAR:ConstructChinaTankTBMortar",
+"ru": "Зу Ронг «Стальной Кулак»"
+},
+{
+"id": 334,
+"label": "CONTROLBAR:ConstructChinaTankVortex",
+"ru": "Вихревой танк"
+},
+{
+"id": 335,
+"label": "CONTROLBAR:ConstructChinaTankWarMaster",
+"ru": "ZTZ-104 «Мастер Войны»"
+},
+{
+"id": 336,
+"label": "CONTROLBAR:ConstructChinaTankWarMasterMass",
+"ru": "Партия из 10 танков ZTZ-104 «Мастер Войны»"
+},
+{
+"id": 337,
+"label": "CONTROLBAR:ConstructChinaTroopCrawlerDragon",
+"ru": "БТР с огнемётом"
+},
+{
+"id": 338,
+"label": "CONTROLBAR:ConstructChinaVehicleArtilleryCaller",
+"ru": "Артиллерийский целеуказатель"
+},
+{
+"id": 339,
+"label": "CONTROLBAR:ConstructChinaVehicleBattleFortress",
+"ru": "Суан Ни «Ходячая Крепость»"
+},
+{
+"id": 340,
+"label": "CONTROLBAR:ConstructChinaVehicleBixi",
+"ru": "Бикси"
+},
+{
+"id": 341,
+"label": "CONTROLBAR:ConstructChinaVehicleFuelTank",
+"ru": "Бензовоз"
+},
+{
+"id": 342,
+"label": "CONTROLBAR:ConstructChinaVehicleHarbin",
+"ru": "Харбин"
+},
+{
+"id": 343,
+"label": "CONTROLBAR:ConstructChinaVehicleHelix",
+"ru": "Ка-29 «Хеликс»"
+},
+{
+"id": 344,
+"label": "CONTROLBAR:ConstructChinaVehicleHowitzer",
+"ru": "Гаубица"
+},
+{
+"id": 345,
+"label": "CONTROLBAR:ConstructChinaVehicleHowitzerBoss",
+"ru": "Тройная гаубица"
+},
+{
+"id": 346,
+"label": "CONTROLBAR:ConstructChinaVehicleICNukeLauncher",
+"ru": "Рука Смерти"
+},
+{
+"id": 347,
+"label": "CONTROLBAR:ConstructChinaVehicleInfernoCannon",
+"ru": "Гаубица «Инферно»"
+},
+{
+"id": 348,
+"label": "CONTROLBAR:ConstructChinaVehicleInfernoCannonG",
+"ru": "Гатлинг-гаубица"
+},
+{
+"id": 349,
+"label": "CONTROLBAR:ConstructChinaVehicleJetAPC",
+"ru": "Реактивный БТР"
+},
+{
+"id": 350,
+"label": "CONTROLBAR:ConstructChinaVehicleListeningOutpost",
+"ru": "Прослушивающая станция"
+},
+{
+"id": 351,
+"label": "CONTROLBAR:ConstructChinaVehicleNukeLauncher",
+"ru": "Ядерная Пушка"
+},
+{
+"id": 352,
+"label": "CONTROLBAR:ConstructChinaVehicleQuadCannon",
+"ru": "Мантикор"
+},
+{
+"id": 353,
+"label": "CONTROLBAR:ConstructChinaVehicleScorpionDrone",
+"ru": "Развед-бот «Скорпион»"
+},
+{
+"id": 354,
+"label": "CONTROLBAR:ConstructChinaVehicleSuperNukeCannon",
+"ru": "Ян Ван «Берта»"
+},
+{
+"id": 355,
+"label": "CONTROLBAR:ConstructChinaVehicleSupplyTruck",
+"ru": "Грузовик снабжения"
+},
+{
+"id": 356,
+"label": "CONTROLBAR:ConstructChinaVehicleTankTroopCrawler",
+"ru": "Модульный БТР"
+},
+{
+"id": 357,
+"label": "CONTROLBAR:ConstructChinaVehicleTCEng",
+"ru": "Инженерный БТР"
+},
+{
+"id": 358,
+"label": "CONTROLBAR:ConstructChinaVehicleTCProp",
+"ru": "БТР Пропаганды"
+},
+{
+"id": 359,
+"label": "CONTROLBAR:ConstructChinaVehicleTCSnip",
+"ru": "Снайперская Пушка"
+},
+{
+"id": 360,
+"label": "CONTROLBAR:ConstructChinaVehicleTroopCrawler",
+"ru": "Загруженный БТР"
+},
+{
+"id": 361,
+"label": "CONTROLBAR:ConstructChinaVehicleWangHou",
+"ru": "Дон Фэн «Царь огня»"
+},
+{
+"id": 362,
+"label": "CONTROLBAR:ConstructChinaVortexGun",
+"ru": "Вихревая пушка"
+},
+{
+"id": 363,
+"label": "CONTROLBAR:ConstructChinaWatchTower",
+"ru": "Вышка Пропаганды"
+},
+{
+"id": 364,
+"label": "CONTROLBAR:ConstructChinaWFBM",
+"ru": "Завод танков ZTZ-104 «Мастер Войны»"
+},
+{
+"id": 365,
+"label": "CONTROLBAR:ConstructChinaWFDT",
+"ru": "Завод танков «Дракон»"
+},
+{
+"id": 366,
+"label": "CONTROLBAR:ConstructChinaWFGT",
+"ru": "Завод Гаусс-танков"
+},
+{
+"id": 367,
+"label": "CONTROLBAR:ConstructGLAAcidPump",
+"ru": "Кислотный насос"
+},
+{
+"id": 368,
+"label": "CONTROLBAR:ConstructGLAARML",
+"ru": "Антирадарная защита"
+},
+{
+"id": 369,
+"label": "CONTROLBAR:ConstructGLABlackMarket",
+"ru": "Чёрный рынок"
+},
+{
+"id": 370,
+"label": "CONTROLBAR:ConstructGLABlackMarketBoss",
+"ru": "Чёрный рынок с гарнизоном"
+},
+{
+"id": 371,
+"label": "CONTROLBAR:ConstructGLAChemicalBunker",
+"ru": "Химический бункер"
+},
+{
+"id": 372,
+"label": "CONTROLBAR:ConstructGLAChemLab",
+"ru": "Химическая лаборатория"
+},
+{
+"id": 373,
+"label": "CONTROLBAR:ConstructGLAChemPump",
+"ru": "Токсиновый насос"
+},
+{
+"id": 374,
+"label": "CONTROLBAR:ConstructGLAChemPumpGroup",
+"ru": "Группа химических насосов"
+},
+{
+"id": 375,
+"label": "CONTROLBAR:ConstructGLACommandTunnel",
+"ru": "Штабная нора"
+},
+{
+"id": 376,
+"label": "CONTROLBAR:ConstructGLADefenseSite",
+"ru": "Оборонительная позиция"
+},
+{
+"id": 377,
+"label": "CONTROLBAR:ConstructGLADefenseSiteQuadCannon",
+"ru": "Стационарный Квад"
+},
+{
+"id": 378,
+"label": "CONTROLBAR:ConstructGLADefenseSiteQuadCannonBoss",
+"ru": "Стационарный Квад с ПВО-радаром"
+},
+{
+"id": 379,
+"label": "CONTROLBAR:ConstructGLADefenseSiteTankCannon",
+"ru": "Противотанковая пушка"
+},
+{
+"id": 380,
+"label": "CONTROLBAR:ConstructGLADemoTrap",
+"ru": "Мина-бочка"
+},
+{
+"id": 381,
+"label": "CONTROLBAR:ConstructGLADemoTrapGroup",
+"ru": "Группа мин-бочек"
+},
+{
+"id": 382,
+"label": "CONTROLBAR:ConstructGLADozer",
+"ru": "Разрушитель"
+},
+{
+"id": 383,
+"label": "CONTROLBAR:ConstructGLADSRocketLauncher",
+"ru": "Стационарная Оса"
+},
+{
+"id": 384,
+"label": "CONTROLBAR:ConstructGLAFactory",
+"ru": "Штаб"
+},
+{
+"id": 385,
+"label": "CONTROLBAR:ConstructGLAInfantryAngryMob",
+"ru": "Ополченцы"
+},
+{
+"id": 386,
+"label": "CONTROLBAR:ConstructGLAInfantryHijacker",
+"ru": "Угонщик"
+},
+{
+"id": 387,
+"label": "CONTROLBAR:ConstructGLAInfantryHijackerFlying",
+"ru": "Летающий угонщик"
+},
+{
+"id": 388,
+"label": "CONTROLBAR:ConstructGLAInfantryJarmenKell",
+"ru": "Джармен Келл"
+},
+{
+"id": 389,
+"label": "CONTROLBAR:ConstructGLAInfantryRebel",
+"ru": "Повстанец"
+},
+{
+"id": 390,
+"label": "CONTROLBAR:ConstructGLAInfantryRPGTrooper",
+"ru": "Солдат с РПГ"
+},
+{
+"id": 391,
+"label": "CONTROLBAR:ConstructGLAInfantrySaboteur",
+"ru": "Саботёр"
+},
+{
+"id": 392,
+"label": "CONTROLBAR:ConstructGLAInfantrySaboteurFlying",
+"ru": "Летающий саботёр"
+},
+{
+"id": 393,
+"label": "CONTROLBAR:ConstructGLAInfantryStinger",
+"ru": "Стингер"
+},
+{
+"id": 394,
+"label": "CONTROLBAR:ConstructGLAInfantryTerrorist",
+"ru": "Подрывник"
+},
+{
+"id": 395,
+"label": "CONTROLBAR:ConstructGLAMissileSilo",
+"ru": "Ракетная шахта «СКАД»"
+},
+{
+"id": 396,
+"label": "CONTROLBAR:ConstructGLAObstacle",
+"ru": "Заграждение"
+},
+{
+"id": 397,
+"label": "CONTROLBAR:ConstructGLAPalace",
+"ru": "Дворец"
+},
+{
+"id": 398,
+"label": "CONTROLBAR:ConstructGLAPowerPlant",
+"ru": "Ветряк"
+},
+{
+"id": 399,
+"label": "CONTROLBAR:ConstructGLASalvageFactory",
+"ru": "Фабрика металлолома"
+},
+{
+"id": 400,
+"label": "CONTROLBAR:ConstructGLAScourge",
+"ru": "Супер-Зиппер"
+},
+{
+"id": 401,
+"label": "CONTROLBAR:ConstructGLAScudStorm",
+"ru": "СКАД-Шторм"
+},
+{
+"id": 402,
+"label": "CONTROLBAR:ConstructGLAShaitanCannon",
+"ru": "Шайтан-Пушка"
+},
+{
+"id": 403,
+"label": "CONTROLBAR:ConstructGLAStingerSite",
+"ru": "Позиция стингеров"
+},
+{
+"id": 404,
+"label": "CONTROLBAR:ConstructGLASupplyStash",
+"ru": "Склад ресурсов"
+},
+{
+"id": 405,
+"label": "CONTROLBAR:ConstructGLATankAcid",
+"ru": "Сколопендра"
+},
+{
+"id": 406,
+"label": "CONTROLBAR:ConstructGLATankCockroach",
+"ru": "Подрывной Скорпион"
+},
+{
+"id": 407,
+"label": "CONTROLBAR:ConstructGLATankDesertCruiser",
+"ru": "Пустынный Крейсер"
+},
+{
+"id": 408,
+"label": "CONTROLBAR:ConstructGLATankDestroyer",
+"ru": "Каркаданн"
+},
+{
+"id": 409,
+"label": "CONTROLBAR:ConstructGLATankMarauder",
+"ru": "Мародёр"
+},
+{
+"id": 410,
+"label": "CONTROLBAR:ConstructGLATankScorpion",
+"ru": "Скорпион"
+},
+{
+"id": 411,
+"label": "CONTROLBAR:ConstructGLATankScorpionII",
+"ru": "Безоткатный Скорпион"
+},
+{
+"id": 412,
+"label": "CONTROLBAR:ConstructGLATankSniper",
+"ru": "Азаил"
+},
+{
+"id": 413,
+"label": "CONTROLBAR:ConstructGLATankSturm",
+"ru": "Штурм-С"
+},
+{
+"id": 414,
+"label": "CONTROLBAR:ConstructGLATemple",
+"ru": "Храм Джихада"
+},
+{
+"id": 415,
+"label": "CONTROLBAR:ConstructGLATunnelCave",
+"ru": "Подземный командный пункт"
+},
+{
+"id": 416,
+"label": "CONTROLBAR:ConstructGLATunnelNetwork",
+"ru": "Нора"
+},
+{
+"id": 417,
+"label": "CONTROLBAR:ConstructGLATunnelNetworkBoss",
+"ru": "Пушечная нора"
+},
+{
+"id": 418,
+"label": "CONTROLBAR:ConstructGLAVehicleAladdin",
+"ru": "Аладдин"
+},
+{
+"id": 419,
+"label": "CONTROLBAR:ConstructGLAVehicleArtillery",
+"ru": "Дана"
+},
+{
+"id": 420,
+"label": "CONTROLBAR:ConstructGLAVehicleBattleBus",
+"ru": "Боевой автобус"
+},
+{
+"id": 421,
+"label": "CONTROLBAR:ConstructGLAVehicleBombTruck",
+"ru": "Бомбовоз"
+},
+{
+"id": 422,
+"label": "CONTROLBAR:ConstructGLAVehicleBTR50",
+"ru": "БТР-50П"
+},
+{
+"id": 423,
+"label": "CONTROLBAR:ConstructGLAVehicleBTR50Eng",
+"ru": "БТР-50 Инженер"
+},
+{
+"id": 424,
+"label": "CONTROLBAR:ConstructGLAVehicleBTR50Rig",
+"ru": "Бур"
+},
+{
+"id": 425,
+"label": "CONTROLBAR:ConstructGLAVehicleCobra",
+"ru": "Каракурт"
+},
+{
+"id": 426,
+"label": "CONTROLBAR:ConstructGLAVehicleCobraCannon",
+"ru": "Орудие «Кобра»"
+},
+{
+"id": 427,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBike",
+"ru": "Повстанец-байкер"
+},
+{
+"id": 428,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBikeH",
+"ru": "Угонщик-байкер"
+},
+{
+"id": 429,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBikeR",
+"ru": "РПГ-байкер"
+},
+{
+"id": 430,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBikeS",
+"ru": "Саботёр-байкер"
+},
+{
+"id": 431,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBikeSn",
+"ru": "Снайпер-байкер"
+},
+{
+"id": 432,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBikeSt",
+"ru": "Стингер-байкер"
+},
+{
+"id": 433,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBikeT",
+"ru": "Подрывник-байкер"
+},
+{
+"id": 434,
+"label": "CONTROLBAR:ConstructGLAVehicleCombatBikeW",
+"ru": "Рабо-байкер"
+},
+{
+"id": 435,
+"label": "CONTROLBAR:ConstructGLAVehicleCommandTruck",
+"ru": "Командный Грузовик"
+},
+{
+"id": 436,
+"label": "CONTROLBAR:ConstructGLAVehicleCropDuster",
+"ru": "Распылитель"
+},
+{
+"id": 437,
+"label": "CONTROLBAR:ConstructGLAVehicleFake",
+"ru": "Подделка"
+},
+{
+"id": 438,
+"label": "CONTROLBAR:ConstructGLAVehicleGunBuggy",
+"ru": "Пулемётный багги"
+},
+{
+"id": 439,
+"label": "CONTROLBAR:ConstructGLAVehicleHeavyToxinTruck",
+"ru": "Травильщик"
+},
+{
+"id": 440,
+"label": "CONTROLBAR:ConstructGLAVehicleLunaLauncher",
+"ru": "Луна"
+},
+{
+"id": 441,
+"label": "CONTROLBAR:ConstructGLAVehicleMLRS",
+"ru": "БМ-21 «Град»"
+},
+{
+"id": 442,
+"label": "CONTROLBAR:ConstructGLAVehicleMortar",
+"ru": "Миномётный багги"
+},
+{
+"id": 443,
+"label": "CONTROLBAR:ConstructGLAVehicleNukeBombTruck",
+"ru": "Ифрит"
+},
+{
+"id": 444,
+"label": "CONTROLBAR:ConstructGLAVehicleQuadCannon",
+"ru": "Квад"
+},
+{
+"id": 445,
+"label": "CONTROLBAR:ConstructGLAVehicleQuadTank",
+"ru": "Квад-танк"
+},
+{
+"id": 446,
+"label": "CONTROLBAR:ConstructGLAVehicleRadarVan",
+"ru": "Радарный фургон"
+},
+{
+"id": 447,
+"label": "CONTROLBAR:ConstructGLAVehicleRatel",
+"ru": "Подрывной Ратэль"
+},
+{
+"id": 448,
+"label": "CONTROLBAR:ConstructGLAVehicleRatelII",
+"ru": "Панический Ратэль II"
+},
+{
+"id": 449,
+"label": "CONTROLBAR:ConstructGLAVehicleRocketBuggy",
+"ru": "Ракетный багги"
+},
+{
+"id": 450,
+"label": "CONTROLBAR:ConstructGLAVehicleRocketTruck",
+"ru": "Ракетный Квад"
+},
+{
+"id": 451,
+"label": "CONTROLBAR:ConstructGLAVehicleS60",
+"ru": "ЗАК С-60"
+},
+{
+"id": 452,
+"label": "CONTROLBAR:ConstructGLAVehicleScudLauncher",
+"ru": "Мобильный «СКАД»"
+},
+{
+"id": 453,
+"label": "CONTROLBAR:ConstructGLAVehicleStashTruck",
+"ru": "Мобильный склад"
+},
+{
+"id": 454,
+"label": "CONTROLBAR:ConstructGLAVehicleTechnical",
+"ru": "Техничка"
+},
+{
+"id": 455,
+"label": "CONTROLBAR:ConstructGLAVehicleToxinTruck",
+"ru": "Токсо-Трактор"
+},
+{
+"id": 456,
+"label": "CONTROLBAR:ConstructGLAVehicleTransportTruck",
+"ru": "Транспортный грузовик"
+},
+{
+"id": 457,
+"label": "CONTROLBAR:ConstructGLAWingedMissile",
+"ru": "Дельфин"
+},
+{
+"id": 458,
+"label": "CONTROLBAR:ConstructGLAWorker",
+"ru": "Рабочий"
+},
+{
+"id": 459,
+"label": "CONTROLBAR:ConstructNeutralInfantryAgent",
+"ru": "Агент"
+},
+{
+"id": 460,
+"label": "CONTROLBAR:ConstructNeutralVehicleMilitiaTank",
+"ru": "Танк ополчения"
+},
+{
+"id": 461,
+"label": "CONTROLBAR:ConstructPoisonerTrap",
+"ru": "Токсиновая мина [одноразовая]"
+},
+{
+"id": 462,
+"label": "CONTROLBAR:ConstructUSALeech",
+"ru": "Развед-бот «Пиявка»"
+},
+{
+"id": 463,
+"label": "CONTROLBAR:ConstructUSAMechFafnir",
+"ru": "Серафим"
+},
+{
+"id": 464,
+"label": "CONTROLBAR:ConstructUSAVehicleWidow",
+"ru": "Вдова"
+},
+{
+"id": 465,
+"label": "CONTROLBAR:Contaminate",
+"ru": "Разлить лужу"
+},
+{
+"id": 466,
+"label": "CONTROLBAR:ContaminateWithAcids",
+"ru": "Кислотное загрязнение"
+},
+{
+"id": 467,
+"label": "CONTROLBAR:ContaminateWithToxins",
+"ru": "Токсическое загрязнение"
+},
+{
+"id": 468,
+"label": "CONTROLBAR:CropDusterAmbush",
+"ru": "Засада распылителей"
+},
+{
+"id": 469,
+"label": "CONTROLBAR:CyborgCommandoSecondaryMode",
+"ru": "Дальний бой"
+},
+{
+"id": 470,
+"label": "CONTROLBAR:Cybr_ToolTipScienceDroneParadrop",
+"ru": "Высаживает элитных киборгов с\nплазменными бластерами в указанном месте.\n\n+ Эффективны против наземных целей\n- Не могут атаковать авиацию\n\n[1]   3 Киборга\n[2]   5 Киборгов\n[3]   7 Киборгов\n\n[ EXECUTING KILL ORDER. ]\n\n| ОТКАТ: 5 мин |"
+},
+{
+"id": 471,
+"label": "CONTROLBAR:Cybr_ToolTipScienceUpload",
+"ru": "Загружает данные о боевом опыте в выбранных роботов, повышая их квалификацию на + 1 уровень\n \n*в том числе работает на союзных роботах\n\n*киборги — не роботы)"
+},
+{
+"id": 472,
+"label": "CONTROLBAR:Cybr_TooltipUSAUpgradeBunkerBusters",
+"ru": "Бомбы Пегаса становятся способными поражать гарнизоны бункеров и зданий."
+},
+{
+"id": 473,
+"label": "CONTROLBAR:Cybr_TooltipUSAUpgradeFlashBangGrenades",
+"ru": "Светошумовые гранаты позволяют наносить\nпротивопехотный урон по площади и\nуничтожать пехоту внутри зданий.\n\n[ ИХ ПОЛУЧАТ: ]\n- Пулемётный киборг\n- Бот «Гончая»"
+},
+{
+"id": 474,
+"label": "CONTROLBAR:Cybr_TooltipUSAUpgradeLaserMissiles",
+"ru": "Пегас получит самонаводящиеся бомбы."
+},
+{
+"id": 475,
+"label": "CONTROLBAR:Cybr_TooltipUSAUpgradeTOW",
+"ru": "Бот «Страж» получает усиленные ракеты ТОУ,\nэффективные против техники. \n\nОни не могут быть запущены\nпо авиации или пехоте.\n\n[ Используйте группы стражей против техники,\nраспределяя залпы ракет так, чтобы экономно,\nно за один залп убивать по 1 юниту (~4 ракеты) ]"
+},
+{
+"id": 476,
+"label": "CONTROLBAR:DefilerFireAcid",
+"ru": "Кислотное облако [40 сек]"
+},
+{
+"id": 477,
+"label": "CONTROLBAR:DefilerFireSilicon",
+"ru": "Пыльное облако [20 сек]"
+},
+{
+"id": 478,
+"label": "CONTROLBAR:DefilerFireToxin",
+"ru": "Токсиновое облако [1 мин]"
+},
+{
+"id": 479,
+"label": "CONTROLBAR:Demo_ConstructGLADemoTrap",
+"ru": "Усиленная мина-бочка"
+},
+{
+"id": 480,
+"label": "CONTROLBAR:Demo_ToolTipGLABuildRebel",
+"ru": "Усиленный воин для борьбы с пехотой.\nЗахватывает здания.\n\nУничтожает пехоту внутри гражданских зданий. "
+},
+{
+"id": 481,
+"label": "CONTROLBAR:Demo_ToolTipGLABuildRebelBiker",
+"ru": "Воин на мотоцикле для борьбы с пехотой.\nЗахватывает здания.\n\n[ Хорош для быстрого захвата гражданских\nэкономических построек и заездов под\nРесурсные Центры ГЛА для истребления рабочих ]"
+},
+{
+"id": 482,
+"label": "CONTROLBAR:Demo_ToolTipGLABuildRPGTrooper",
+"ru": "Воин с противотанковым гранатомётом.\nМожет установить взрывчатку на технику и здания.\n \n + Эффективен против техники и зданий\n\n - Бессилен против пехоты\n - Не атакует авиацию"
+},
+{
+"id": 483,
+"label": "CONTROLBAR:Demo_ToolTipGLABuildRPGTrooperBiker",
+"ru": "Воин с противотанковыми ракетницами на мотоцикле.\nМожет установить взрывчатку на технику и здания.\n \n + Эффективен против техники и зданий\n\n - Бессилен против пехоты\n - Не атакует авиацию\n\n\n[ Ракетницы долго перезаряжаются — \nиспользуйте по 2 мотоцикла на цель\nдля её моментального уничтожения.\n|\nОтлично подходит для борьбы\nс Хаммерами, Техничками и ботами Кибера ]"
+},
+{
+"id": 484,
+"label": "CONTROLBAR:Demo_ToolTipGLAUpgradeAPBullets",
+"ru": "Внедрить бронебойные патроны.\n\n[ +25% урона получат: ]\n- Квад\n- Техничка"
+},
+{
+"id": 485,
+"label": "CONTROLBAR:Demoralize",
+"ru": "Устрашение [60 сек]"
+},
+{
+"id": 486,
+"label": "CONTROLBAR:DeployATMines",
+"ru": "Сброс мин"
+},
+{
+"id": 487,
+"label": "CONTROLBAR:DeployCore",
+"ru": "Развернуть [7 сек]"
+},
+{
+"id": 488,
+"label": "CONTROLBAR:DeployCoreAtPos",
+"ru": "Развернуть у позиции"
+},
+{
+"id": 489,
+"label": "CONTROLBAR:Desintegrate",
+"ru": "Запустить дезинтегратор"
+},
+{
+"id": 490,
+"label": "CONTROLBAR:Detonate",
+"ru": "ВЗОРВАТЬ"
+},
+{
+"id": 491,
+"label": "CONTROLBAR:DetonateBombTruck",
+"ru": "ВЗОРВАТЬСЯ"
+},
+{
+"id": 492,
+"label": "CONTROLBAR:DetonateCharges",
+"ru": "ВЗОРВАТЬ ЗАРЯД"
+},
+{
+"id": 493,
+"label": "CONTROLBAR:DetonateChargesSW",
+"ru": "ЭМИ-детонация жучков"
+},
+{
+"id": 494,
+"label": "CONTROLBAR:DetonateFakeBuilding",
+"ru": "Взорвать здание"
+},
+{
+"id": 495,
+"label": "CONTROLBAR:DetonateNuke",
+"ru": "КАБУМ"
+},
+{
+"id": 496,
+"label": "CONTROLBAR:Dig",
+"ru": "Бурить"
+},
+{
+"id": 497,
+"label": "CONTROLBAR:DisableBuildingHack",
+"ru": "Отключение здания"
+},
+{
+"id": 498,
+"label": "CONTROLBAR:DisableVehicleHack",
+"ru": "Взлом техники [15 сек]"
+},
+{
+"id": 499,
+"label": "CONTROLBAR:DisarmMinesAtPosition",
+"ru": "Обезвредить мины"
+},
+{
+"id": 500,
+"label": "CONTROLBAR:Disassemble",
+"ru": "Продать"
+},
+{
+"id": 501,
+"label": "CONTROLBAR:DisguiseAsVehicle",
+"ru": "Замаскироваться"
+},
+{
+"id": 502,
+"label": "CONTROLBAR:DontActivateShield",
+"ru": "Только ручной"
+},
+{
+"id": 503,
+"label": "CONTROLBAR:DozerDrop",
+"ru": "Десант бульдозеров"
+},
+{
+"id": 504,
+"label": "CONTROLBAR:DroneInvisibility",
+"ru": "Невидимость"
+},
+{
+"id": 505,
+"label": "CONTROLBAR:DroneParadrop",
+"ru": "Сброс элитных киборгов"
+},
+{
+"id": 506,
+"label": "CONTROLBAR:DropClusterBomb",
+"ru": "Сбросить бомбу"
+},
+{
+"id": 507,
+"label": "CONTROLBAR:DropFuelBomb",
+"ru": "Сбросить бензин"
+},
+{
+"id": 508,
+"label": "CONTROLBAR:ECMBomb",
+"ru": "Mагнитная ЕЦМ-бомба [30 сек]"
+},
+{
+"id": 509,
+"label": "CONTROLBAR:ECMField",
+"ru": "Магнитное ЕЦМ-поле [30 сек]"
+},
+{
+"id": 510,
+"label": "CONTROLBAR:ECMShell",
+"ru": "Отключающие ЕЦМ-снаряды"
+},
+{
+"id": 511,
+"label": "CONTROLBAR:EiraBeamMode",
+"ru": "Пулемёт"
+},
+{
+"id": 512,
+"label": "CONTROLBAR:EiraMissileMode",
+"ru": "Снаряд"
+},
+{
+"id": 513,
+"label": "CONTROLBAR:Eject",
+"ru": "Катапультироваться"
+},
+{
+"id": 514,
+"label": "CONTROLBAR:ElectricGrenadeMode",
+"ru": "Гранаты"
+},
+{
+"id": 515,
+"label": "CONTROLBAR:EmergencyRepair",
+"ru": "Срочный ремонт"
+},
+{
+"id": 516,
+"label": "CONTROLBAR:EMPMissileStrike",
+"ru": "Запустить ракеты с ЭМИ-зарядом."
+},
+{
+"id": 517,
+"label": "CONTROLBAR:EMPPulse",
+"ru": "ЭМИ-Бомба [30 сек]"
+},
+{
+"id": 518,
+"label": "CONTROLBAR:Evacuate",
+"ru": "Всем выйти"
+},
+{
+"id": 519,
+"label": "CONTROLBAR:ExecuteRailedTransport",
+"ru": "Транспорт"
+},
+{
+"id": 520,
+"label": "CONTROLBAR:ExplosiveShell",
+"ru": "Разрывные снаряды"
+},
+{
+"id": 521,
+"label": "CONTROLBAR:ExplosiveWarhead",
+"ru": "Боеголовка со взрывчаткой"
+},
+{
+"id": 522,
+"label": "CONTROLBAR:FieldTacticsJamPing",
+"ru": "ЕЦМ-поле [20 сек]"
+},
+{
+"id": 523,
+"label": "CONTROLBAR:FieldTacticsSpyPing",
+"ru": "Техно-Шпион"
+},
+{
+"id": 524,
+"label": "CONTROLBAR:FireAtPos",
+"ru": "Огонь по области"
+},
+{
+"id": 525,
+"label": "CONTROLBAR:FireAtWill",
+"ru": "Разрешить огонь"
+},
+{
+"id": 526,
+"label": "CONTROLBAR:FireAtWillDescription",
+"ru": "Нормальный режим"
+},
+{
+"id": 527,
+"label": "CONTROLBAR:fireatwilldescriptionnoinf",
+"ru": "Стрелять по врагам, но игнорируя пехоту."
+},
+{
+"id": 528,
+"label": "CONTROLBAR:fireatwillnoinf",
+"ru": "Игнорировать пехоту"
+},
+{
+"id": 529,
+"label": "CONTROLBAR:FireBaseExit",
+"ru": "Покинуть здание"
+},
+{
+"id": 530,
+"label": "CONTROLBAR:FireGLAScorpionRocket",
+"ru": "Запуск ракет"
+},
+{
+"id": 531,
+"label": "CONTROLBAR:FireGLASpies",
+"ru": "Шпионы"
+},
+{
+"id": 532,
+"label": "CONTROLBAR:FireMissileStrike",
+"ru": "СКАД-Удар"
+},
+{
+"id": 533,
+"label": "CONTROLBAR:FirePanicAttack",
+"ru": "Паника"
+},
+{
+"id": 534,
+"label": "CONTROLBAR:FireRocketPods",
+"ru": "Залп неуправляемых ракет"
+},
+{
+"id": 535,
+"label": "CONTROLBAR:FireShaft",
+"ru": "Огненный шторм"
+},
+{
+"id": 536,
+"label": "CONTROLBAR:FireWall",
+"ru": "Стена"
+},
+{
+"id": 537,
+"label": "CONTROLBAR:Flam_ToolTipChinaBuildHelix",
+"ru": "Тяжёлый транспортный боевой вертолёт.\nОчень универсален.\n|\nВооружён малым пулемётом.\n\n[ Может разливать бензин ]\n\nМожет перевозить технику.\n|\nИмеет 6 мест под экипаж\n- он не может стрелять изнутри.\n\n\n[ МОДУЛИ ]\n - Башня Пропаганды\n - Мини-радар\n|\n - Зенитная Вихревая пушка, поджигающая бензин\n - ЕЦМ-глушитель"
+},
+{
+"id": 538,
+"label": "CONTROLBAR:FlameShell",
+"ru": "Зажигательные снаряды"
+},
+{
+"id": 539,
+"label": "CONTROLBAR:FlashBangGrenadeMode",
+"ru": "Светошумовые гранаты"
+},
+{
+"id": 540,
+"label": "CONTROLBAR:Frenzy",
+"ru": "ЯРОСТЬ"
+},
+{
+"id": 541,
+"label": "CONTROLBAR:GasGrenades",
+"ru": "Газовая боеголовка"
+},
+{
+"id": 542,
+"label": "CONTROLBAR:GattlingShell",
+"ru": "Гаттлинг-снаряды"
+},
+{
+"id": 543,
+"label": "CONTROLBAR:GeneralsExp",
+"ru": "Опыт Генерала"
+},
+{
+"id": 544,
+"label": "CONTROLBAR:GeneralsExpDescription",
+"ru": "Этот показатель показывает насколько близко вы приблизились к следующему званию"
+},
+{
+"id": 545,
+"label": "CONTROLBAR:GeneralsExperienceMenu",
+"ru": "Повышения"
+},
+{
+"id": 546,
+"label": "CONTROLBAR:GeneralsExperienceMenuDescription",
+"ru": "Магазин для траты очков от Ранга для покупки\nГенеральских Способностей.\n\nОпыт для Ранга начисляется за уничтожение\nврага и захват зданий.\n\nСразу тратить очки на способности не обязательно,\nчасто будет умнее сохранить их для Ранга повыше."
+},
+{
+"id": 547,
+"label": "CONTROLBAR:GeneralsPromotion",
+"ru": "Более высокий ранг"
+},
+{
+"id": 548,
+"label": "CONTROLBAR:GLAArmorVests",
+"ru": "Бронекостюмы"
+},
+{
+"id": 549,
+"label": "CONTROLBAR:GLADeployFrequencyTower",
+"ru": "Частотная башня"
+},
+{
+"id": 550,
+"label": "CONTROLBAR:GLADeployObstacle",
+"ru": "Противотанковые ежи [3 мин]"
+},
+{
+"id": 551,
+"label": "CONTROLBAR:GLADeployRadars",
+"ru": "Радар"
+},
+{
+"id": 552,
+"label": "CONTROLBAR:GLADeployStinger",
+"ru": "Разворачивание площадки стингеров"
+},
+{
+"id": 553,
+"label": "CONTROLBAR:GLADirtyBomb",
+"ru": "Грязная бомба"
+},
+{
+"id": 554,
+"label": "CONTROLBAR:GLADisableBuilding",
+"ru": "Сбой энергии"
+},
+{
+"id": 555,
+"label": "CONTROLBAR:GLAInfantryAlshain",
+"ru": "Альшаин"
+},
+{
+"id": 556,
+"label": "CONTROLBAR:GLAJamm",
+"ru": "Глушащее поле [60 сек]"
+},
+{
+"id": 557,
+"label": "CONTROLBAR:GLAJammerMissiles",
+"ru": "Ракеты с глушением"
+},
+{
+"id": 558,
+"label": "CONTROLBAR:GLAJammerStation",
+"ru": "Станция глушения"
+},
+{
+"id": 559,
+"label": "CONTROLBAR:GLALandMineGroup",
+"ru": "Большое минное поле"
+},
+{
+"id": 560,
+"label": "CONTROLBAR:GLAMobAmbush",
+"ru": "Засада ополченцев"
+},
+{
+"id": 561,
+"label": "CONTROLBAR:GLAScorpionSmoke",
+"ru": "Короткая дымовая завеса [5 сек]"
+},
+{
+"id": 562,
+"label": "CONTROLBAR:GLAVehicleRigLauncher",
+"ru": "Бурометатель"
+},
+{
+"id": 563,
+"label": "CONTROLBAR:GLAVehicleToxowagon",
+"ru": "Токсовагон"
+},
+{
+"id": 564,
+"label": "CONTROLBAR:GPSScrambler",
+"ru": "GPS-Шифратор "
+},
+{
+"id": 565,
+"label": "CONTROLBAR:GuanYuShellStorm",
+"ru": "Шквал снарядов"
+},
+{
+"id": 566,
+"label": "CONTROLBAR:Guard",
+"ru": "Охранять"
+},
+{
+"id": 567,
+"label": "CONTROLBAR:GuardFlyingUnitsOnly",
+"ru": "Приоритет на воздух"
+},
+{
+"id": 568,
+"label": "CONTROLBAR:GuardWithoutPursuit",
+"ru": "Охранять без преследования"
+},
+{
+"id": 569,
+"label": "CONTROLBAR:GunMode",
+"ru": "Стрельба"
+},
+{
+"id": 570,
+"label": "CONTROLBAR:GunnerPosition",
+"ru": "Полевое укрепление"
+},
+{
+"id": 571,
+"label": "CONTROLBAR:HatfMissileShortcut",
+"ru": "Ракета Хатф-III"
+},
+{
+"id": 572,
+"label": "CONTROLBAR:HazaelPiercingShot",
+"ru": "Прострел"
+},
+{
+"id": 573,
+"label": "CONTROLBAR:HazardTeamParadrop",
+"ru": "Технический десант"
+},
+{
+"id": 574,
+"label": "CONTROLBAR:Hijack",
+"ru": "Угон"
+},
+{
+"id": 575,
+"label": "CONTROLBAR:HijackerAmbush",
+"ru": "Засада угонщиков"
+},
+{
+"id": 576,
+"label": "CONTROLBAR:HoldFire",
+"ru": "Запретить огонь"
+},
+{
+"id": 577,
+"label": "CONTROLBAR:HoldFireDescription",
+"ru": "Может пригодиться, чтобы скрытно провести юнит.\nУ дальнобойных — чтобы не стрелял из тумана войны"
+},
+{
+"id": 578,
+"label": "CONTROLBAR:ICBMShortcut",
+"ru": "Баллистическая ракета"
+},
+{
+"id": 579,
+"label": "CONTROLBAR:IdleWorker",
+"ru": "Свободный рабочий"
+},
+{
+"id": 580,
+"label": "CONTROLBAR:IdleWorkerDescription",
+"ru": "Переключает на следующего свободного рабочего"
+},
+{
+"id": 581,
+"label": "CONTROLBAR:Illusion",
+"ru": "Сброс иллюзий [30 сек]"
+},
+{
+"id": 582,
+"label": "CONTROLBAR:Immolator",
+"ru": "Сжигатель"
+},
+{
+"id": 583,
+"label": "CONTROLBAR:Infa_ConstructChinaBunker",
+"ru": "Улучшенный бункер"
+},
+{
+"id": 584,
+"label": "CONTROLBAR:Infa_ConstructChinaInfantryBlackLotus",
+"ru": "Супер-Лотос"
+},
+{
+"id": 585,
+"label": "CONTROLBAR:Infa_ConstructChinaInfantryHacker",
+"ru": "Супер-Хакер"
+},
+{
+"id": 586,
+"label": "CONTROLBAR:Infa_ConstructChinaVehicleListeningOutpost",
+"ru": "Пост прослушивания"
+},
+{
+"id": 587,
+"label": "CONTROLBAR:Infa_ConstructChinaVehicleTroopCrawler",
+"ru": "БТР с пушкой"
+},
+{
+"id": 588,
+"label": "CONTROLBAR:Infa_ConstructChinaVehicleTroopCrawlerECM",
+"ru": "БТР с ЕЦМ-глушителем"
+},
+{
+"id": 589,
+"label": "CONTROLBAR:Infa_ConstructChinaVehicleTroopCrawlerG",
+"ru": "БТР с пулемётом"
+},
+{
+"id": 590,
+"label": "CONTROLBAR:Infa_ConstructChinaVehicleTroopCrawlerGrenade",
+"ru": "БТР с гранатомётом"
+},
+{
+"id": 591,
+"label": "CONTROLBAR:Infa_TooltipBreakthroughTeamParaDrop",
+"ru": "Десантирует штурмовую группу тяжёлой пехоты.\n[ Десантниками можно управлять при полёте ]\n \n[1]\n- 4 Танковых Охотника\n- 3 Красные Стрелы\n- 2 Оператора ПТРК\n- 1 Офицер Пропаганды\n \n[2]\n- 8 Танковых Охотников\n- 6 Красных стрел\n- 4 Оператора ПТРК\n- 2 Офицера Пропаганды\n\n| ОТКАТ: 4 мин 30 сек |"
+},
+{
+"id": 592,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildAPC",
+"ru": "Быстрый бронированный транспорт. \n Вмещает 8 пехотинцев, но не может атаковать. \n Строится с 4-мя ракетчиками и 4-мя красногвардейцами."
+},
+{
+"id": 593,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildBunker",
+"ru": "Крепкая оборонительная позиция\nдля размещения 6 пехотинцев.\n\n[ Фишка: если пехота зайдет с Бонусом Орды,\nто бонус внутри объекта сохранится,\nдаже если в нём будет менее 5 солдат ]"
+},
+{
+"id": 594,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildHacker",
+"ru": "[ Вторичная экономика ]\n\nДобывает деньги в Интернете.\n[ Может отключать технику и здания ]\n|\nБыстрее получает повышения (= зарабатывает\nбольше), если работает в Интернет-Центре.\n"
+},
+{
+"id": 595,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildHarbin",
+"ru": "Штурмовой пехотный вертолёт с бункером.\n\nВмещает 4х пехотинцев для стрельбы изнутри.\nВооружён малым пулемётом.\n\n + Эффективен против всего (зависит от экипажа)"
+},
+{
+"id": 596,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildJetAPC",
+"ru": "Невероятно быстрый транспортный БТР\nс возможностью езды по воде.\n\nИмеет 8 мест под экипаж\n- он не может стрелять изнутри."
+},
+{
+"id": 597,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildListeningOutpost",
+"ru": "Передвижной радар. Невидим, если не движется.\n[ Обнаруживает всё, кроме мин ]\n\nВмещает 4 пехотинца для стрельбы изнутри."
+},
+{
+"id": 598,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildTroopCrawler",
+"ru": "Противотанковый вариант штурмового БТР.\nВмещает 2 пехотинца для стрельбы изнутри.\n\n + Эффективен против техники и зданий\n\n - Бессилен против пехоты\n - Не атакует авиацию"
+},
+{
+"id": 599,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildTroopCrawlerECM",
+"ru": "ЕЦМ-вариант штурмового БТР.\nВмещает 4 пехотинца для стрельбы изнутри.\n\nОтклоняет вражеские ракеты в стороны и\nотключает беспилотную технику вокруг себя.\n|\nОдновременно с этим отключает\nназемную технику лучами.\n"
+},
+{
+"id": 600,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildTroopCrawlerG",
+"ru": "Зенитный вариант штурмового БТР.\nВмещает 2 пехотинца для стрельбы изнутри.\n\n + Эффективен против авиации, \nпехоты и лёгкой техники\n\n - Бессилен против танков"
+},
+{
+"id": 601,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildTroopCrawlerGrenade",
+"ru": "Артиллерийский вариант штурмового БТР.\nВмещает 4 пехотинца для стрельбы изнутри.\n\nУничтожает пехоту внутри зданий\nМожет стрелять за препятствиями\n\n\n + Эффективен против наземных целей\n - Не может задеть авиацию\n\n[ Крайне грозное оружие при игре от дистанции.\n|\nИногда лучше не прокачивать броню, чтобы\nне снижать их скорость отступления ]\n"
+},
+{
+"id": 602,
+"label": "CONTROLBAR:Infa_ToolTipChinaBuildTroopCrawlerProp",
+"ru": "Боевой БТР поддержки.\nВмещает 4 пехотинца для стрельбы изнутри.\n\nСоздаёт область Эффекта Пропаганды для юнитов:\n +25% урона\n + излечение"
+}
+]

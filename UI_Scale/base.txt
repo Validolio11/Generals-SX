@@ -1,0 +1,59 @@
+; Contra_S: original definitions of the rank chevrons and pips (scale 1), taken by
+; Contra_S\Tools\build_ui_scale.py from Data\INI\MappedImages\TextureSize_512\SCGameUserInterface512.INI in !ContraXBeta2_INI.big.
+; The launcher multiplies TextureWidth, TextureHeight and Coords by height/1080. Do not edit by hand.
+
+MappedImage SCVETER1
+  Texture = SCGameUserInterface512_001.tga
+  TextureWidth = 512
+  TextureHeight = 512
+  Coords = Left:497 Top:46 Right:502 Bottom:51
+  Status = NONE
+End
+
+MappedImage SCVETER2
+  Texture = SCGameUserInterface512_001.tga
+  TextureWidth = 512
+  TextureHeight = 512
+  Coords = Left:497 Top:36 Right:502 Bottom:44
+  Status = NONE
+End
+
+MappedImage SCVETER3
+  Texture = SCGameUserInterface512_001.tga
+  TextureWidth = 512
+  TextureHeight = 512
+  Coords = Left:496 Top:102 Right:506 Bottom:113
+  Status = NONE
+End
+
+MappedImage SCPAmmoFull
+  Texture = SCGameUserInterface512_001.tga
+  TextureWidth = 512
+  TextureHeight = 512
+  Coords = Left:504 Top:35 Right:509 Bottom:45
+  Status = NONE
+End
+
+MappedImage SCPAmmoEmpty
+  Texture = SCGameUserInterface512_001.tga
+  TextureWidth = 512
+  TextureHeight = 512
+  Coords = Left:504 Top:23 Right:509 Bottom:33
+  Status = NONE
+End
+
+MappedImage SCPPipFull
+  Texture = SCGameUserInterface512_001.tga
+  TextureWidth = 512
+  TextureHeight = 512
+  Coords = Left:504 Top:9 Right:509 Bottom:21
+  Status = NONE
+End
+
+MappedImage SCPPipEmpty
+  Texture = SCGameUserInterface512_001.tga
+  TextureWidth = 512
+  TextureHeight = 512
+  Coords = Left:497 Top:9 Right:502 Bottom:21
+  Status = NONE
+End

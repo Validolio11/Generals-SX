@@ -1,0 +1,30 @@
+# Compiled engine & launcher binaries (distributed via GitHub Releases)
+SuperHackers/generalszh.exe
+SuperHackers/generalszh.pdb
+Launcher/Generals SX.exe
+
+# Local launcher & runtime state
+Launcher/launcher.ini
+Launcher/options_swapped.flag
+status.txt
+check_files.txt
+dx11pipelines.cache
+dx11shaders.cache
+restore_report.txt
+restore_source.patch
+DX11.on
+DX11.off
+LogicParallel.on
+LogicParallel.off
+
+# Logs, caches, backups and profiler output
+*.log
+*.tmp
+*.new
+*.pyc
+__pycache__/
+Profiler/
+Backup/
+CrashLogs/
+UI_Scale/current/
+DXVK/

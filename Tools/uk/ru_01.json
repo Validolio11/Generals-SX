@@ -1,0 +1,1112 @@
+[
+{
+"id": 603,
+"label": "CONTROLBAR:Infa_ToolTipChinaScienceHazardTeamParadrop",
+"ru": "Десантирует группу технических специалистов.\n[ Десантниками можно управлять при полёте ]\n\n[1]\n- 5 Солдат EЦM-глушения\n- 2 Хакера\n- 2 Полевых Инженера\n- 1 Офицер Пропаганды\n\n[2]\n- 10 солдат EЦM-глушения\n- 4 Хакера\n- 4 Полевых Инженера\n- 2 Офицера Пропаганды\n\n| ОТКАТ: 4 мин 30 сек |"
+},
+{
+"id": 604,
+"label": "CONTROLBAR:Infa_ToolTipChinaScienceInfantryParadrop",
+"ru": "Сброс десанта с самолёта в указанное место. \n[ Десантниками можно управлять при полёте ]\n \nУровень 1:\n- 4 Пулемётчика\n- 4 Танковых Охотника\n \nУровень 2:\n- 4 Пулемётчика\n- 5 Танковых Охотника\n- 4 Гренадёра\n \nУровень 3:\n- 4 Пулемётчика\n- 4 Оператора ПТРК\n- 4 Гренадёра\n- 4 Красные Стрелы"
+},
+{
+"id": 605,
+"label": "CONTROLBAR:Infa_ToolTipChinaScienceSpecOpsTeamParadrop",
+"ru": "Десантирует группу противопехотных стрелков.\n[ Десантниками можно управлять при полёте ]\n \n[1]\n- 4 Пулемётчика\n- 3 Гренадёра\n- 2 Снайпера\n- 1 Офицер Пропаганды\n \n[2]\n- 8 Пулемётчиков\n- 6 Гренадёров\n- 4 Снайпера\n- 2 Офицера Пропаганды\n\n| ОТКАТ: 4 мин 30 сек |"
+},
+{
+"id": 606,
+"label": "CONTROLBAR:Infa_ToolTipChinaUpgradeRedGuardCaptureBuilding",
+"ru": "Пулемётчики смогут захватывать здания"
+},
+{
+"id": 607,
+"label": "CONTROLBAR:Infa_TooltipParaDrop",
+"ru": "Сбросывает пехоту с самолёта в указаное место.\n[ Десантниками можно управлять при полёте ]\n\n| ОТКАТ: 4 мин |"
+},
+{
+"id": 608,
+"label": "CONTROLBAR:InitiateBattlePlanBombardment",
+"ru": "|| Бомбардировка ||"
+},
+{
+"id": 609,
+"label": "CONTROLBAR:InitiateBattlePlanHoldTheLine",
+"ru": "|| Держать позиции ||"
+},
+{
+"id": 610,
+"label": "CONTROLBAR:InitiateBattlePlanSearchAndDestroy",
+"ru": "|| Найти и уничтожить ||"
+},
+{
+"id": 611,
+"label": "CONTROLBAR:InitiateHavenConstruct",
+"ru": "Щит [10 сек]"
+},
+{
+"id": 612,
+"label": "CONTROLBAR:InternetHack",
+"ru": "Интернет-взлом"
+},
+{
+"id": 613,
+"label": "CONTROLBAR:JammerSwitchToDisabler",
+"ru": "Отключение"
+},
+{
+"id": 614,
+"label": "CONTROLBAR:JammerSwitchToJammer",
+"ru": "Глушение приказов"
+},
+{
+"id": 615,
+"label": "CONTROLBAR:JKAmbush",
+"ru": "Засада"
+},
+{
+"id": 616,
+"label": "CONTROLBAR:JKGPSScrambler",
+"ru": "GPS-Шифратор"
+},
+{
+"id": 617,
+"label": "CONTROLBAR:JKSalvageDrop",
+"ru": "Металлолом"
+},
+{
+"id": 618,
+"label": "CONTROLBAR:JKSmokeScreen",
+"ru": "Большая дымовая завеса [10 сек]"
+},
+{
+"id": 619,
+"label": "CONTROLBAR:KamikazePlane",
+"ru": "Самолёт-камикадзе"
+},
+{
+"id": 620,
+"label": "CONTROLBAR:KillRadars",
+"ru": "Антирадарная ракета"
+},
+{
+"id": 621,
+"label": "CONTROLBAR:KnifeAttack",
+"ru": "Нож"
+},
+{
+"id": 622,
+"label": "CONTROLBAR:LaserMissileAttack",
+"ru": "Лазерный захват"
+},
+{
+"id": 623,
+"label": "CONTROLBAR:LaserRifle",
+"ru": "Лазерная винтовка"
+},
+{
+"id": 624,
+"label": "CONTROLBAR:LaserSatelliteGrid",
+"ru": "Боевые лазерные спутники [2 мин 30 сек]"
+},
+{
+"id": 625,
+"label": "CONTROLBAR:LaserStrike",
+"ru": "Прожигающий луч"
+},
+{
+"id": 626,
+"label": "CONTROLBAR:LaunchDrone",
+"ru": "Развед-дрон"
+},
+{
+"id": 627,
+"label": "CONTROLBAR:Lazr_ConstructAmericaPatriotBattery",
+"ru": "Лазерная турель"
+},
+{
+"id": 628,
+"label": "CONTROLBAR:Lazr_ConstructAmericaTankCrusader",
+"ru": "Лазерный Крестоносец"
+},
+{
+"id": 629,
+"label": "CONTROLBAR:Lazr_ConstructAmericaVehicleBREM",
+"ru": "БРЭМ"
+},
+{
+"id": 630,
+"label": "CONTROLBAR:Lazr_ConstructAmericaVehiclePenetrator",
+"ru": "Орудие «Омега»"
+},
+{
+"id": 631,
+"label": "CONTROLBAR:Lazr_ToolTipUSABuildAvenger",
+"ru": "Мобильное лазерное ПВО.\n - Атакует только авиацию"
+},
+{
+"id": 632,
+"label": "CONTROLBAR:Lazr_ToolTipUSABuildBREM",
+"ru": "[ Автоматически чинит технику поблизости ]\n\nБронированная ремонтно-эвакуационная машина.\nОчищает территорию от загрязнений.\n\nОбнаруживает и детонирует мины.\n|\nБезопасно обезвреживает бомбы Джармена\nи Бартона, кроме отключающих жучков."
+},
+{
+"id": 633,
+"label": "CONTROLBAR:Lazr_ToolTipUSABuildCrusader",
+"ru": "Крепкий и мощный лазерный ОБТ.\n\n + Эффективен против техники и зданий\n\n - Бессилен против пехоты\n - Не атакует авиацию"
+},
+{
+"id": 634,
+"label": "CONTROLBAR:Lazr_ToolTipUSABuildPatriotBattery",
+"ru": "Защитная система с лазерной пушкой.\n \n + Эффективна против техники и авиации\n - Не атакует пехоту\n\n Энергии потребляет: 3"
+},
+{
+"id": 635,
+"label": "CONTROLBAR:Lazr_ToolTipUSABuildPenetrator",
+"ru": "[ Супер-Юнит ]\n\nМобильная дальнобойная призматическая пушка.\n\nОстаток потока света может передаться в рядом\nстоящую цель, если первая была уничтожена.\n\n+ Эффективна против наземных целей\n+ Давит мелкую технику и Супер-Солдат\n\n- Не атакует авиацию\n\n[ Не подъезжайте близко к противнику\nи безопасно играйте от дистанции ]\n"
+},
+{
+"id": 636,
+"label": "CONTROLBAR:Lazr_ToolTipUSABuildPowerPlant",
+"ru": "Реактор холодного синтеза для выработки энергии.\n \n Энергии вырабатывает: 10"
+},
+{
+"id": 637,
+"label": "CONTROLBAR:LeechStealMoney",
+"ru": "Высосать деньги"
+},
+{
+"id": 638,
+"label": "CONTROLBAR:Libra",
+"ru": "Либра"
+},
+{
+"id": 639,
+"label": "CONTROLBAR:LifetimeIndicatorDescription1",
+"ru": "Таймер автономной работы юнита до его отключения\n[ Полная батарея: 60 сек ]"
+},
+{
+"id": 640,
+"label": "CONTROLBAR:LifetimeIndicatorDescription3",
+"ru": "Таймер автономной работы юнита до его отключения\n[ Полная батарея: 3 мин ]"
+},
+{
+"id": 641,
+"label": "CONTROLBAR:LifetimeIndicatorTitle",
+"ru": "Срок работы"
+},
+{
+"id": 642,
+"label": "CONTROLBAR:LightningStormStrike",
+"ru": "Грозовой Шторм"
+},
+{
+"id": 643,
+"label": "CONTROLBAR:MakeStealth",
+"ru": "Временная невидимость"
+},
+{
+"id": 644,
+"label": "CONTROLBAR:ManualControl",
+"ru": "Не взрывать автоматически"
+},
+{
+"id": 645,
+"label": "CONTROLBAR:MARPRepair",
+"ru": "Ремонт"
+},
+{
+"id": 646,
+"label": "CONTROLBAR:MARPTomahawkStrikeLaunch",
+"ru": "Запуск Томагавков"
+},
+{
+"id": 647,
+"label": "CONTROLBAR:MARPTomahawkStrikeLaunchNoHotkey",
+"ru": "Ракетный удар «Томагавк»"
+},
+{
+"id": 648,
+"label": "CONTROLBAR:MinigunnerLongRange",
+"ru": "Навесной залп"
+},
+{
+"id": 649,
+"label": "CONTROLBAR:Money",
+"ru": "Деньги"
+},
+{
+"id": 650,
+"label": "CONTROLBAR:MoneyDescription",
+"ru": "Сумма денег, которые есть у вас"
+},
+{
+"id": 651,
+"label": "CONTROLBAR:MoneyTransferDrop",
+"ru": "Поделиться деньгами"
+},
+{
+"id": 652,
+"label": "CONTROLBAR:MosquitoSwarm",
+"ru": "Рой москитов"
+},
+{
+"id": 653,
+"label": "CONTROLBAR:MTHELSwitchToAircrafts",
+"ru": "Переключиться на огонь по авиации"
+},
+{
+"id": 654,
+"label": "CONTROLBAR:MTHELSwitchToMissiles",
+"ru": "Переключиться на огонь по ракетам"
+},
+{
+"id": 655,
+"label": "CONTROLBAR:nanoswarm",
+"ru": "Нано-рой"
+},
+{
+"id": 656,
+"label": "CONTROLBAR:NavalStrike",
+"ru": "Артобстрел с моря"
+},
+{
+"id": 657,
+"label": "CONTROLBAR:NavigatingMissile",
+"ru": "Разведывательная ракета"
+},
+{
+"id": 658,
+"label": "CONTROLBAR:NeutronBomb",
+"ru": "Нейтронная бомба"
+},
+{
+"id": 659,
+"label": "CONTROLBAR:NeutronMissileSmall",
+"ru": "НАЧАТЬ ОБСТРЕЛ"
+},
+{
+"id": 660,
+"label": "CONTROLBAR:NeutronWarhead",
+"ru": "Нейтронные снаряды"
+},
+{
+"id": 661,
+"label": "CONTROLBAR:NoHotKeyArtilleryBarrage",
+"ru": "Поддержка артиллерии"
+},
+{
+"id": 662,
+"label": "CONTROLBAR:NoHotKeySpySatellite",
+"ru": "Спутниковая разведка [20 сек]"
+},
+{
+"id": 663,
+"label": "CONTROLBAR:NPD",
+"ru": "Ядерное усиление"
+},
+{
+"id": 664,
+"label": "CONTROLBAR:NuclearStorm",
+"ru": "НАЧАТЬ КОНЕЦ СВЕТА"
+},
+{
+"id": 665,
+"label": "CONTROLBAR:Nuke_ConstructChinaPowerPlant",
+"ru": "Улучшенная АЭС"
+},
+{
+"id": 666,
+"label": "CONTROLBAR:Nuke_ToolTipChinaBuildHelix",
+"ru": "Тяжёлый транспортный боевой вертолёт.\nОчень универсален.\n|\nВооружён малым пулемётом.\n\nМожет перевозить технику.\n|\nИмеет 6 мест под экипаж\n- он не может стрелять изнутри.\n\n\n[ МОДУЛИ ]\n - Башня Пропаганды\n - Мини-радар\n - Зенитный Гатлинг-пулемёт\n|\n - Броня + Бомбы\n - Ядерная ракетница"
+},
+{
+"id": 667,
+"label": "CONTROLBAR:Nuke_ToolTipChinaBuildPowerPlant",
+"ru": "Мощная атомная электростанция.\n\nМожет быть перегружена и производить\nна 50% больше энергии, саморазрушаясь.\n \n Энергии вырабатывает: 18"
+},
+{
+"id": 668,
+"label": "CONTROLBAR:ObsPlayerLabel",
+"ru": "%ls (Команда %ls)"
+},
+{
+"id": 669,
+"label": "CONTROLBAR:OCLTimerDesc",
+"ru": "Таймер: %d:%d"
+},
+{
+"id": 670,
+"label": "CONTROLBAR:OCLTimerDescWithPadding",
+"ru": "Таймер: %d:0%d"
+},
+{
+"id": 671,
+"label": "CONTROLBAR:OmegaSwitchToBeam",
+"ru": "Луч"
+},
+{
+"id": 672,
+"label": "CONTROLBAR:OmegaSwitchToBolt",
+"ru": "Залп"
+},
+{
+"id": 673,
+"label": "CONTROLBAR:Options",
+"ru": "Игровое меню"
+},
+{
+"id": 674,
+"label": "CONTROLBAR:OptionsDescription",
+"ru": "Открыть игровое меню (ESC)"
+},
+{
+"id": 675,
+"label": "CONTROLBAR:OrRequirement",
+"ru": "или"
+},
+{
+"id": 676,
+"label": "CONTROLBAR:Outburst",
+"ru": "Ненависть. [60 сек]"
+},
+{
+"id": 677,
+"label": "CONTROLBAR:Overcharge",
+"ru": "Перегрузка (вкл/выкл)"
+},
+{
+"id": 678,
+"label": "CONTROLBAR:PackIntoCore",
+"ru": "Свернуть [7 сек]"
+},
+{
+"id": 679,
+"label": "CONTROLBAR:PanicDecoy",
+"ru": "Короткая паника [5 сек]"
+},
+{
+"id": 680,
+"label": "CONTROLBAR:Paradrop",
+"ru": "Десант"
+},
+{
+"id": 681,
+"label": "CONTROLBAR:Parasite",
+"ru": "Паразит-глушитель [20 сек]"
+},
+{
+"id": 682,
+"label": "CONTROLBAR:PaveLowReinforcement",
+"ru": "Сброс «Пэйв Лоу»"
+},
+{
+"id": 683,
+"label": "CONTROLBAR:PilotTraining",
+"ru": "Улучшенный ИИ систем пилотирования"
+},
+{
+"id": 684,
+"label": "CONTROLBAR:Pollution",
+"ru": "Сброс токсинов"
+},
+{
+"id": 685,
+"label": "CONTROLBAR:Power",
+"ru": "Электроэнергия"
+},
+{
+"id": 686,
+"label": "CONTROLBAR:PowerDescription",
+"ru": "Текущая выработка электроэнергии: %d \n Требуется электроэнергии: %d"
+},
+{
+"id": 687,
+"label": "CONTROLBAR:PumaReinforcement",
+"ru": "Сброс «Пум»"
+},
+{
+"id": 688,
+"label": "CONTROLBAR:QuadCannonAAMine",
+"ru": "ПВО-мина"
+},
+{
+"id": 689,
+"label": "CONTROLBAR:RadarVanScan",
+"ru": "Радарное сканирование"
+},
+{
+"id": 690,
+"label": "CONTROLBAR:RangerVoltRifle",
+"ru": "Молнии"
+},
+{
+"id": 691,
+"label": "CONTROLBAR:RebelGrenadeMode",
+"ru": "Граната"
+},
+{
+"id": 692,
+"label": "CONTROLBAR:RebelMachineGun",
+"ru": "Автомат"
+},
+{
+"id": 693,
+"label": "CONTROLBAR:RebelMolotovMode",
+"ru": "Молотов"
+},
+{
+"id": 694,
+"label": "CONTROLBAR:Recycling",
+"ru": "Переработка"
+},
+{
+"id": 695,
+"label": "CONTROLBAR:RemoteDemoCharge",
+"ru": "Управляемый заряд"
+},
+{
+"id": 696,
+"label": "CONTROLBAR:RemoteVehicleDisabler",
+"ru": "Отключающий жучок"
+},
+{
+"id": 697,
+"label": "CONTROLBAR:Requirements",
+"ru": "Необходимо: %s"
+},
+{
+"id": 698,
+"label": "CONTROLBAR:SaboAmbush",
+"ru": "Засада саботёров"
+},
+{
+"id": 699,
+"label": "CONTROLBAR:SabotageBuilding",
+"ru": "Войти и украсть деньги"
+},
+{
+"id": 700,
+"label": "CONTROLBAR:SalvageDrop",
+"ru": "Сброс металлолома"
+},
+{
+"id": 701,
+"label": "CONTROLBAR:SatelliteMW",
+"ru": "Микроволновый луч [60 сек]"
+},
+{
+"id": 702,
+"label": "CONTROLBAR:SatelliteTD",
+"ru": "Спутник-Целеуказатель [30 сек]"
+},
+{
+"id": 703,
+"label": "CONTROLBAR:SaturnOvercharge",
+"ru": "Перегрузка"
+},
+{
+"id": 704,
+"label": "CONTROLBAR:SealDrop",
+"ru": "Доставка морпехов"
+},
+{
+"id": 705,
+"label": "CONTROLBAR:SelectAircraftCarriersFromShortcut",
+"ru": "Выбрать авианосец"
+},
+{
+"id": 706,
+"label": "CONTROLBAR:SelectAngelsClassRobots",
+"ru": "«Ангелы»"
+},
+{
+"id": 707,
+"label": "CONTROLBAR:SelectAngelsOrSpidersInfo",
+"ru": "Выбор класса роботов 3го Ранга"
+},
+{
+"id": 708,
+"label": "CONTROLBAR:SelectConventionalTech",
+"ru": "Традиционный технологический путь"
+},
+{
+"id": 709,
+"label": "CONTROLBAR:SelectFuturisticTech",
+"ru": "Футуристический технологический путь"
+},
+{
+"id": 710,
+"label": "CONTROLBAR:SelectSpecialPowers",
+"ru": "Генеральские Способности &`"
+},
+{
+"id": 711,
+"label": "CONTROLBAR:SelectSpidersClassRobots",
+"ru": "\"Пауки\""
+},
+{
+"id": 712,
+"label": "CONTROLBAR:Selfdestruct",
+"ru": "САМОУНИЧТОЖЕНИЕ"
+},
+{
+"id": 713,
+"label": "CONTROLBAR:SetRallyPoint",
+"ru": "Точка сбора"
+},
+{
+"id": 714,
+"label": "CONTROLBAR:ShockwaveBomb",
+"ru": "Фугасная бомба"
+},
+{
+"id": 715,
+"label": "CONTROLBAR:ShowRadius",
+"ru": "Показать дальность ведения огня."
+},
+{
+"id": 716,
+"label": "CONTROLBAR:ShredderSwarm",
+"ru": "Сброс Шредер-дронов [30 сек]"
+},
+{
+"id": 717,
+"label": "CONTROLBAR:Slth_ConstructGLAInfantryRebel",
+"ru": "Воин Джихада"
+},
+{
+"id": 718,
+"label": "CONTROLBAR:Slth_ToolTipGLABuildRadarVan",
+"ru": "Передвижной радар.Может быть замаскирован.\n[ Обнаруживает всё, кроме мин ]"
+},
+{
+"id": 719,
+"label": "CONTROLBAR:Slth_ToolTipGLAUpgradeAPBullets",
+"ru": "Внедрить бронебойные патроны.\n\n[ +25% урона получат: ]\n- Квад\n- ЗАК С-60\n|\n- Пулемётный багги\n- Воин Джихада"
+},
+{
+"id": 720,
+"label": "CONTROLBAR:SneakAttack",
+"ru": "Скрытая атака"
+},
+{
+"id": 721,
+"label": "CONTROLBAR:SniperAmbush",
+"ru": "Засада снайперов"
+},
+{
+"id": 722,
+"label": "CONTROLBAR:SniperAttack",
+"ru": "Убить водителя"
+},
+{
+"id": 723,
+"label": "CONTROLBAR:SniperAttack2",
+"ru": "Сбой энергии [30 сек]"
+},
+{
+"id": 724,
+"label": "CONTROLBAR:SpecOpsTeamParadrop",
+"ru": "Противопехтный десант"
+},
+{
+"id": 725,
+"label": "CONTROLBAR:SpectreGunship",
+"ru": "Штурмовик Спектр"
+},
+{
+"id": 726,
+"label": "CONTROLBAR:SpyDrone",
+"ru": "Шпионский дрон"
+},
+{
+"id": 727,
+"label": "CONTROLBAR:StealCashHack",
+"ru": "Воровать деньги [1000$ в 10 сек]"
+},
+{
+"id": 728,
+"label": "CONTROLBAR:StingerDrop",
+"ru": "Сброс ПВО-дронов"
+},
+{
+"id": 729,
+"label": "CONTROLBAR:Stop",
+"ru": "СТОП"
+},
+{
+"id": 730,
+"label": "CONTROLBAR:StructureExit",
+"ru": "Выйти из здания"
+},
+{
+"id": 731,
+"label": "CONTROLBAR:SuicideAttack",
+"ru": "Самоубийство"
+},
+{
+"id": 732,
+"label": "CONTROLBAR:SuicideMode",
+"ru": "Камикадзе"
+},
+{
+"id": 733,
+"label": "CONTROLBAR:SuperPowerPlant",
+"ru": "Токамак"
+},
+{
+"id": 734,
+"label": "CONTROLBAR:SupW_ConstructAmericaCryoDefenseTurret",
+"ru": "Криогенное ПВО"
+},
+{
+"id": 735,
+"label": "CONTROLBAR:SupW_ConstructAmericaCycloneBattery",
+"ru": "Циклон"
+},
+{
+"id": 736,
+"label": "CONTROLBAR:SupW_ConstructAmericaPatriotBattery",
+"ru": "Усиленный комплекс «Патриот»"
+},
+{
+"id": 737,
+"label": "CONTROLBAR:SupW_ConstructAmericaSonicDefenseTurret",
+"ru": "Звуковая турель"
+},
+{
+"id": 738,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildAIDE",
+"ru": "Полу-стационарная противопехотная оборона.\nИмеет иммунитет к токсинам и радиации.\n\n[ После улучшения получает светошумовые ракеты ]\n\n + Эффективна против пехоты\n\n - Бессильна против танков\n - Не атакует авиацию\n\n Энергии потребляет: 1\n[ *только когда развёрнута ]\n"
+},
+{
+"id": 739,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildAvenger",
+"ru": "Мобильное лазерное ПВО.\n\nПодсвечивает наземные цели:\n - цель получает на 30% урона больше\n \n - Атакует только авиацию"
+},
+{
+"id": 740,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildCryoDefenseTurret",
+"ru": "Полу-стационарное криогенное ПВО.\nИмеет иммунитет к токсинам и радиации.\n\n - Атакует только авиацию\n\n Энергии потребляет: 2\n[ *только когда развёрнуто ]\n"
+},
+{
+"id": 741,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildCycloneBattery",
+"ru": "Мощнейшая стационарная оборона ближнего боя.\nСтреляет многоблочными ракетами с разделением.\n \n+ Эффективен против техники и авиации\n- Не атакует пехоту\n\n Энергии потребляет: 4"
+},
+{
+"id": 742,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildMissileAvenger",
+"ru": "Мобильное ракетное ПВО.\n - Атакует только авиацию\n\nПодсвечивает наземные цели:\n - цель получает на 30% урона больше"
+},
+{
+"id": 743,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildParticleCannon",
+"ru": "[ Супер-Оружие ]\n\nЗапускает в космос управляемый луч частиц,\nотражающийся от спутника в любую точку карты.\n\n[ Управляя лучом, нажмите дважды\nв момент стрельбы, чтобы луч ускорился ]\n\n| ОТКАТ: 3 мин |\n\n Энергии потребляет: 4"
+},
+{
+"id": 744,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildPatriotBattery",
+"ru": "Полу-стационарная усиленная ракетная защита.\nИмеет иммунитет к токсинам и радиации. \n \n + Эффективна против техники и авиации\n - Не атакует пехоту\n\n Энергии потребляет: 2\n[ *только когда развёрнут ]\n"
+},
+{
+"id": 745,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildPowerPlant",
+"ru": "Питает электричеством американские базы. \n \n Энергии вырабатывает: 10"
+},
+{
+"id": 746,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildSonicDefenseTurret",
+"ru": "Полу-стационарная противотанковая оборона.\nИмеет иммунитет к токсинам и радиации. \n\nСтреляет медленными, но\nпронзающими звуковыми волнами.\n\n\nВолны безопасны для вас и союзников.\n[ *старайтесь стрелять на опережение через ctrl ]\n\n + Эффективна против групп танков\n - Не атакует авиацию и пехоту\n\n Энергии потребляет: 2\n[ *только когда развёрнута ]\n"
+},
+{
+"id": 747,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildTowerPlant",
+"ru": "Небольшая и хрупкая электростанция.\n\n Энергии вырабатывает: 6"
+},
+{
+"id": 748,
+"label": "CONTROLBAR:SupW_ToolTipUSABuildWuldor",
+"ru": "Мобильное криогенное ПВО.\n - Атакует только авиацию\n\n Энергии потребляет: 1"
+},
+{
+"id": 749,
+"label": "CONTROLBAR:SwitchCommandSet",
+"ru": "Ещё &]"
+},
+{
+"id": 750,
+"label": "CONTROLBAR:SwitchCommandSet2",
+"ru": "Назад &["
+},
+{
+"id": 751,
+"label": "CONTROLBAR:Tank_ConstructChinaTankGattling",
+"ru": "Гаусс-танк"
+},
+{
+"id": 752,
+"label": "CONTROLBAR:Tank_ToolTipChinaBuildHacker",
+"ru": "[ Вторичная экономика ]\n\nДобывает деньги в Интернете.\n|\nБыстрее получает повышения (= зарабатывает\nбольше), если работает в Интернет-Центре.\n"
+},
+{
+"id": 753,
+"label": "CONTROLBAR:Tank_ToolTipChinaBuildHelix",
+"ru": "Тяжёлый транспортный боевой вертолёт.\nОчень универсален.\n|\nВооружён малым пулемётом.\n\nМожет перевозить технику.\n|\nИмеет 6 мест под экипаж\n- он не может стрелять изнутри.\n\n\n[ МОДУЛИ ]\n - Башня Пропаганды\n - Мини-радар\n|\n - Зенитная Гаусс-пушка\n - ЕЦМ-глушитель"
+},
+{
+"id": 754,
+"label": "CONTROLBAR:TankParadrop",
+"ru": "Доставка танков"
+},
+{
+"id": 755,
+"label": "CONTROLBAR:TBMShell",
+"ru": "Термобарические снаряды"
+},
+{
+"id": 756,
+"label": "CONTROLBAR:Teleport",
+"ru": "Телепорт"
+},
+{
+"id": 757,
+"label": "CONTROLBAR:TempDescription",
+"ru": "Ознакомьтесь пожалуйста с моим описанием в файле CommandButton.ini! Спасибо"
+},
+{
+"id": 758,
+"label": "CONTROLBAR:ThermiteShell",
+"ru": "Термитные снаряды"
+},
+{
+"id": 759,
+"label": "CONTROLBAR:TimedAcidCharge",
+"ru": "Кислотный заряд [15 сек]"
+},
+{
+"id": 760,
+"label": "CONTROLBAR:TimedCryoCharge",
+"ru": "Крио-заряд с таймером [10 сек]"
+},
+{
+"id": 761,
+"label": "CONTROLBAR:TimedDemoCharge",
+"ru": "Заряд с таймером [20 сек]"
+},
+{
+"id": 762,
+"label": "CONTROLBAR:TimedDemoChargeJarmen",
+"ru": "Заряд с таймером [15 сек]"
+},
+{
+"id": 763,
+"label": "CONTROLBAR:TimedDemoChargeTanya",
+"ru": "Заряд с таймером [3 сек]"
+},
+{
+"id": 764,
+"label": "CONTROLBAR:TimedEMPCharge",
+"ru": "ЭМИ-бомба с таймером [10 сек]"
+},
+{
+"id": 765,
+"label": "CONTROLBAR:TimedFlameCharge",
+"ru": "Зажигательный заряд"
+},
+{
+"id": 766,
+"label": "CONTROLBAR:TimedNeutronCharge",
+"ru": "Нейтронный заряд"
+},
+{
+"id": 767,
+"label": "CONTROLBAR:TimedNuclearCharge",
+"ru": "Ядерный заряд"
+},
+{
+"id": 768,
+"label": "CONTROLBAR:TimedToxinCharge",
+"ru": "Ядовитый заряд"
+},
+{
+"id": 769,
+"label": "CONTROLBAR:TNTAttack",
+"ru": "Установить взрывчатку [10 сек]"
+},
+{
+"id": 770,
+"label": "CONTROLBAR:TomahawkCleanup",
+"ru": "Очищающие ракеты"
+},
+{
+"id": 771,
+"label": "CONTROLBAR:TomahawkEMP",
+"ru": "ЭМИ-ракеты [7 сек]"
+},
+{
+"id": 772,
+"label": "CONTROLBAR:TomahawkExplosive",
+"ru": "Фугасные ракеты"
+},
+{
+"id": 773,
+"label": "CONTROLBAR:TooltipA10Strike",
+"ru": "Урон идентичен классическому артудару.\nНЕ поражает авиацию.\n\n[1] Один А-10 «Thunderbolt»:\nНе в состоянии уничтожить здания, только юниты.\nМожно ударить по Рабочим ГЛА и грузовикам Китая.\n\n\n[2 ] Два А-10 «Thunderbolt»:\nСносят даже крепкие здания.\nОставляют Супер-Оружию половину прочности.\n\n\n[3] Три А-10 «Thunderbolt»:\nПодходят для уничтожения нескольких зданий.\nПочти сносят Супер-Оружие или половину Штаба.\n\n| ОТКАТ: 5 мин |"
+},
+{
+"id": 774,
+"label": "CONTROLBAR:TooltipAcidCarpetBomb",
+"ru": "Сбросывает партию кислотных бомб\nс бомбардировщика в указанную область.\n\nИмеет большую область поражения, но не сможет\nуничтожить крепкие здания вроде Завода, если\nне куплено улучшение «Воспламенение кислот»\n\n[ Такие повышения вылетают с того места, где в\nданный момент находится ваш Командный Грузовик ]\n\n| ОТКАТ: 7 мин |"
+},
+{
+"id": 775,
+"label": "CONTROLBAR:tooltipacidcarpetbomb",
+"ru": "Сбросить партию бочек с кислотой\nс бомбардировщика в указанную область.\n|\n*Практически не наносят урона от взрыва\n\n[ Такие повышения вылетают с того места, где в\nданный момент находится ваш Командный Грузовик ]\n\n| ОТКАТ: 7 мин |"
+},
+{
+"id": 776,
+"label": "CONTROLBAR:TooltipActivateShield",
+"ru": "Щит автоматически включится\nпри появлении вражеского снаряда.\n\n| Время работы щита: 20 сек |\n\n| ОТКАТ: 1 мин |"
+},
+{
+"id": 777,
+"label": "CONTROLBAR:TooltipActivateShieldManual",
+"ru": "| Время работы: 20 сек |\n\n| ОТКАТ: 1 мин |"
+},
+{
+"id": 778,
+"label": "CONTROLBAR:TooltipAdvancedAI",
+"ru": "Все боты строятся уже ветеранами.\n\n +10% скорострельности\n +10% урона\n +10% брони"
+},
+{
+"id": 779,
+"label": "CONTROLBAR:ToolTipAirFUpgradeComancheStealth",
+"ru": "Некоторая авиация приобретёт\nрадиопрозрачное покрытие.\n\n[ Невидимость получат: ]\n - RAH-66 «Команч»\n - F-22A «Королевский Раптор»\n|\n - C-27 «Спартанец»\n - Авиаудар Бартона"
+},
+{
+"id": 780,
+"label": "CONTROLBAR:ToolTipAmericaAmericaStealthField",
+"ru": "Становится невидимым если не стреляет."
+},
+{
+"id": 781,
+"label": "CONTROLBAR:ToolTipAmericaBuildCarrierDrone",
+"ru": "Разместить ракетный дрон в данной позиции, приказав ему охранять зону. Дрон охраняет зону до тех пор, пока его не уничтожат и не может быть передислоцирован в другое место."
+},
+{
+"id": 782,
+"label": "CONTROLBAR:ToolTipAmericaBuildDroneCarrier",
+"ru": "Дальнобойная противотанковая артиллерия.\n\nВыпускает рой ракетных дронов,\nкоторые кружат над целью и атакуют её.\n \n+ Эффективен против техники и зданий\n\n- Бессилен против пехоты\n- Не атакует авиацию\n"
+},
+{
+"id": 783,
+"label": "CONTROLBAR:ToolTipAmericaBuildLeoMech",
+"ru": "[ МЕГА-ОРУЖИЕ ]\n\nГигантский боевой робот судного дня.\n\nПреодолевает воду, ходя по дну.\nДавит даже Супер-Юниты.\n\nОбнаруживает невидимые юниты\nи здания в небольшом радиусе.\n\nОбладает...шокирующей прочностью.\nВооружён лучевой пушкой и прочим оружием.\n\n\n+ Эффективен против баланса игры\n\n[ Не забудьте улучшить броню\nи сделать Дрона-механика\nдля самой честной игры! ]\n\n| СТРОИТСЯ 15 МИНУТ |\n"
+},
+{
+"id": 784,
+"label": "CONTROLBAR:ToolTipAmericaBuildPaveLow",
+"ru": "Артиллерийский тяжёлый вертолёт.\nСтреляет медленно летящими фугасными ракетами.\n\n\n[ Чтобы стрелять на дальние дистанции, \nтребуется аккуратно подвести вертолёт на\nминимальную дистанцию выстрела, чтобы он сам\nзапустил ракеты в цель (кнопка S поможет с этим)\n|\nЕсли же отдать приказ об атаке сразу, вертолёт\nразгонится и подлетит слишком близко к цели ]\n\n\n+ Эффективен против зданий и пехоты\n\n- Бессилен против танков \n- Не может задеть авиацию\n"
+},
+{
+"id": 785,
+"label": "CONTROLBAR:ToolTipAmericaBuildStrykerEMP",
+"ru": "Дальнобойный ЭМИ-отключатель.\nОтключает технику и здания, но не наносит урона.\n\n\n[ Количество Гидр одновременно для\nпостоянного поддержания отключения: ]\n|\nЮниты: 1\nОверлорды: 2\nСупер-Юниты: 2-5\n|\nЗдания и оборона: 2\nСупер-Оружие: 4\n|\nПроизводственные здания и\nКомандный Центр имеют иммунитет\n\n\n Энергии потребляет: 1"
+},
+{
+"id": 786,
+"label": "CONTROLBAR:ToolTipAmericaBuildStrykerEng",
+"ru": "Инженерная машина. \nОчищает территорию от загрязнений.\n\nОбнаруживает и детонирует мины.\n|\nБезопасно обезвреживает бомбы Джармена\nи Бартона, кроме отключающих жучков."
+},
+{
+"id": 787,
+"label": "CONTROLBAR:ToolTipAmericaBuildTomahawkStorm",
+"ru": "[ Супер-Оружие ]\n\nЗапускает ракеты «Томагавк» в любую точку карты.\nНЕ поражают авиацию.\n\n| ОТКАТ: 3 мин |\n \n Энергии потребляет: 1"
+},
+{
+"id": 788,
+"label": "CONTROLBAR:ToolTipAmericaDefenseEmitter",
+"ru": "Ракеты станут эффективными против пехоты."
+},
+{
+"id": 789,
+"label": "CONTROLBAR:ToolTipAmericaICBMLauncher",
+"ru": "[ Супер-Оружие ]\n\nЗапускает в любую точку карты мощную\nМежконтинентальную Баллистическую Ракету.\n\n| ОТКАТ: 6 мин |\n\nЭнергии потребляет: 10"
+},
+{
+"id": 790,
+"label": "CONTROLBAR:ToolTipAmericaInfantryAndroid",
+"ru": "Полностью автономный робот. Может карабкаться по скалам. Силен против пехоты и авиации. Имеет иммунитет к ядам, радиации и снайперскому огню."
+},
+{
+"id": 791,
+"label": "CONTROLBAR:ToolTipAmericaInitiateHavenConstruct",
+"ru": "Включает временный непроницаемый для снарядов\nкупол для быстрого и лёгкого ремонта Омеги.\n\n[ Она не сможет ехать и стрелять,\nпока действует энергощит ]\n\n| ОТКАТ: 40 сек |"
+},
+{
+"id": 792,
+"label": "CONTROLBAR:ToolTipAmericaJetDropPlane",
+"ru": "Самолёт для выброски пехотного десанта.\nСбрасывает 3 Рейнджера и 3 Ракетчика.\n\n[ Перезаряжается 50 сек на Аэродроме ]\n"
+},
+{
+"id": 793,
+"label": "CONTROLBAR:ToolTipAmericaJetLaserPlane",
+"ru": "Кружащий над областью самолёт поддержки.\n\nС повышенной эффективностью перехватывает\nракеты от вражеских юнитов (как MTHEL)\n"
+},
+{
+"id": 794,
+"label": "CONTROLBAR:ToolTipAmericaJetSuicideDrone",
+"ru": "ПВО Дрон-самоубийца.\nАтакует только авиацию, врезаясь в неё."
+},
+{
+"id": 795,
+"label": "CONTROLBAR:TooltipAmericaLaserWavelengthIntensifier",
+"ru": "Все лазерные юниты (*кроме Омеги)\nбудут выпускаться уже с +10% урона.\n\nТакже юниты смогут получить от Станции\nфинальный фиолетовый лазер на +30% урона"
+},
+{
+"id": 796,
+"label": "CONTROLBAR:ToolTipAmericaNavigatingMissile",
+"ru": "Запускает небольшую радио-ракету\nна огромные дистанции.\n\nРакета показывает местность\nвокруг себя, пока летит.\n\n[ НЕ обнаруживает невидимок ]"
+},
+{
+"id": 797,
+"label": "CONTROLBAR:ToolTipAmericaScienceBomberTraining",
+"ru": "Вся бомбардировочная авиация (*кроме Виверны)\nбудет выпускаться уже ВЕТЕРАНАМИ:\n\n - MH-53 «Пэйв Лоу»\n - F-16XL «Сокол»\n|\n - B-4 «Химера»\n - Аврора Альфа\n\n +10% брони\n +10% урона\n +10% скорострельности"
+},
+{
+"id": 798,
+"label": "CONTROLBAR:ToolTipAmericaScienceFighterTraining",
+"ru": "Вся истребительная авиация\nбудет выпускаться уже ВЕТЕРАНАМИ:\n\n- RAH-66 «Команч»\n- F-18 «Шершень»\n|\n- F-35 «Молния»\n- F-22A «Королевский Раптор»\n\n +10% брони\n +10% урона\n +10% скорострельности"
+},
+{
+"id": 799,
+"label": "CONTROLBAR:ToolTipAmericaScienceHelicopterTraining",
+"ru": "Вёртолёты «Команч» и «Пэйв Лоу»\nбудут выпускаться уже ВЕТЕРАНАМИ:\n\n +10% брони\n +10% урона\n +10% скорострельности"
+},
+{
+"id": 800,
+"label": "CONTROLBAR:ToolTipAmericaSpiderWeb",
+"ru": "Дальнобойная защитная база, выпускающая\nпауков и стреляющая ракетами.\n\nОбладает высокой прочностью\nи может работать без энергии.\n\nЭнергии потребляет: 3"
+},
+{
+"id": 801,
+"label": "CONTROLBAR:ToolTipAmericaUpgradeLeech",
+"ru": "Позволит ботам \"Пиявка\" воровать деньги из вражеских Ресурсных Центров.\n Количество Пиявок одновременно складывается."
+},
+{
+"id": 802,
+"label": "CONTROLBAR:ToolTipAmericaVehicleAMOS",
+"ru": "Самоходный артиллерийский миномёт. \n\n + Эффективен против наземных целей\n - Не может задеть авиацию"
+},
+{
+"id": 803,
+"label": "CONTROLBAR:ToolTipAmericaVehicleArtillery",
+"ru": "Артиллерия, стреляющая плазменными\nзалпами по прямой наводке.\n\n + Эффективна против наземных целей\n - Не атакует авиацию"
+},
+{
+"id": 804,
+"label": "CONTROLBAR:ToolTipAmericaVehicleBossSLID",
+"ru": "Противоракетная машина поддержки.\n\nПодсвечивает наземные цели:\n - цель получает на 30% урона больше"
+},
+{
+"id": 805,
+"label": "CONTROLBAR:ToolTipAmericaVehicleMARP",
+"ru": "[ Супер-Юнит ]\n\nМобильная Атакующая Ремонтная Платформа\n\nНевероятно бронирован — запас\nпрочности на 2 ядерных удара.\n|\nЗапускает по 6 ракет «Томагавк»\nв любую точку карты каждые 60 сек.\n|\nМожет быстро ремонтировать себя и союзников.\n\n\n + Эффективен против зданий и наземной техники\n + Умеет стрелять над зданиями\n + Давит мелкую технику и Супер-Солдат\n\n - Не может поразить авиацию даже Томагавками\n - Слаб против пехоты\n\n[ М.А.Р.П. используется скорее не как Супер-Юнит,\nа как Супер-Оружие, постоянно запуская\nТомагавки по базе противника ]\n"
+},
+{
+"id": 806,
+"label": "CONTROLBAR:ToolTipAmericaVehicleMLRS",
+"ru": "Дешёвая и дальнобойная, но слабая РСЗО.\n\nЗапускает в цель медленно летящие\nракеты с большим разбросом.\n\n+ Что-то может против зданий\n\n- Так себе против юнитов\n - Не может задеть авиацию"
+},
+{
+"id": 807,
+"label": "CONTROLBAR:ToolTipAmericaVehicleMTHEL",
+"ru": "Мощное лазерное ПВО и улучшенная\nпротиворакетная машина поддержки.\n\nС повышенной эффективностью\nперехватывает ракеты от вражеских юнитов.\n\n Энергии потребляет: 1"
+},
+{
+"id": 808,
+"label": "CONTROLBAR:ToolTipAmericaVehicleNemesis",
+"ru": "Тяжёлый штурмовик. Медлителен, но хорошо бронирован. Способен перевозить пехоту и технику. \n \n Эффективен против любых целей."
+},
+{
+"id": 809,
+"label": "CONTROLBAR:tooltipamericavehiclenemesis2",
+"ru": "Тяжелый боевой корабль. Медленный, но хорошо бронированный. Поставляется с 8 Сайлонами. Вооружен противопехотной и противовоздушной лазерной пушкой. \n\n  - Может транспортировать только Сайлонов. \n  -  Кибер-Командос не транспортируется."
+},
+{
+"id": 810,
+"label": "CONTROLBAR:tooltipamericavehiclephobos",
+"ru": "Медленная миномётная артиллерия.\nЛевитирует над водой.\n\n + Эффективен против наземных целей\n - Не может задеть авиацию"
+},
+{
+"id": 811,
+"label": "CONTROLBAR:ToolTipAmericaVehicleSaturn",
+"ru": "[ Супер-Юнит ]\n\nСверхтяжелейшая медленно шагающая\nгигантская боевая машина с крио-лазером.\n\nОчень быстро замораживает цели, \nдаже Супер-Юниты.\n\n + Эффективен против всего\n + Умеет стрелять над зданиями\n\n Энергии вырабатывает: 10"
+},
+{
+"id": 812,
+"label": "CONTROLBAR:ToolTipAmericaVehicleShield",
+"ru": "Мобильный генератор энергетического щита.\n\nНе пропускает внутрь вражеские\nСНАРЯДЫ и РАКЕТЫ.\n|\nНо при этом пропускает ваши в обратную сторону.\n\n\n| Время работы щита: 20 сек |\n\n| ОТКАТ: 1 мин |\n \n Лимит: 5 штук"
+},
+{
+"id": 813,
+"label": "CONTROLBAR:ToolTipAmericaVehicleSirius",
+"ru": "Тяжёлая дальнобойная артиллерия.\nВызывает точечные орбитальные лазерные удары.\n \n + Эффективен против наземных целей\n\n - Бессилен против мобильных целей\n - Не может задеть авиацию\n"
+},
+{
+"id": 814,
+"label": "CONTROLBAR:ToolTipAmericaVehicleSLID",
+"ru": "Машина целеуказания и увеличения дистанции атак.\n\nПодсвеченные лазером цели\nполучают на 30% урона больше.\n\nMH-53 «Пэйв Лоу» и F-16XL «Сокол» получают бонус\nдальности огня, находясь в зоне действия Глаза.\n"
+},
+{
+"id": 815,
+"label": "CONTROLBAR:ToolTipAmericaVehicleSpiderMine",
+"ru": "Установить невидимую прыгающую мины.\n\nАвтоматически набрасывается\nна наземные юниты, проходящие рядом."
+},
+{
+"id": 816,
+"label": "CONTROLBAR:ToolTipAngelsclass",
+"ru": "Подходят для сильных лобовых столкновений:\n\nЭто тяжёлые и мощные, но\nмедленные и дорогие боевые мехи.\n\n[ Класс роботов 3го Ранга нельзя сменить ]"
+},
+{
+"id": 817,
+"label": "CONTROLBAR:ToolTipAngelsOrSpidersInfo",
+"ru": "[ Нужен 3й Ранг ]\n\nУ вас есть возможность выбора одного из двух\nклассов роботов 3го Ранга в Стратегическом Центре."
+},
+{
+"id": 818,
+"label": "CONTROLBAR:TooltipAnnihilatorSwitchToBeam",
+"ru": "Основной режим стрельбы"
+},
+{
+"id": 819,
+"label": "CONTROLBAR:TooltipAnnihilatorSwitchToBolt",
+"ru": "Можно выстрелить в догонку убегающим юнитам"
+},
+{
+"id": 820,
+"label": "CONTROLBAR:ToolTipAttackArea",
+"ru": "Отдать приказ атаковать определенную зону."
+},
+{
+"id": 821,
+"label": "CONTROLBAR:ToolTipAttackMove",
+"ru": "Юнит будет идти в указанно место уничтожая\nвсе вражеские юниты и оборону на своём пути.\n|\nПолноценные здания врага остануться нетронуты."
+},
+{
+"id": 822,
+"label": "CONTROLBAR:TooltipBattleBusBigMine",
+"ru": "[ Не наносит урон вашим войскам и зданиям ]\n+ Эффективна против всех наземных целей"
+},
+{
+"id": 823,
+"label": "CONTROLBAR:TooltipBattlePlansBombardment",
+"ru": "Развернуть гаубицу на Стратегическом Центре.\n\n\n[ Общий бонус +15% урона получает: ]\n ВВС: авиация + пехота\n|\n Супер-Оружейник: наземные юниты\n Лазер: наземные юниты\n Кибер: наземные юниты\n\n[ *Не влияет на повышения и Супер-Оружие ]"
+},
+{
+"id": 824,
+"label": "CONTROLBAR:TooltipBattlePlansHoldTheLine",
+"ru": "Развернуть стены на +100% защиты \nдля Стратегического Центра.\n\n\n[ Общий бонус +15% брони получает: ]\n ВВС: авиация + пехота\n|\n Супер-Оружейник: наземные юниты\n Лазер: наземные юниты\n Кибер: наземные юниты"
+}
+]

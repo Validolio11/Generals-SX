@@ -1,0 +1,2227 @@
+[
+{
+"id": 2315,
+"label": "SCIENCE:SupWCarpetBomb2",
+"ru": "Ковровая бомбардировка [2]"
+},
+{
+"id": 2316,
+"label": "SCIENCE:SupWCarpetBomb3",
+"ru": "Ковровая бомбардировка [3]"
+},
+{
+"id": 2317,
+"label": "SCIENCE:TempDescription",
+"ru": "Пожалуйста, найдите время, чтобы заполнить мое описание расположенное в Science.ini! Большое спасибо"
+},
+{
+"id": 2318,
+"label": "SCIENCE:TempName",
+"ru": "Дайте название этой науке"
+},
+{
+"id": 2319,
+"label": "SCIENCE:TerrorCell1",
+"ru": "Засада подрывников [1]"
+},
+{
+"id": 2320,
+"label": "SCIENCE:TerrorCell2",
+"ru": "Засада подрывников [2]"
+},
+{
+"id": 2321,
+"label": "SCIENCE:TerrorCell3",
+"ru": "Засада подрывников [3]"
+},
+{
+"id": 2322,
+"label": "SCIENCE:ToxinPollution1",
+"ru": "Сброс токсинов [1]"
+},
+{
+"id": 2323,
+"label": "SCIENCE:ToxinPollution2",
+"ru": "Сброс токсинов [2]"
+},
+{
+"id": 2324,
+"label": "SCIENCE:ToxinPollution3",
+"ru": "Сброс токсинов [3]"
+},
+{
+"id": 2325,
+"label": "SCIENCE:Upload1",
+"ru": "Загрузка данных [1]"
+},
+{
+"id": 2326,
+"label": "SCIENCE:Upload2",
+"ru": "Загрузка данных [2]"
+},
+{
+"id": 2327,
+"label": "SCIENCE:Upload3",
+"ru": "Загрузка данных [3]"
+},
+{
+"id": 2328,
+"label": "SCIENCE:USAA10Strike1",
+"ru": "Авиаудар штурмовика А-10 «Thunderbolt» [1]"
+},
+{
+"id": 2329,
+"label": "SCIENCE:USAA10Strike2",
+"ru": "Авиаудар штурмовиков А-10 «Thunderbolt» [2]"
+},
+{
+"id": 2330,
+"label": "SCIENCE:USAA10Strike3",
+"ru": "Авиаудар штурмовиков А-10 «Thunderbolt» [3]"
+},
+{
+"id": 2331,
+"label": "SCIENCE:USALaserFence1",
+"ru": "Лазерная преграда [45 сек] [1]"
+},
+{
+"id": 2332,
+"label": "SCIENCE:USALaserFence2",
+"ru": "Лазерная преграда [45 сек] [2]"
+},
+{
+"id": 2333,
+"label": "SCIENCE:USALaserFence3",
+"ru": "Лазерная преграда [45 сек] [3]"
+},
+{
+"id": 2334,
+"label": "SCIENCE:USALaserStrike1",
+"ru": "Прожигающий луч [1]"
+},
+{
+"id": 2335,
+"label": "SCIENCE:USALaserStrike2",
+"ru": "Прожигающий луч [2]"
+},
+{
+"id": 2336,
+"label": "SCIENCE:USALaserStrike3",
+"ru": "Прожигающий луч [3]"
+},
+{
+"id": 2337,
+"label": "SCIENCE:USAShredderSwarm",
+"ru": "Сброс Шредер-дронов [30 сек] [1]"
+},
+{
+"id": 2338,
+"label": "SCIENCE:USAShredderSwarm2",
+"ru": "Сброс Шредер-дронов [30 сек] [2]"
+},
+{
+"id": 2339,
+"label": "SCIENCE:USAShredderSwarm3",
+"ru": "Сброс Шредер-дронов [30 сек] [3]"
+},
+{
+"id": 2340,
+"label": "GUI:3DSound",
+"ru": "Трехмерный звук"
+},
+{
+"id": 2341,
+"label": "GUI:Accept",
+"ru": "Принять"
+},
+{
+"id": 2342,
+"label": "GUI:Add",
+"ru": "Добавить"
+},
+{
+"id": 2343,
+"label": "GUI:AddBuddy",
+"ru": "Добавить товарища "
+},
+{
+"id": 2344,
+"label": "GUI:AdditionalLocalizationManagement",
+"ru": "Менеджер дополнительной локализации"
+},
+{
+"id": 2345,
+"label": "GUI:AdvanceDisplayOptions",
+"ru": "Экран"
+},
+{
+"id": 2346,
+"label": "GUI:AdvancedOptionsToggleOnOff",
+"ru": "Вкл/выкл."
+},
+{
+"id": 2347,
+"label": "GUI:Age",
+"ru": "Возраст"
+},
+{
+"id": 2348,
+"label": "GUI:AgeFailed",
+"ru": "Детям до 13 лет игра в Онлайн запрещена"
+},
+{
+"id": 2349,
+"label": "GUI:AgeFailedTitle",
+"ru": "Замечание Требования Определенного Возраста"
+},
+{
+"id": 2350,
+"label": "GUI:AIDifficulty",
+"ru": "Уровень Сложности"
+},
+{
+"id": 2351,
+"label": "GUI:AllowableMaps",
+"ru": "Доступные карты"
+},
+{
+"id": 2352,
+"label": "GUI:AllowObservers",
+"ru": "Разрешить Наблюдателей"
+},
+{
+"id": 2353,
+"label": "GUI:AllTimeDisconnects",
+"ru": "Разъединения За Все Время"
+},
+{
+"id": 2354,
+"label": "GUI:AllTimeLosses",
+"ru": "Поражения За Все Время"
+},
+{
+"id": 2355,
+"label": "GUI:AllTimePoints",
+"ru": "Ранговые Очки За Все Время"
+},
+{
+"id": 2356,
+"label": "GUI:AllTimeWins",
+"ru": "Победы За Все Время"
+},
+{
+"id": 2357,
+"label": "GUI:AlternateMouse",
+"ru": "Альт. настройка мыши"
+},
+{
+"id": 2358,
+"label": "GUI:AmericaAllies",
+"ru": "Союзник, США"
+},
+{
+"id": 2359,
+"label": "GUI:AmericaEnemies",
+"ru": "Противник, США"
+},
+{
+"id": 2360,
+"label": "GUI:AntiAliasing",
+"ru": "Сглаживание"
+},
+{
+"id": 2361,
+"label": "GUI:AntiAliasing0",
+"ru": "Выключено"
+},
+{
+"id": 2362,
+"label": "GUI:AntiAliasing1",
+"ru": "Низкий"
+},
+{
+"id": 2363,
+"label": "GUI:AntiAliasing2",
+"ru": "Высокий"
+},
+{
+"id": 2364,
+"label": "GUI:AreYouSureCopy",
+"ru": "Вы уверены, что хотите скопировать этот файл на Рабочий стол? Все файлы с таким же именем будут перезаписаны"
+},
+{
+"id": 2365,
+"label": "GUI:AreYouSureDelete",
+"ru": "Вы уверены что хотите удалить файл?"
+},
+{
+"id": 2366,
+"label": "GUI:AreYouSureDeleteAccount",
+"ru": "Вы уверены, что хотите полностью удалить вашу учетную запись и всю вашу статистику?"
+},
+{
+"id": 2367,
+"label": "GUI:AsianText",
+"ru": "Азиатский текст"
+},
+{
+"id": 2368,
+"label": "GUI:Assign",
+"ru": "Назначить"
+},
+{
+"id": 2369,
+"label": "GUI:AssignNewHotkey",
+"ru": "Назначить Новую горячую клавишу"
+},
+{
+"id": 2370,
+"label": "GUI:Audio",
+"ru": "Настройки аудио"
+},
+{
+"id": 2371,
+"label": "GUI:AudioHardware",
+"ru": "Аппарптное ускорение аудио"
+},
+{
+"id": 2372,
+"label": "GUI:AudioOptions",
+"ru": "Настройки Звука"
+},
+{
+"id": 2373,
+"label": "GUI:AudioSurround",
+"ru": "Нажмите тут, если у вас колонки системы Dolby Surround."
+},
+{
+"id": 2374,
+"label": "GUI:AutoLogin",
+"ru": "Входить автоматически в будущем"
+},
+{
+"id": 2375,
+"label": "GUI:Back",
+"ru": "Назад"
+},
+{
+"id": 2376,
+"label": "GUI:BattleHonors",
+"ru": "Награды"
+},
+{
+"id": 2377,
+"label": "GUI:BeaconLabel",
+"ru": "Оставить сообщение:"
+},
+{
+"id": 2378,
+"label": "GUI:BeaconPlaced",
+"ru": "%ls поставил маяк"
+},
+{
+"id": 2379,
+"label": "GUI:BeaconPlacementFailed",
+"ru": "Сюда нельзя установить маяк"
+},
+{
+"id": 2380,
+"label": "GUI:BehindBuilding",
+"ru": "Тени за постройками"
+},
+{
+"id": 2381,
+"label": "GUI:BestWinStreak",
+"ru": "Лучшая полоса побед"
+},
+{
+"id": 2382,
+"label": "GUI:BioBirthplace",
+"ru": "Расположение:"
+},
+{
+"id": 2383,
+"label": "GUI:BioBirthplaceEntry_Pos0",
+"ru": "Форт Белмонт, Хьюстон, Техас, США"
+},
+{
+"id": 2384,
+"label": "GUI:BioBirthplaceEntry_Pos1",
+"ru": "Неизвестно"
+},
+{
+"id": 2385,
+"label": "GUI:BioBirthplaceEntry_Pos2",
+"ru": "База Окс, Ченгду, Китай"
+},
+{
+"id": 2386,
+"label": "GUI:BioBirthplaceEntry_Pos3",
+"ru": "Лагерь Франклин, Белфаст, Мен, США"
+},
+{
+"id": 2387,
+"label": "GUI:BioBirthplaceEntry_Pos4",
+"ru": "База Рат, Хинан, Китай"
+},
+{
+"id": 2388,
+"label": "GUI:BioBirthplaceEntry_Pos5",
+"ru": "Форт Юнион, Редвуд Шорс, Калифорния, США"
+},
+{
+"id": 2389,
+"label": "GUI:BioBirthplaceEntry_Pos6",
+"ru": "Триполи, Ливия"
+},
+{
+"id": 2390,
+"label": "GUI:BioBirthplaceEntry_Pos7",
+"ru": "База Снейк, Пекин, Китай"
+},
+{
+"id": 2391,
+"label": "GUI:BioBirthplaceEntry_PosA",
+"ru": "Форт Лаудердаль, Флорида. США"
+},
+{
+"id": 2392,
+"label": "GUI:BioBranch",
+"ru": "Род войск:"
+},
+{
+"id": 2393,
+"label": "GUI:BioBranchEntry_Pos0",
+"ru": "Воздушные Силы США"
+},
+{
+"id": 2394,
+"label": "GUI:BioBranchEntry_Pos2",
+"ru": "Народно-освободительная армия Китая"
+},
+{
+"id": 2395,
+"label": "GUI:BioBranchEntry_Pos3",
+"ru": "Морская Пехота США"
+},
+{
+"id": 2396,
+"label": "GUI:BioBranchEntry_Pos5",
+"ru": "Армия США"
+},
+{
+"id": 2397,
+"label": "GUI:BioBranchEntry_Pos6",
+"ru": "Ячейка ГЛА «Кобра»"
+},
+{
+"id": 2398,
+"label": "GUI:BioBranchEntry_Pos8",
+"ru": "Ячейка ГЛА «Скорпион»"
+},
+{
+"id": 2399,
+"label": "GUI:BioBranchEntry_PosA",
+"ru": "Роботизированная армия США"
+},
+{
+"id": 2400,
+"label": "GUI:BioClassNumber_Pos0",
+"ru": "07121969-ПБ"
+},
+{
+"id": 2401,
+"label": "GUI:BioClassNumber_Pos1",
+"ru": "Данные отсутствуют"
+},
+{
+"id": 2402,
+"label": "GUI:BioClassNumber_Pos3",
+"ru": "178923478-ПБГБ"
+},
+{
+"id": 2403,
+"label": "GUI:BioClassNumber_Pos5",
+"ru": "00010204-01КЕ0"
+},
+{
+"id": 2404,
+"label": "GUI:BioClassNumber_Pos6",
+"ru": "Данные Отсутствуют"
+},
+{
+"id": 2405,
+"label": "GUI:BioDefeatedEntry_Pos0",
+"ru": "Эх, думаю пора бы найти хорошую работу в авиа-компании..."
+},
+{
+"id": 2406,
+"label": "GUI:BioDefeatedEntry_Pos1",
+"ru": "Эээ....возможно не стоило получать учёную степень по почте из интернет-колледжа."
+},
+{
+"id": 2407,
+"label": "GUI:biodefeatedentry_pos10",
+"ru": "Хорошая работа, Генерал. Отдаю вам ЧЕСТЬ! >: ("
+},
+{
+"id": 2408,
+"label": "GUI:biodefeatedentry_pos11",
+"ru": "Вы победили, Генерал. Почему вы продолжаете меня мучить, изучая статистику?"
+},
+{
+"id": 2409,
+"label": "GUI:BioDefeatedEntry_Pos2",
+"ru": "Ещё немного, и я бы втоптал тебя в грязь."
+},
+{
+"id": 2410,
+"label": "GUI:BioDefeatedEntry_Pos3",
+"ru": "Это нечестно! Ещё одно Супер-Оружие и я бы победила вас, Генерал! Я вас уверяю, бросьте мне вызов ещё разочек."
+},
+{
+"id": 2411,
+"label": "GUI:BioDefeatedEntry_Pos4",
+"ru": "Возможно, вы смогли разбить мои танки, Генерал. Но Тигрица — раздавит вас, как насекомое!"
+},
+{
+"id": 2412,
+"label": "GUI:BioDefeatedEntry_Pos5",
+"ru": "Вы нанесли мне поражение, Генерал. Но я проанализирую вашу тактику и разработаю более совершенную стратегию."
+},
+{
+"id": 2413,
+"label": "GUI:BioDefeatedEntry_Pos6",
+"ru": "Мои люди не примут поражения от своего лидера, Генерал...Вы подписали мне смертный приговор свои тактическим \nмастерством..."
+},
+{
+"id": 2414,
+"label": "GUI:BioDefeatedEntry_Pos7",
+"ru": "Солдаты?! ГДЕ МОИ СОЛДАТЫ?!!! Вы не дадите мне уйти, правда..? Пожалуйста, не делайте мне больно.."
+},
+{
+"id": 2415,
+"label": "GUI:BioDefeatedEntry_Pos8",
+"ru": "На этот раз вам повезло, Генерал...Вы больше никогда не сможете победить меня!"
+},
+{
+"id": 2416,
+"label": "GUI:BioDefeatedEntry_Pos9",
+"ru": "Это было интересное состязание...Возможно, вы снова бросите мне вызов."
+},
+{
+"id": 2417,
+"label": "GUI:BioDefeatedEntry_PosA",
+"ru": "НЕТ! КАК ТАКОЕ ВОЗМОЖНО?! ТЫ РАЗРУШИЛ ВСЮ МОЮ РАБОТУ!...Будь ТЫ ПРОКЛЯТ до тринадцатого поколения!"
+},
+{
+"id": 2418,
+"label": "GUI:BioDefeatedEntry_PosB",
+"ru": "ГОРИТЕ В АДУ, ГЕНЕРАЛ!!"
+},
+{
+"id": 2419,
+"label": "GUI:BioDefeatedEntry_PosC",
+"ru": "Я недооценил вашу тактику. Больше я эту ошибку не допущу."
+},
+{
+"id": 2420,
+"label": "GUI:BioDOB",
+"ru": "Возраст:"
+},
+{
+"id": 2421,
+"label": "GUI:BioFeatures_China",
+"ru": "Китайцы \n \n Тяжелые танки \n Сильная пехота \n Хакерские технологии \n Зажигательное оружие \n Нейтронное вооружение \n Ядерное вооружение"
+},
+{
+"id": 2422,
+"label": "GUI:BioFeatures_GLA",
+"ru": "Армия освобождения \n \n Токсичное вооружение \n Маскировка и засады \n Диверсии \n Воровство"
+},
+{
+"id": 2423,
+"label": "GUI:BioFeatures_Pos0",
+"ru": "Стратегия победы: постоянное давление авиацией и игра от обороны.\n\n- Наземные силы и оборона помогут вам сдерживать ответные атаки.\n\n- «Шершни» и «Молнии» штурмуют технику. \n\n- «Соколы» и «Химеры» продавливают базу."
+},
+{
+"id": 2424,
+"label": "GUI:BioFeatures_Pos1",
+"ru": "Полная универсальность\nв выборе стратегии:\n\n- Хороший набор танков для лобовых атак.\n\n- Мобильная, тяжёлая\nи точечная артиллерия.\n\n- Высокий общий урон благодаря кислотам."
+},
+{
+"id": 2425,
+"label": "GUI:BioFeatures_Pos10",
+"ru": "безоружный"
+},
+{
+"id": 2426,
+"label": "GUI:BioFeatures_Pos2",
+"ru": "Стратегия победы: контроль карты и выматывание противника через постоянную агрессию быстрыми танками.\n\n- Самый мощный арсенал\nюнитов и повышений в игре.\n\n- Безумнейшее Супер-Оружие\nлично от генерала Тао."
+},
+{
+"id": 2427,
+"label": "GUI:BioFeatures_Pos3",
+"ru": "Стратегия победы: игра от мощной обороны и развитие экономики для дальнейшего постепенного продвижения к противнику.\n\n- Мобильная оборона позволяет вам быстро расширять свои территории и постепенно продавливать ей противника.\n\n- Разрушительные повышения и Супер-Оружие не даст противнику переиграть вас экономически."
+},
+{
+"id": 2428,
+"label": "GUI:BioFeatures_Pos4",
+"ru": "Стратегия победы: крупные атаки едиными группами многочисленных танков.\n\n- Уникальный набор танков с повышенным уроном и защитой.\n\n- На 3м Ранге открываются крайне эффективные тяжёлые танки класса «Император»."
+},
+{
+"id": 2429,
+"label": "GUI:BioFeatures_Pos5",
+"ru": "Стратегия победы: лобовые атаки \nмощными и крепкими юнитами.\n\n- Лазерные Торы хороши для контроля карты и поддержки.\n- Микроволновые танки быстро отключают оборону и здания.\n\n- Большой выбор летающих дронов.\n- Отличные повышения."
+},
+{
+"id": 2430,
+"label": "GUI:BioFeatures_Pos6",
+"ru": "Стратегия победы: атаки в тыл, диверсии, выматывание противника и хаос.\n\n- Командный Грузовик сразу \nпредоставляет GPS-Шифратор.\n\n- Угонщики, саботёры,\nотличная артиллерия и технологии.\n\n- Легко заполучить энергию."
+},
+{
+"id": 2431,
+"label": "GUI:BioFeatures_Pos7",
+"ru": "Стратегия победы: давка массой пехоты, дополняя её загруженными БТР-ами.\n\n- Национализм со старта.\n\n- ЕЦМ-Солдат + Ракетчик как\nваш основной десант в БТР-ах.\n\n- Чан для клонирования позволяет создавать пехоту быстро и дёшево."
+},
+{
+"id": 2432,
+"label": "GUI:BioFeatures_Pos8",
+"ru": "Стратегия победы: выматывание противника и экономический перевес путём уничтожения юнитов противника минимальными тратами.\n\n- Многочисленные мины и подрывники.\n\n- БТР-50 Инженер минирует территории.\n\n- Командный Грузовик даёт со старта 3% стоимости от каждой уничтоженной цели."
+},
+{
+"id": 2433,
+"label": "GUI:BioFeatures_PosA",
+"ru": "Стратегия победы: контроль карты\nи выматывание противника\nатаками быстрых ботов.\n\n- Быстрые боты на 1м Ранге для объезда обороны противника.\n- Большой выбор летающих дронов на каждый юнит.\n\n3й Ранг:\n- Пауки для мобильных атак.\n- Ангелы для лобовых столкновений."
+},
+{
+"id": 2434,
+"label": "GUI:BioFeatures_PosB",
+"ru": "Стратегия победы: атаки едиными группами\nюнитов всех видов и их численный перевес.\n\n- Мастера Боя стоят дешевле\nи делаются быстрее.\n- Очень опасные Драконы\nс огненной стеной.\n\n- Артиллерия и МиГи\nразжигают огненный шторм.\n- Отличный пехотный арсенал."
+},
+{
+"id": 2435,
+"label": "GUI:BioFeatures_PosC",
+"ru": "Стратегия победы: постепенное\nпродвижение численным\nперевесом юнитов и постоянная\nподдержка артиллерии.\n\n- Гаубица «Дана» в связке с \nулучшенными норами — ваш козырь.\n\n- На 3м Ранге вас ждёт элитная техника\nи Завод Металлолома."
+},
+{
+"id": 2436,
+"label": "GUI:BioFeatures_PosD",
+"ru": "Генеральша «Тигрица» Линг объединяет лучшие юниты и технологии Китая.\n\nИмеет все 4 Супер-Юнита и Супер-Оружие:\n - Ядерную ракету\n - Атмосферную линзу\n- Лучевую пушку"
+},
+{
+"id": 2437,
+"label": "GUI:BioFeatures_PosE",
+"ru": "Генерал Мохмар «Смертельный удар» объединяет лучшие юниты и технологии ГЛА.\n\n Супер-Оружие:\n- СКАД-Шторм\n- Ракета Хатф-III"
+},
+{
+"id": 2438,
+"label": "GUI:BioFeatures_PosF",
+"ru": "Генерал Айронсайд использует лучшие и уникальные силы США.\nИмеет ЭМИ-башни, а также великого и ужасного «Леонидаса»\n\n Супер-Оружие:\n- Лучевая пушка\n- Томагавк-Шторм\n- МБР"
+},
+{
+"id": 2439,
+"label": "GUI:BioFeatures_USA",
+"ru": "Американцы \n \n Электромагнитное вооружение \n Лазерное вооружение \n Сверхточное оружие \n Хорошие ВВС"
+},
+{
+"id": 2440,
+"label": "GUI:Biography",
+"ru": "Биография"
+},
+{
+"id": 2441,
+"label": "GUI:BioName",
+"ru": "Имя:"
+},
+{
+"id": 2442,
+"label": "GUI:BioNameEntry_Pos0",
+"ru": "Генерал Грэйнджер"
+},
+{
+"id": 2443,
+"label": "GUI:BioNameEntry_Pos1",
+"ru": "Доктор Тракс"
+},
+{
+"id": 2444,
+"label": "GUI:BioNameEntry_Pos2",
+"ru": "Генерал Тао"
+},
+{
+"id": 2445,
+"label": "GUI:BioNameEntry_Pos3",
+"ru": "Генеральша Алексис"
+},
+{
+"id": 2446,
+"label": "GUI:BioNameEntry_Pos4",
+"ru": "Генерал Квай"
+},
+{
+"id": 2447,
+"label": "GUI:BioNameEntry_Pos5",
+"ru": "Генерал Таунс"
+},
+{
+"id": 2448,
+"label": "GUI:BioNameEntry_Pos6",
+"ru": "Принц Кассад"
+},
+{
+"id": 2449,
+"label": "GUI:BioNameEntry_Pos7",
+"ru": "Генерал Фай"
+},
+{
+"id": 2450,
+"label": "GUI:BioNameEntry_Pos8",
+"ru": "Генерал Джазиз"
+},
+{
+"id": 2451,
+"label": "GUI:BioNameEntry_Pos9",
+"ru": "Генерал Линг"
+},
+{
+"id": 2452,
+"label": "GUI:BioNameEntry_PosA",
+"ru": "Генерал Айронхэнд"
+},
+{
+"id": 2453,
+"label": "GUI:BioNameEntry_PosB",
+"ru": "Генерал Бао"
+},
+{
+"id": 2454,
+"label": "GUI:BioNameEntry_PosC",
+"ru": "Генерал Хучум"
+},
+{
+"id": 2455,
+"label": "GUI:BioRank",
+"ru": "Ранг:"
+},
+{
+"id": 2456,
+"label": "GUI:BioRankEntry_Pos0",
+"ru": "Генерал 4 звезды"
+},
+{
+"id": 2457,
+"label": "GUI:BioRankEntry_Pos2",
+"ru": "Генерал, Класс ААА"
+},
+{
+"id": 2458,
+"label": "GUI:BioStrategy",
+"ru": "Стратегия:"
+},
+{
+"id": 2459,
+"label": "GUI:BioStrategyEntry_Pos0",
+"ru": "Авиация"
+},
+{
+"id": 2460,
+"label": "GUI:BioStrategyEntry_Pos1",
+"ru": "Химическое оружие"
+},
+{
+"id": 2461,
+"label": "GUI:BioStrategyEntry_Pos2",
+"ru": "Ядерное оружие"
+},
+{
+"id": 2462,
+"label": "GUI:BioStrategyEntry_Pos3",
+"ru": "Супер-Оружие"
+},
+{
+"id": 2463,
+"label": "GUI:BioStrategyEntry_Pos4",
+"ru": "Масса танков"
+},
+{
+"id": 2464,
+"label": "GUI:BioStrategyEntry_Pos5",
+"ru": "Лазерное оружие"
+},
+{
+"id": 2465,
+"label": "GUI:BioStrategyEntry_Pos6",
+"ru": "Невидимость и диверсии"
+},
+{
+"id": 2466,
+"label": "GUI:BioStrategyEntry_Pos7",
+"ru": "Масса пехоты"
+},
+{
+"id": 2467,
+"label": "GUI:BioStrategyEntry_Pos8",
+"ru": "Мины и подрывники"
+},
+{
+"id": 2468,
+"label": "GUI:BioStrategyEntry_PosA",
+"ru": "Робототехника"
+},
+{
+"id": 2469,
+"label": "GUI:BioStrategyEntry_PosB",
+"ru": "Термическое оружие"
+},
+{
+"id": 2470,
+"label": "GUI:BioVictoriousEntry_Pos0",
+"ru": "Я победил, вы проиграли. Ха. Что тут ещё сказать?"
+},
+{
+"id": 2471,
+"label": "GUI:BioVictoriousEntry_Pos1",
+"ru": "Ооо...вы думали мои токсины неэффективны — А ТЕПЕРЬ ПОСМОТРИТЕ ЧТО СЛУЧИЛОСЬ С ВАМИ, Генерал))) Ахвахах..."
+},
+{
+"id": 2472,
+"label": "GUI:biovictoriousentry_pos10",
+"ru": "Может быть, вы могли бы заработать несколько лишних долларов, полируя мои ботинки, потому что хах....никакой вы не Генерал."
+},
+{
+"id": 2473,
+"label": "GUI:biovictoriousentry_pos11",
+"ru": "Теперь вы видите, почему вы проиграли. Числа сами за себя говорят."
+},
+{
+"id": 2474,
+"label": "GUI:BioVictoriousEntry_Pos2",
+"ru": "Оох, как же вам повезло остаться в живых после этой битвы. Бросьте мне вызов ещё раз, если осмелитесь."
+},
+{
+"id": 2475,
+"label": "GUI:BioVictoriousEntry_Pos3",
+"ru": "Я же говорила, что вам никогда не победить моё Супер-Оружие, Генерал. Может попробуете ещё разочек?))"
+},
+{
+"id": 2476,
+"label": "GUI:BioVictoriousEntry_Pos4",
+"ru": "Танки — это ключ к любой победе....НО ВЫ ЭТО И ТАК УЖЕ ЗНАЕТЕ))) АХАХАхах......"
+},
+{
+"id": 2477,
+"label": "GUI:BioVictoriousEntry_Pos5",
+"ru": "Ваша слабая сторона стала очевидной, после того как я проанализировал вашу тактику."
+},
+{
+"id": 2478,
+"label": "GUI:BioVictoriousEntry_Pos6",
+"ru": "Ха-ха-Ха-ха.....смиритесь со своим горьким поражением и уйдите с глаз долой, Генерал."
+},
+{
+"id": 2479,
+"label": "GUI:BioVictoriousEntry_Pos7",
+"ru": "У нас в Орде хорошая форма...она не так уж и плоха. Может быть вам понравится...Ахах, но что-то я сомневаюсь)) хаХАХАХА"
+},
+{
+"id": 2480,
+"label": "GUI:BioVictoriousEntry_Pos8",
+"ru": "Вы не были готовы к такой битве. Попробуйте ещё раз...если осмелитесь."
+},
+{
+"id": 2481,
+"label": "GUI:BioVictoriousEntry_Pos9",
+"ru": "Улучшите свои навыки и снова бросьте мне вызов."
+},
+{
+"id": 2482,
+"label": "GUI:BioVictoriousEntry_PosA",
+"ru": "Вы уничтожены."
+},
+{
+"id": 2483,
+"label": "GUI:BioVictoriousEntry_PosB",
+"ru": "Генерал, ваша форма, кажется, горит!...хахаХаХаХаХаХа-ХААааа..."
+},
+{
+"id": 2484,
+"label": "GUI:BioVictoriousEntry_PosC",
+"ru": "Возможно, ваше тяжёлое поражение отобьёт желание пробовать снова — у меня есть дела поважнее."
+},
+{
+"id": 2485,
+"label": "GUI:BookmarkXSet",
+"ru": "Установка закладки ¹%d"
+},
+{
+"id": 2486,
+"label": "GUI:Buddies",
+"ru": "Коммуникатор"
+},
+{
+"id": 2487,
+"label": "GUI:BuddiesTab",
+"ru": "Товарищи"
+},
+{
+"id": 2488,
+"label": "GUI:BuddyAddReq",
+"ru": "Пользователь хочет добавить игрока"
+},
+{
+"id": 2489,
+"label": "GUI:Buildings",
+"ru": "Здания"
+},
+{
+"id": 2490,
+"label": "GUI:BuildingsBuilt",
+"ru": "Строений \n создано"
+},
+{
+"id": 2491,
+"label": "GUI:BuildingsBuiltStat",
+"ru": "Построено зданий"
+},
+{
+"id": 2492,
+"label": "GUI:BuildingsKilled",
+"ru": "Строений \n уничтожено"
+},
+{
+"id": 2493,
+"label": "GUI:BuildingsKilledStat",
+"ru": "Уничтожено зданий"
+},
+{
+"id": 2494,
+"label": "GUI:BuildingsLost",
+"ru": "Строений \n потеряно"
+},
+{
+"id": 2495,
+"label": "GUI:BuildingsLostStat",
+"ru": "Потеряно сооружений"
+},
+{
+"id": 2496,
+"label": "GUI:BuildingsObs",
+"ru": "Здания:"
+},
+{
+"id": 2497,
+"label": "GUI:BuildupAnimations",
+"ru": "Анимация"
+},
+{
+"id": 2498,
+"label": "GUI:Campaign",
+"ru": "Кампания"
+},
+{
+"id": 2499,
+"label": "GUI:Cancel",
+"ru": "Отмена"
+},
+{
+"id": 2500,
+"label": "GUI:CannotConnectToServserv",
+"ru": "Не удается установить связь с серверами игры C&C Generals. \n Серверы GameSpy были отключены 31 мая 2014 г. Если вы хотите играть в Contra, вам придется использовать программное обеспечение VPN, такое как RadminVPN, и использовать Вместо этого лобби VPN/LAN/Network. Спросите в нашем Discord, если вам нужна помощь (ссылка на нее есть в лаунчере Contra)."
+},
+{
+"id": 2501,
+"label": "GUI:CannotConnectToServservTitle",
+"ru": "Подключение невозможно"
+},
+{
+"id": 2502,
+"label": "GUI:CanPatchForOnline",
+"ru": "Вы желаете загрузить обновление?"
+},
+{
+"id": 2503,
+"label": "GUI:CantBuildNoClearPath",
+"ru": "Строитель не сможет добраться до туда"
+},
+{
+"id": 2504,
+"label": "GUI:CantBuildNotFlatEnough",
+"ru": "Вы не можете строить здесь из-за неровности ландшафта"
+},
+{
+"id": 2505,
+"label": "GUI:CantBuildObjectsInTheWay",
+"ru": "Вы не можете строить здесь из-за препятствий"
+},
+{
+"id": 2506,
+"label": "GUI:CantBuildRestrictedTerrain",
+"ru": "Вы не можете строить здесь из-за ландшафта"
+},
+{
+"id": 2507,
+"label": "GUI:CantBuildShroud",
+"ru": "Вы не можете строить в тумане войны"
+},
+{
+"id": 2508,
+"label": "GUI:CantBuildThere",
+"ru": "Вы не можете строить здесь"
+},
+{
+"id": 2509,
+"label": "GUI:CantBuildTooCloseToSupplies",
+"ru": "Тут строить нельзя, слишком близко к источнику ресурсов."
+},
+{
+"id": 2510,
+"label": "GUI:CantFindMap",
+"ru": "Карта не найдена. Возможно, она повреждена."
+},
+{
+"id": 2511,
+"label": "GUI:CareerLosses",
+"ru": "Всего поражений"
+},
+{
+"id": 2512,
+"label": "GUI:CareerWins",
+"ru": "Всего побед"
+},
+{
+"id": 2513,
+"label": "GUI:CarrerWinPercent",
+"ru": "Процент побед"
+},
+{
+"id": 2514,
+"label": "GUI:Category",
+"ru": "Категория"
+},
+{
+"id": 2515,
+"label": "GUI:CenterBase",
+"ru": "Центрировать Базу"
+},
+{
+"id": 2516,
+"label": "GUI:CenterBaseDescription",
+"ru": "Обзор базы игрока по центру"
+},
+{
+"id": 2517,
+"label": "GUI:ChallengeLossText",
+"ru": "Вы потерпели поражение..."
+},
+{
+"id": 2518,
+"label": "GUI:ChallengeWinText",
+"ru": "Поздравляем, вы победили!"
+},
+{
+"id": 2519,
+"label": "GUI:CheckingForPatches",
+"ru": "Проверка наличия обновлений"
+},
+{
+"id": 2520,
+"label": "GUI:Cheer",
+"ru": "Приветствие"
+},
+{
+"id": 2521,
+"label": "GUI:CheerDescription",
+"ru": "Прикажите своим войскам отметить свои великие подвиги"
+},
+{
+"id": 2522,
+"label": "GUI:China",
+"ru": "Китай"
+},
+{
+"id": 2523,
+"label": "GUI:ChinaAllies",
+"ru": "Союзник, Китай"
+},
+{
+"id": 2524,
+"label": "GUI:ChinaEnemies",
+"ru": "Противник, Китай"
+},
+{
+"id": 2525,
+"label": "GUI:ChooseLadder",
+"ru": "Выберите Ладдер"
+},
+{
+"id": 2526,
+"label": "GUI:ClassicMouse",
+"ru": "Классическая настройка мыши"
+},
+{
+"id": 2527,
+"label": "GUI:Clear",
+"ru": "стереть"
+},
+{
+"id": 2528,
+"label": "GUI:ClickToDisplayGameInfo",
+"ru": "Щелкните и появится информация об игре"
+},
+{
+"id": 2529,
+"label": "GUI:Close",
+"ru": "Закрыть"
+},
+{
+"id": 2530,
+"label": "GUI:Closed",
+"ru": "Закрыто"
+},
+{
+"id": 2531,
+"label": "GUI:CloseExpScreen",
+"ru": "Готово"
+},
+{
+"id": 2532,
+"label": "GUI:CloudShadows",
+"ru": "Тени облаков"
+},
+{
+"id": 2533,
+"label": "GUI:Color",
+"ru": "Цвет"
+},
+{
+"id": 2534,
+"label": "GUI:Commands",
+"ru": "Команды"
+},
+{
+"id": 2535,
+"label": "GUI:Community",
+"ru": "Ежедневные победы сухопутных войск"
+},
+{
+"id": 2536,
+"label": "GUI:Confirm",
+"ru": "Вы уверены?"
+},
+{
+"id": 2537,
+"label": "GUI:ConfirmDelete",
+"ru": "Вы точно хотите удалить эту игру?"
+},
+{
+"id": 2538,
+"label": "GUI:ConnectionDone",
+"ru": "Подключение завершено"
+},
+{
+"id": 2539,
+"label": "GUI:ConnectionFailed",
+"ru": "Подключение не удалось"
+},
+{
+"id": 2540,
+"label": "GUI:Continue",
+"ru": "Продолжить"
+},
+{
+"id": 2541,
+"label": "GUI:CONTROL",
+"ru": "Управление"
+},
+{
+"id": 2542,
+"label": "GUI:CopyFileToDesktop",
+"ru": "Скопировать повтор на рабочий стол?"
+},
+{
+"id": 2543,
+"label": "GUI:CopyReplay",
+"ru": "Скопировать повтор"
+},
+{
+"id": 2544,
+"label": "GUI:CouldNotTransferMap",
+"ru": "Карта не передается. Невозможно начать игру"
+},
+{
+"id": 2545,
+"label": "GUI:CRCMismatch",
+"ru": " Игра обнаружила несовпадение. Это означает, что игра потеряла данные о синхронизации между игроками.\n\n Возможные причины:\n - У одного или нескольких игроков разные файлы (обычно происходит вскоре после запуска игры);\n - ИИ / Боты. Убирайте их для лучшей стабильности;\n - Сдающийся игрок (в командных играх);\n - Ошибки в игровом движке или коде."
+},
+{
+"id": 2546,
+"label": "GUI:CreateAccount",
+"ru": "Создать учетную запись"
+},
+{
+"id": 2547,
+"label": "GUI:CreateFormation",
+"ru": "Создать Формацию"
+},
+{
+"id": 2548,
+"label": "GUI:CreateFormationDescription",
+"ru": "Выстройте выделенные единицы и они будут идти строем"
+},
+{
+"id": 2549,
+"label": "GUI:CreateGame",
+"ru": "Создать"
+},
+{
+"id": 2550,
+"label": "GUI:CreateTeam0",
+"ru": "Создать Команду 0"
+},
+{
+"id": 2551,
+"label": "GUI:CreateTeam0Description",
+"ru": "Создает команду 0 из отобранных подразделений"
+},
+{
+"id": 2552,
+"label": "GUI:CreateTeam1",
+"ru": "Создать Команду 1"
+},
+{
+"id": 2553,
+"label": "GUI:CreateTeam1Description",
+"ru": "Создает команду 1 из отобранных подразделений"
+},
+{
+"id": 2554,
+"label": "GUI:CreateTeam2",
+"ru": "Создать Команду 2"
+},
+{
+"id": 2555,
+"label": "GUI:CreateTeam2Description",
+"ru": "Создает команду 2 из отобранных подразделений"
+},
+{
+"id": 2556,
+"label": "GUI:CreateTeam3",
+"ru": "Создать Команду 3"
+},
+{
+"id": 2557,
+"label": "GUI:CreateTeam3Description",
+"ru": "Создает команду 3 из отобранных подразделений"
+},
+{
+"id": 2558,
+"label": "GUI:CreateTeam4",
+"ru": "Создать Команду 4"
+},
+{
+"id": 2559,
+"label": "GUI:CreateTeam4Description",
+"ru": "Создает команду 4 из отобранных подразделений"
+},
+{
+"id": 2560,
+"label": "GUI:CreateTeam5",
+"ru": "Создать Команду 5"
+},
+{
+"id": 2561,
+"label": "GUI:CreateTeam5Description",
+"ru": "Создает команду 5 из отобранных подразделений"
+},
+{
+"id": 2562,
+"label": "GUI:CreateTeam6",
+"ru": "Создать Команду 6"
+},
+{
+"id": 2563,
+"label": "GUI:CreateTeam6Description",
+"ru": "Создает команду 6 из отобранных подразделений"
+},
+{
+"id": 2564,
+"label": "GUI:CreateTeam7",
+"ru": "Создать Команду 7"
+},
+{
+"id": 2565,
+"label": "GUI:CreateTeam7Description",
+"ru": "Создает команду 7 из отобранных подразделений"
+},
+{
+"id": 2566,
+"label": "GUI:CreateTeam8",
+"ru": "Создать Команду 8"
+},
+{
+"id": 2567,
+"label": "GUI:CreateTeam8Description",
+"ru": "Создает команду 8 из отобранных подразделений"
+},
+{
+"id": 2568,
+"label": "GUI:CreateTeam9",
+"ru": "Создать Команду 9"
+},
+{
+"id": 2569,
+"label": "GUI:CreateTeam9Description",
+"ru": "Создает команду 9 из отобранных подразделений"
+},
+{
+"id": 2570,
+"label": "GUI:Credits",
+"ru": "Авторы"
+},
+{
+"id": 2571,
+"label": "GUI:CurrentHotkey",
+"ru": "Текущая горячая клавиша"
+},
+{
+"id": 2572,
+"label": "GUI:CurrentLossStreak",
+"ru": "Полоса Текущих Потерь"
+},
+{
+"id": 2573,
+"label": "GUI:CurrentlyAssignedTo",
+"ru": "В данный момент назначена для"
+},
+{
+"id": 2574,
+"label": "GUI:CurrentWinStreak",
+"ru": "Текущая полоса побед"
+},
+{
+"id": 2575,
+"label": "GUI:CustomizeKeyboard",
+"ru": "Настроить Клавиатуру"
+},
+{
+"id": 2576,
+"label": "GUI:CustomMatch",
+"ru": "Обычный матч"
+},
+{
+"id": 2577,
+"label": "GUI:Day",
+"ru": "День (DD)"
+},
+{
+"id": 2578,
+"label": "GUI:DEBUG",
+"ru": "Отладка"
+},
+{
+"id": 2579,
+"label": "GUI:Defaults",
+"ru": "По умолчанию"
+},
+{
+"id": 2580,
+"label": "GUI:Defeat",
+"ru": "Поражение"
+},
+{
+"id": 2581,
+"label": "GUI:Delete",
+"ru": "Удалить"
+},
+{
+"id": 2582,
+"label": "GUI:DeleteAccount",
+"ru": "Удалить учетную запись"
+},
+{
+"id": 2583,
+"label": "GUI:DeleteBeacon",
+"ru": "Удалить \n Маяк"
+},
+{
+"id": 2584,
+"label": "GUI:DeleteFile",
+"ru": "Удалить?"
+},
+{
+"id": 2585,
+"label": "GUI:DeleteReplay",
+"ru": "Удалить повтор"
+},
+{
+"id": 2586,
+"label": "GUI:DemoMD_CampEADemoTitle",
+"ru": "Демо"
+},
+{
+"id": 2587,
+"label": "GUI:DemoMD_GLA03ButtonTitle",
+"ru": "Армия Спасения 03"
+},
+{
+"id": 2588,
+"label": "GUI:DemoMD_USA01ButtonTitle",
+"ru": "США 01"
+},
+{
+"id": 2589,
+"label": "GUI:DemoMD_USA02ButtonTitle",
+"ru": "США 02"
+},
+{
+"id": 2590,
+"label": "GUI:Deny",
+"ru": "Отказать"
+},
+{
+"id": 2591,
+"label": "GUI:Deploy",
+"ru": "Развернуть Объект"
+},
+{
+"id": 2592,
+"label": "GUI:DeployDescription",
+"ru": "Разместить выбранные объект(ы)"
+},
+{
+"id": 2593,
+"label": "GUI:Description",
+"ru": "Описание"
+},
+{
+"id": 2594,
+"label": "GUI:DesyncText",
+"ru": "Игра C&C Generals не согласуется с другими участниками игры. Возможно у них другая версия. Игра не может быть продолжена, \nно вы можете поставить в игнор тех игроков, с которыми не хотите играть"
+},
+{
+"id": 2595,
+"label": "GUI:DesyncTitle",
+"ru": "Потеряна синхронизация"
+},
+{
+"id": 2596,
+"label": "GUI:Detail",
+"ru": "Детализация"
+},
+{
+"id": 2597,
+"label": "GUI:DetailsSetToLowest",
+"ru": "Низкая детализация графики"
+},
+{
+"id": 2598,
+"label": "GUI:DifficultyInfo",
+"ru": " === Легко ===\nСтартовые деньги: высокие\nАтаки врага: редкие\nЛимит Супер-Оружия и Супер-Юнитов: нет\n\n === Нормально ===\nСтартовые деньги: средние\nАтаки врага: периодические\nЛимит Супер-Оружия и Супер-Юнитов: 2\n\n === Тяжело ===\nСтартовые деньги: низкие\nАтаки врага: частые\nЛимит Супер-Оружия и Супер-Юнитов: 1"
+},
+{
+"id": 2599,
+"label": "GUI:DifficultyInfoHeader",
+"ru": "Информация о сложности"
+},
+{
+"id": 2600,
+"label": "GUI:DirectConnect",
+"ru": "Прямое соединение"
+},
+{
+"id": 2601,
+"label": "GUI:Disconnect",
+"ru": "Разъединить"
+},
+{
+"id": 2602,
+"label": "GUI:Disconnects",
+"ru": "Разъединений"
+},
+{
+"id": 2603,
+"label": "GUI:Display",
+"ru": "Настройки видео"
+},
+{
+"id": 2604,
+"label": "GUI:DisplayOptions",
+"ru": "Настройки экрана"
+},
+{
+"id": 2605,
+"label": "GUI:DontUseAccount",
+"ru": "Не использовать учетную запись"
+},
+{
+"id": 2606,
+"label": "GUI:DoubleClickAttackMove",
+"ru": "Двойной щелчок - охранять"
+},
+{
+"id": 2607,
+"label": "GUI:DownloadBytesRatio",
+"ru": "%d / %d байт"
+},
+{
+"id": 2608,
+"label": "GUI:DownloadErrorTitle",
+"ru": "ОШИБКА ЗАГРУЗКИ"
+},
+{
+"id": 2609,
+"label": "GUI:DownloadSuccess",
+"ru": "Загрузка завершена без ошибок"
+},
+{
+"id": 2610,
+"label": "GUI:DownloadSuccessMustQuit",
+"ru": "Щелкните OK чтобы выйти из игры C&C Generals и скачайте обновление"
+},
+{
+"id": 2611,
+"label": "GUI:DownloadSuccessTitle",
+"ru": "ЗАГРУЗКА УСПЕШНО ЗАВЕРШЕНА"
+},
+{
+"id": 2612,
+"label": "GUI:DownloadTimeLeft",
+"ru": "%d:%02d:%02d осталось"
+},
+{
+"id": 2613,
+"label": "GUI:DrawScrollAnchor",
+"ru": "Перетяните курсор прокрутки"
+},
+{
+"id": 2614,
+"label": "GUI:EA",
+"ru": "ЕА"
+},
+{
+"id": 2615,
+"label": "GUI:Easy",
+"ru": "Легко"
+},
+{
+"id": 2616,
+"label": "GUI:EasyAI",
+"ru": "Лёгкий БОТ"
+},
+{
+"id": 2617,
+"label": "GUI:Email",
+"ru": "Электронная Почта"
+},
+{
+"id": 2618,
+"label": "GUI:EndCampaign",
+"ru": "Конец операции"
+},
+{
+"id": 2619,
+"label": "GUI:EnterLadderPassword",
+"ru": "Введите пароль лестницы:"
+},
+{
+"id": 2620,
+"label": "GUI:EnterSaveDesc",
+"ru": "Войти в описание игры"
+},
+{
+"id": 2621,
+"label": "GUI:Error",
+"ru": "Ошибка"
+},
+{
+"id": 2622,
+"label": "GUI:ErrorCopyingFile",
+"ru": "Ошибка копирования файла"
+},
+{
+"id": 2623,
+"label": "GUI:ErrorDeletingFile",
+"ru": "Ошибка удаления"
+},
+{
+"id": 2624,
+"label": "GUI:ErrorLoadingGame",
+"ru": "Ошибка загрузки игры `%s`"
+},
+{
+"id": 2625,
+"label": "GUI:ErrorSavingGame",
+"ru": "Ошибка сохранения игры`%s`"
+},
+{
+"id": 2626,
+"label": "GUI:ErrorStartingGame",
+"ru": "Ошибка при запуске игры"
+},
+{
+"id": 2627,
+"label": "GUI:ESRB_Bottom",
+"ru": "Игровой Опыт может  \n изменяться во время онлайновой игры"
+},
+{
+"id": 2628,
+"label": "GUI:ESRB_Top",
+"ru": "Замечание ESRB:"
+},
+{
+"id": 2629,
+"label": "GUI:EstablishingConnectionPaths",
+"ru": "УСТАНОВКА СВЯЗИ"
+},
+{
+"id": 2630,
+"label": "GUI:Exit",
+"ru": "Выйти"
+},
+{
+"id": 2631,
+"label": "GUI:ExitMission",
+"ru": "Выход из миссии"
+},
+{
+"id": 2632,
+"label": "GUI:Experience",
+"ru": "Опыт"
+},
+{
+"id": 2633,
+"label": "GUI:ExtraAnimations",
+"ru": "Экстра анимация"
+},
+{
+"id": 2634,
+"label": "GUI:ExtraOptions",
+"ru": "Дополнительно"
+},
+{
+"id": 2635,
+"label": "GUI:Faction",
+"ru": "Армия"
+},
+{
+"id": 2636,
+"label": "GUI:Faster",
+"ru": "Быстрее"
+},
+{
+"id": 2637,
+"label": "GUI:FastForwardInstructions",
+"ru": "Нажми F для ускорения"
+},
+{
+"id": 2638,
+"label": "GUI:FastGameSpeed",
+"ru": "Быстро"
+},
+{
+"id": 2639,
+"label": "GUI:FavoriteSide",
+"ru": "Любимая армия"
+},
+{
+"id": 2640,
+"label": "GUI:FavoriteUnit",
+"ru": "Любимый юнит"
+},
+{
+"id": 2641,
+"label": "GUI:FetchingPlayerInfo",
+"ru": "Модернизация..."
+},
+{
+"id": 2642,
+"label": "GUI:FF_OFF",
+"ru": "Ускорение выключено"
+},
+{
+"id": 2643,
+"label": "GUI:FF_ON",
+"ru": "Ускорение"
+},
+{
+"id": 2644,
+"label": "GUI:FireWallPort",
+"ru": "Порт:"
+},
+{
+"id": 2645,
+"label": "GUI:FirewallRefresh",
+"ru": "Обновить ТСА"
+},
+{
+"id": 2646,
+"label": "GUI:Follow",
+"ru": "Следовать "
+},
+{
+"id": 2647,
+"label": "GUI:FollowDescription",
+"ru": "Регулировать положение выбранных объект(ов)"
+},
+{
+"id": 2648,
+"label": "GUI:GameInfo",
+"ru": "Информация об Игре"
+},
+{
+"id": 2649,
+"label": "GUI:GameName",
+"ru": "Название Игры:"
+},
+{
+"id": 2650,
+"label": "GUI:GameName:",
+"ru": "Игра:"
+},
+{
+"id": 2651,
+"label": "GUI:GameOptions",
+"ru": "Настройки"
+},
+{
+"id": 2652,
+"label": "GUI:GameOptions:",
+"ru": "Игровые опции:"
+},
+{
+"id": 2653,
+"label": "GUI:GameOver",
+"ru": "Игра окончена"
+},
+{
+"id": 2654,
+"label": "GUI:Games",
+"ru": "Игры"
+},
+{
+"id": 2655,
+"label": "GUI:GameSaveComplete",
+"ru": "=== Игра сохранена ==="
+},
+{
+"id": 2656,
+"label": "GUI:GameSaved",
+"ru": "Игра сохранена"
+},
+{
+"id": 2657,
+"label": "GUI:GameSpeed",
+"ru": "Скорость Игры"
+},
+{
+"id": 2658,
+"label": "GUI:GamesPlayed",
+"ru": "Сыгранных игр"
+},
+{
+"id": 2659,
+"label": "GUI:GammaAdjustment",
+"ru": "Яркость"
+},
+{
+"id": 2660,
+"label": "GUI:Generals",
+"ru": "Генералы"
+},
+{
+"id": 2661,
+"label": "GUI:Generals_Challenge",
+"ru": "Поединок"
+},
+{
+"id": 2662,
+"label": "GUI:Generals_Challenge_Title",
+"ru": "Внесюжетные миссии"
+},
+{
+"id": 2663,
+"label": "GUI:GeneralsChallenge",
+"ru": "Выбор генерала"
+},
+{
+"id": 2664,
+"label": "GUI:GeneralsOnline",
+"ru": "GameSpy лобби"
+},
+{
+"id": 2665,
+"label": "GUI:GetMapPack",
+"ru": "Загрузить Пакет Карт"
+},
+{
+"id": 2666,
+"label": "GUI:GetUpdate",
+"ru": "Загрузить обновление"
+},
+{
+"id": 2667,
+"label": "GUI:GLA",
+"ru": "ГЛА"
+},
+{
+"id": 2668,
+"label": "GUI:GLA_SuperweaponLaunchBaikonurRocket",
+"ru": "Ракета Р-7"
+},
+{
+"id": 2669,
+"label": "GUI:GLAAllies",
+"ru": "Союзник, ГЛА"
+},
+{
+"id": 2670,
+"label": "GUI:GLAEnemies",
+"ru": "Противник, ГЛА"
+},
+{
+"id": 2671,
+"label": "GUI:GotoMainMenu",
+"ru": "Главное меню"
+},
+{
+"id": 2672,
+"label": "GUI:GoToRadarEvent",
+"ru": "Перейти к радару"
+},
+{
+"id": 2673,
+"label": "GUI:GoToRadarEventDescription",
+"ru": "тактический обзор последних событий по центру"
+},
+{
+"id": 2674,
+"label": "GUI:GPDisconnected",
+"ru": "Вы были отключены от сервера товарища. Вы хотели бы заново подключиться?"
+},
+{
+"id": 2675,
+"label": "GUI:GPErrorTitle",
+"ru": "ОШИБКА ТОВАРИЩА"
+},
+{
+"id": 2676,
+"label": "GUI:GPNoCommunicator",
+"ru": "В Сетевой игре отсутствует Коммуникатор"
+},
+{
+"id": 2677,
+"label": "GUI:GPNoProfile",
+"ru": "Вы не подключились используя параметры. Отсутствие информации"
+},
+{
+"id": 2678,
+"label": "GUI:GroundLighting",
+"ru": "Экстра освещение земли"
+},
+{
+"id": 2679,
+"label": "GUI:GroupRoom1",
+"ru": "один на один"
+},
+{
+"id": 2680,
+"label": "GUI:GroupRoom10",
+"ru": "Корея"
+},
+{
+"id": 2681,
+"label": "GUI:GroupRoom11",
+"ru": "Для Всех"
+},
+{
+"id": 2682,
+"label": "GUI:GroupRoom12",
+"ru": "Без Статистики"
+},
+{
+"id": 2683,
+"label": "GUI:GroupRoom13",
+"ru": "Карты "
+},
+{
+"id": 2684,
+"label": "GUI:GroupRoom14",
+"ru": "Только оригинальные армии"
+},
+{
+"id": 2685,
+"label": "GUI:GroupRoom2",
+"ru": "двое на двое"
+},
+{
+"id": 2686,
+"label": "GUI:GroupRoom3",
+"ru": "трое на трое"
+},
+{
+"id": 2687,
+"label": "GUI:GroupRoom4",
+"ru": "4 против 4"
+},
+{
+"id": 2688,
+"label": "GUI:GroupRoom5",
+"ru": "Азия"
+},
+{
+"id": 2689,
+"label": "GUI:GroupRoom6",
+"ru": "Европа"
+},
+{
+"id": 2690,
+"label": "GUI:GroupRoom7",
+"ru": "Северная Америка"
+},
+{
+"id": 2691,
+"label": "GUI:GroupRoom8",
+"ru": "Объединенное Королевство"
+},
+{
+"id": 2692,
+"label": "GUI:GroupRoom9",
+"ru": "Германия"
+},
+{
+"id": 2693,
+"label": "GUI:GSDisconnected",
+"ru": "Вас отсоединили от чат-сервера"
+},
+{
+"id": 2694,
+"label": "GUI:GSDisconReason1",
+"ru": "Этот ник уже занят. Пожалуйста, выберите другой"
+},
+{
+"id": 2695,
+"label": "GUI:GSDisconReason10",
+"ru": "Параметры удалены"
+},
+{
+"id": 2696,
+"label": "GUI:GSDisconReason11",
+"ru": "Соединение сервера товарища отказано"
+},
+{
+"id": 2697,
+"label": "GUI:GSDisconReason12",
+"ru": "Не удалась авторизация на сервере товарища"
+},
+{
+"id": 2698,
+"label": "GUI:GSDisconReason13",
+"ru": "Серийный номер неправильный. Пожалуйста, попробуйте другой"
+},
+{
+"id": 2699,
+"label": "GUI:GSDisconReason14",
+"ru": "Реестр поврежден и был изменен"
+},
+{
+"id": 2700,
+"label": "GUI:GSDisconReason15",
+"ru": "Неправильный серийный номер"
+},
+{
+"id": 2701,
+"label": "GUI:GSDisconReason16",
+"ru": "Профиль с таким именем уже существует"
+},
+{
+"id": 2702,
+"label": "GUI:GSDisconReason17",
+"ru": "Неверный пароль. Повторите попытку"
+},
+{
+"id": 2703,
+"label": "GUI:GSDisconReason19",
+"ru": "Ошибка сервера - невозможно создать счет"
+},
+{
+"id": 2704,
+"label": "GUI:GSDisconReason2",
+"ru": "Этот ник неправильный. Пожалуйста, выберите другой"
+},
+{
+"id": 2705,
+"label": "GUI:GSDisconReason3",
+"ru": "Ошибка связи с игрой в режиме онлайн"
+},
+{
+"id": 2706,
+"label": "GUI:GSDisconReason4",
+"ru": "Ошибка соединения с игрой в режиме онлайн"
+},
+{
+"id": 2707,
+"label": "GUI:GSDisconReason5",
+"ru": "Вышло время ожидания в процессе входа. Пожалуйста проверьте свое подключение к Интернет"
+},
+{
+"id": 2708,
+"label": "GUI:GSDisconReason6",
+"ru": "Нет такого ника/электронного адреса. Если хотите создать счет, щелкните на Создать Счет"
+},
+{
+"id": 2709,
+"label": "GUI:GSDisconReason7",
+"ru": "Такой адрес электронной почты неправилен"
+},
+{
+"id": 2710,
+"label": "GUI:GSDisconReason9",
+"ru": "Плохие параметры"
+},
+{
+"id": 2711,
+"label": "GUI:GSFailedToHost",
+"ru": "Нельзя установить хост игры"
+},
+{
+"id": 2712,
+"label": "GUI:GSGroupRoomJoinFail",
+"ru": "Не удалось присоединиться к комнате чата"
+},
+{
+"id": 2713,
+"label": "GUI:GSKicked",
+"ru": "Вас выкинули из комнаты"
+},
+{
+"id": 2714,
+"label": "GUI:GSKickedGameFull",
+"ru": "Игра занята"
+},
+{
+"id": 2715,
+"label": "GUI:GSKickedGameStarted",
+"ru": "Игра началась"
+},
+{
+"id": 2716,
+"label": "GUI:GSNoLoginInfoAll",
+"ru": "Введите email, имя, и пароль. Затем щелкните Логин или Создать Счет"
+},
+{
+"id": 2717,
+"label": "GUI:GSNoLoginInfoEmail",
+"ru": "Введите email. Затем щелкните Логин или Создать Счет"
+},
+{
+"id": 2718,
+"label": "GUI:GSNoLoginInfoEmailNickname",
+"ru": "Введите email и имя. Затем щелкните Логин или Создать Счет"
+},
+{
+"id": 2719,
+"label": "GUI:GSNoLoginInfoEmailPassword",
+"ru": "Введите email и пароль. Затем щелкните Логин или Создать Счет"
+},
+{
+"id": 2720,
+"label": "GUI:GSNoLoginInfoNickname",
+"ru": "Введите имя. Затем щелкните Логин или Создать Счет"
+},
+{
+"id": 2721,
+"label": "GUI:GSNoLoginInfoNicknamePassword",
+"ru": "Введите имя и пароль. Затем щелкните Логин или Создать Счет"
+},
+{
+"id": 2722,
+"label": "GUI:GSNoLoginInfoPassword",
+"ru": "Введите пароль. Затем щелкните Логин или Создать Счет"
+},
+{
+"id": 2723,
+"label": "GUI:GSRank0",
+"ru": "Рядовой"
+},
+{
+"id": 2724,
+"label": "GUI:GSRank1",
+"ru": "Ефрейтор"
+},
+{
+"id": 2725,
+"label": "GUI:GSRank2",
+"ru": "Сержант"
+},
+{
+"id": 2726,
+"label": "GUI:GSRank3",
+"ru": "Лейтенант"
+},
+{
+"id": 2727,
+"label": "GUI:GSRank4",
+"ru": "Капитан"
+},
+{
+"id": 2728,
+"label": "GUI:GSRank5",
+"ru": "Майор"
+},
+{
+"id": 2729,
+"label": "GUI:GSRank6",
+"ru": "Полковник"
+},
+{
+"id": 2730,
+"label": "GUI:GSRank7",
+"ru": "Бригадный Генерал"
+},
+{
+"id": 2731,
+"label": "GUI:GSRank8",
+"ru": "Генерал"
+},
+{
+"id": 2732,
+"label": "GUI:GSRank9",
+"ru": "Главнокомандующий"
+},
+{
+"id": 2733,
+"label": "GUI:GuardDescription",
+"ru": "Установить выбранные объект(ы) в режиме `зона охраны`"
+},
+{
+"id": 2734,
+"label": "GUI:Hard",
+"ru": "Тяжело"
+},
+{
+"id": 2735,
+"label": "GUI:HardAI",
+"ru": "Безумный БОТ"
+},
+{
+"id": 2736,
+"label": "GUI:HeatEffects",
+"ru": "Тепловые Эффекты"
+},
+{
+"id": 2737,
+"label": "GUI:Help",
+"ru": "Помощь"
+},
+{
+"id": 2738,
+"label": "GUI:HelpDescription",
+"ru": "Отобразить диалог помощи"
+},
+{
+"id": 2739,
+"label": "GUI:HideBehindBuildings",
+"ru": "Отображение объектов за зданиями выключено"
+},
+{
+"id": 2740,
+"label": "GUI:HighestRank",
+"ru": "Наивысший Ранг За Все Время"
+},
+{
+"id": 2741,
+"label": "GUI:HighResSlower",
+"ru": "Высокое разрешение (медленнее)"
+},
+{
+"id": 2742,
+"label": "GUI:Host",
+"ru": "Создать игру"
+},
+{
+"id": 2743,
+"label": "GUI:HostLeft",
+"ru": "Хост вышел из игры, но C&C Generals будет продолжаться"
+},
+{
+"id": 2744,
+"label": "GUI:HostLeftTitle",
+"ru": "Хост покинул игру"
+},
+{
+"id": 2745,
+"label": "GUI:HostWantsToStart",
+"ru": "На сервере хотят начать игру. Нажмите кнопку Принять"
+},
+{
+"id": 2746,
+"label": "GUI:HTTPProxy",
+"ru": "Прокси:"
+},
+{
+"id": 2747,
+"label": "GUI:Ignore",
+"ru": "Игнорировать"
+},
+{
+"id": 2748,
+"label": "GUI:Info",
+"ru": "Информация Об игроке"
+},
+{
+"id": 2749,
+"label": "GUI:INFORMATION",
+"ru": "Информация"
+},
+{
+"id": 2750,
+"label": "GUI:InGameDiplomacy",
+"ru": "Дипломатия"
+},
+{
+"id": 2751,
+"label": "GUI:INTERFACE",
+"ru": "Интерфейс"
+},
+{
+"id": 2752,
+"label": "GUI:InternetDisconnectionMenuBody1",
+"ru": "Игрок, таймер которого истекает, потерял соединение с игрой.\n\nЧтобы исключить его — все игроки должны проголосовать.\nВ ином случае игра выбросит его сама по истечению таймера.\n\n[ Если такое меню появилось при старте игры, то это нормально,\nпросто подождите до 240.000 и игра начнётся (если нет — то выходите) ]"
+},
+{
+"id": 2753,
+"label": "GUI:InternetDisconnectionMenuBody2",
+"ru": "Возможно игрок попытается подключиться повторно, поэтому подождите пока не истечет его время. Когда отсчет завершится игрок будет отключен от игры и игра продолжится"
+},
+{
+"id": 2754,
+"label": "GUI:InternetDisconnectionMenuHeader",
+"ru": "Меню отсоединения"
+},
+{
+"id": 2755,
+"label": "GUI:InternetDisconnectionMenuHeaderCaps",
+"ru": "МЕНЮ ОТСОЕДИНЕНИЯ"
+},
+{
+"id": 2756,
+"label": "GUI:InvalidLadderPassword",
+"ru": "Неверный пароль"
+},
+{
+"id": 2757,
+"label": "GUI:IPAddresses",
+"ru": "IР сети:"
+},
+{
+"id": 2758,
+"label": "GUI:Join",
+"ru": "Присоединиться"
+},
+{
+"id": 2759,
+"label": "GUI:JoinFailedAlreadyInRoom",
+"ru": "Не удалось присоединиться - вы уже находитесь в комнате"
+}
+]

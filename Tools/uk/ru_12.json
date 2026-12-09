@@ -1,0 +1,2507 @@
+[
+{
+"id": 2760,
+"label": "GUI:JoinFailedBadPassword",
+"ru": "Не удалось присоединиться - неправильный пароль"
+},
+{
+"id": 2761,
+"label": "GUI:JoinFailedBannedFromRoom",
+"ru": "Не удалось присоединиться - вам запрещено входить в эту комнату"
+},
+{
+"id": 2762,
+"label": "GUI:JoinFailedCRCMismatch",
+"ru": "Не удалось присоединиться - отличается версия игры"
+},
+{
+"id": 2763,
+"label": "GUI:JoinFailedDefault",
+"ru": "ОШИБКА ПОДКЛЮЧЕНИЯ К КОМНАТЕ"
+},
+{
+"id": 2764,
+"label": "GUI:JoinFailedInviteOnly",
+"ru": "Ошибка соединения - в комнату допускаются лишь по приглашениям"
+},
+{
+"id": 2765,
+"label": "GUI:JoinFailedNoConnection",
+"ru": "Не удалось присоединиться - нет соединения с сервером чата"
+},
+{
+"id": 2766,
+"label": "GUI:JoinFailedRoomFull",
+"ru": "Ошибка соединения - комната переполнена"
+},
+{
+"id": 2767,
+"label": "GUI:JoinFailedUnknownLadder",
+"ru": "Не удалось присоединиться - игра использует неизвестную лестницу"
+},
+{
+"id": 2768,
+"label": "GUI:KeyboardOptions",
+"ru": "Клавиатура"
+},
+{
+"id": 2769,
+"label": "GUI:Ladder",
+"ru": "Ладдер"
+},
+{
+"id": 2770,
+"label": "GUI:LadderDetails",
+"ru": "Информация о Ладдере"
+},
+{
+"id": 2771,
+"label": "GUI:LadderFactions",
+"ru": "Разрешенные армейские группировки:"
+},
+{
+"id": 2772,
+"label": "GUI:LadderHasPassword",
+"ru": "Этот ладдер защищен паролем"
+},
+{
+"id": 2773,
+"label": "GUI:LadderLosses",
+"ru": "Ладдер Поражений"
+},
+{
+"id": 2774,
+"label": "GUI:LadderMaps",
+"ru": "Разрешенные карты:"
+},
+{
+"id": 2775,
+"label": "GUI:LadderMaxWins",
+"ru": "Максимум разрешаемых побед: %d"
+},
+{
+"id": 2776,
+"label": "GUI:LadderMinWins",
+"ru": "Минимум требуемых побед: %d"
+},
+{
+"id": 2777,
+"label": "GUI:LadderName",
+"ru": "Название лестницы:"
+},
+{
+"id": 2778,
+"label": "GUI:LadderPassword",
+"ru": "Пароль к лестнице"
+},
+{
+"id": 2779,
+"label": "GUI:LadderPoints",
+"ru": "Ладдер Очков"
+},
+{
+"id": 2780,
+"label": "GUI:LadderRandomFactions",
+"ru": "Случайные армейские группировки:"
+},
+{
+"id": 2781,
+"label": "GUI:LadderRandomMaps",
+"ru": "Случайные карты:"
+},
+{
+"id": 2782,
+"label": "GUI:LadderRank",
+"ru": "Ранговый Ладдер"
+},
+{
+"id": 2783,
+"label": "GUI:LadderURL",
+"ru": "Домашняя Страница: %hs"
+},
+{
+"id": 2784,
+"label": "GUI:LadderWins",
+"ru": "Ладдер Побед"
+},
+{
+"id": 2785,
+"label": "GUI:LanguageFilter",
+"ru": "Языковый фильтр"
+},
+{
+"id": 2786,
+"label": "GUI:LANLobby",
+"ru": "Лобби [ Contra X Бета 2 Патч 1 ]"
+},
+{
+"id": 2787,
+"label": "GUI:LANLobbyMapSelectTags",
+"ru": "Список особенностей:\n\n[Миномётные багги]\n[Ракетные багги]\n[Захват флага]\n\n[Без денег | Без ИИ]\n[Динамическая вода]\n[Поезда]\n\n[Супер-Оружие]\n[Бульдозеры Боссов] "
+},
+{
+"id": 2788,
+"label": "GUI:LANLobbyNotice",
+"ru": "- Для баланса играйте с Турнирным режимом и на 10.000$\n\n- Чтобы не было риска вылета игры на 7-8 человек, все игроки должны сократить ники до 3х символов."
+},
+{
+"id": 2789,
+"label": "GUI:LANLobbyNoticeHeader",
+"ru": "Надеемся, вы останитесь\nигроком онлайна!\nРекомендации:"
+},
+{
+"id": 2790,
+"label": "GUI:LastLadder",
+"ru": "Последный Ладдер"
+},
+{
+"id": 2791,
+"label": "GUI:LastReplay",
+"ru": "Последний повтор"
+},
+{
+"id": 2792,
+"label": "GUI:LastUpdated",
+"ru": "Профиль Игрока Обновлялось В Последний Раз"
+},
+{
+"id": 2793,
+"label": "GUI:LessParticlesFaster",
+"ru": "Минимум частиц (быстрее)"
+},
+{
+"id": 2794,
+"label": "GUI:Level",
+"ru": "Уровень"
+},
+{
+"id": 2795,
+"label": "GUI:LimitArmies",
+"ru": "Лимит Армий"
+},
+{
+"id": 2796,
+"label": "GUI:LimitSuperweapons",
+"ru": "Режим Турнира"
+},
+{
+"id": 2797,
+"label": "GUI:Load",
+"ru": "Загрузить"
+},
+{
+"id": 2798,
+"label": "GUI:LoadGameConfirmation",
+"ru": "Текущие данные игры будут утеряны. Загрузить сохраненную игру?"
+},
+{
+"id": 2799,
+"label": "GUI:Loading",
+"ru": "Загрузка"
+},
+{
+"id": 2800,
+"label": "GUI:LoadReplay",
+"ru": "Загрузить повтор"
+},
+{
+"id": 2801,
+"label": "GUI:LobbyJoined",
+"ru": "Вы присоединились к %ls"
+},
+{
+"id": 2802,
+"label": "GUI:LocaleSelect",
+"ru": "Выберите расположение"
+},
+{
+"id": 2803,
+"label": "GUI:LocalIPDesc",
+"ru": "Местный IP"
+},
+{
+"id": 2804,
+"label": "GUI:LocalPlayerNoMap",
+"ru": "У вас нет карты %ls"
+},
+{
+"id": 2805,
+"label": "GUI:LocalPlayerNoMapWillTransfer",
+"ru": "У вас нет карты %ls. Вы получите ее в начале игры"
+},
+{
+"id": 2806,
+"label": "GUI:Login",
+"ru": "Войти"
+},
+{
+"id": 2807,
+"label": "GUI:Loses",
+"ru": "Поражений"
+},
+{
+"id": 2808,
+"label": "GUI:LossStreak",
+"ru": "Полоса Проигрыша"
+},
+{
+"id": 2809,
+"label": "GUI:LowResFaster",
+"ru": "Низкое разрешение (быстрее)"
+},
+{
+"id": 2810,
+"label": "GUI:LowResSlider",
+"ru": "Качество текстур"
+},
+{
+"id": 2811,
+"label": "GUI:LowTextureDetail",
+"ru": "Низкая детализация текстур"
+},
+{
+"id": 2812,
+"label": "GUI:MapName:",
+"ru": "Карта:"
+},
+{
+"id": 2813,
+"label": "GUI:MapPreview",
+"ru": "Обзор карты"
+},
+{
+"id": 2814,
+"label": "GUI:MatchingProgress",
+"ru": "Ход Быстрого Матча"
+},
+{
+"id": 2815,
+"label": "GUI:MaxDisconnects",
+"ru": "Максимум разрешенных разъединений:"
+},
+{
+"id": 2816,
+"label": "GUI:MaxPing",
+"ru": "Пинг:"
+},
+{
+"id": 2817,
+"label": "GUI:MaxPointPercent",
+"ru": "Максимально разрешенный процент побед:"
+},
+{
+"id": 2818,
+"label": "GUI:MaxSelectionSize",
+"ru": "Одновременно вы можете выбрать только %d боевых единиц"
+},
+{
+"id": 2819,
+"label": "GUI:Medium",
+"ru": "Средний"
+},
+{
+"id": 2820,
+"label": "GUI:MediumAI",
+"ru": "Средний БОТ"
+},
+{
+"id": 2821,
+"label": "GUI:MediumDifficulty",
+"ru": "Нормальный"
+},
+{
+"id": 2822,
+"label": "GUI:MediumDifficultyCaps",
+"ru": "Нормально"
+},
+{
+"id": 2823,
+"label": "GUI:MessagesOn",
+"ru": "Сообщения разрешены"
+},
+{
+"id": 2824,
+"label": "GUI:MinPointPercent",
+"ru": "Требуемый минимальный процент побед:"
+},
+{
+"id": 2825,
+"label": "GUI:MinSpecFailedMessage",
+"ru": "Ваша система не отвечает минимальным требованиям к техническому обеспечению. Сетевая игра может идти медленнее чем обычно"
+},
+{
+"id": 2826,
+"label": "GUI:MinSpecFailedTitle",
+"ru": "ВНИМАНИЕ"
+},
+{
+"id": 2827,
+"label": "GUI:MISC",
+"ru": "Прочее"
+},
+{
+"id": 2828,
+"label": "GUI:MissionDescription",
+"ru": "Описание миссии"
+},
+{
+"id": 2829,
+"label": "GUI:MissionSave",
+"ru": "Миссия началась - %s %d"
+},
+{
+"id": 2830,
+"label": "GUI:Month",
+"ru": "Месяц (MM)"
+},
+{
+"id": 2831,
+"label": "GUI:MoreParticlesSlower",
+"ru": "Максимум частиц (медленнее)"
+},
+{
+"id": 2832,
+"label": "GUI:MOTD",
+"ru": "Сообщение дня"
+},
+{
+"id": 2833,
+"label": "GUI:MouseType",
+"ru": "Тип Мыши"
+},
+{
+"id": 2834,
+"label": "GUI:MoveScrollAnchor",
+"ru": "Передвиньте курсор прокрутки"
+},
+{
+"id": 2835,
+"label": "GUI:Multiplayer",
+"ru": "Сетевая игра"
+},
+{
+"id": 2836,
+"label": "GUI:MusicVolume",
+"ru": "Громкость Музыки"
+},
+{
+"id": 2837,
+"label": "GUI:MustHaveAdminRights",
+"ru": "Для инсталляции патча необходимы полномочия администратора"
+},
+{
+"id": 2838,
+"label": "GUI:MustPatchForOnline",
+"ru": "Вы должны скачать обновление для интерактивной игры C&C Generals"
+},
+{
+"id": 2839,
+"label": "GUI:Mute",
+"ru": "Звук"
+},
+{
+"id": 2840,
+"label": "GUI:MyInfo",
+"ru": "Обо мне"
+},
+{
+"id": 2841,
+"label": "GUI:NATNegotiationFailed",
+"ru": "Невозможно подключиться к другим игрокам"
+},
+{
+"id": 2842,
+"label": "GUI:NeedHumanPlayers",
+"ru": "Чтобы запустить игру нужен игрок, не наблюдатель"
+},
+{
+"id": 2843,
+"label": "GUI:NeedMorePlayers",
+"ru": "Чтобы начать игру вам нужно больше игрок(ов)"
+},
+{
+"id": 2844,
+"label": "GUI:NetgearDelay",
+"ru": "Послать задержку"
+},
+{
+"id": 2845,
+"label": "GUI:Network",
+"ru": "VPN / LAN лобби (сеть)"
+},
+{
+"id": 2846,
+"label": "GUI:NetworkError",
+"ru": "ОШИБКА СЕТИ"
+},
+{
+"id": 2847,
+"label": "GUI:NetworkOptions",
+"ru": "Сеть"
+},
+{
+"id": 2848,
+"label": "GUI:NewGame",
+"ru": "Новая Игра"
+},
+{
+"id": 2849,
+"label": "GUI:NewSaveGame",
+"ru": "===== НОВАЯ ИГРА ====="
+},
+{
+"id": 2850,
+"label": "GUI:NextFrame",
+"ru": "Следующий кадр"
+},
+{
+"id": 2851,
+"label": "GUI:No",
+"ru": "Нет"
+},
+{
+"id": 2852,
+"label": "GUI:NoDynamicLOD",
+"ru": "Отключить Динамический Уровень"
+},
+{
+"id": 2853,
+"label": "GUI:NoFileSelected",
+"ru": "Выберите файл"
+},
+{
+"id": 2854,
+"label": "GUI:NoGameSelected",
+"ru": "Сначала выберите игру"
+},
+{
+"id": 2855,
+"label": "GUI:NoLadder",
+"ru": "Нет Ладдеры"
+},
+{
+"id": 2856,
+"label": "GUI:NonAsianText",
+"ru": "Не азиатский текст"
+},
+{
+"id": 2857,
+"label": "GUI:NotEnoughMoneyToBuild",
+"ru": "У вас недостаточно средств на постройку"
+},
+{
+"id": 2858,
+"label": "GUI:NotEnoughMoneyToUpgrade",
+"ru": "У вас недостаточно средств на модернизацию"
+},
+{
+"id": 2859,
+"label": "GUI:NothingSelected",
+"ru": "Ничего не выбрано"
+},
+{
+"id": 2860,
+"label": "GUI:NotifiedStartIntent",
+"ru": "Других игроков известили о том, что вы хотите начать игру"
+},
+{
+"id": 2861,
+"label": "GUI:NumPlayers",
+"ru": "Игроки:"
+},
+{
+"id": 2862,
+"label": "GUI:NumPlayersOnline",
+"ru": "Всего игроков онлайн: %d"
+},
+{
+"id": 2863,
+"label": "GUI:Objectives:",
+"ru": "Цели:"
+},
+{
+"id": 2864,
+"label": "GUI:Observer",
+"ru": "Наблюдатель"
+},
+{
+"id": 2865,
+"label": "GUI:Ok",
+"ru": "ОК"
+},
+{
+"id": 2866,
+"label": "GUI:OlderReplayVersion",
+"ru": "Загрузка может не отображать моменты правильно, продолжить?"
+},
+{
+"id": 2867,
+"label": "GUI:OlderReplayVersionTitle",
+"ru": "Старые моменты игры"
+},
+{
+"id": 2868,
+"label": "GUI:Online",
+"ru": "В сети"
+},
+{
+"id": 2869,
+"label": "GUI:OnlineIPAddresses",
+"ru": "Онлайн IP:"
+},
+{
+"id": 2870,
+"label": "GUI:Open",
+"ru": "Открыто"
+},
+{
+"id": 2871,
+"label": "GUI:OptionsDescription",
+"ru": "Отобразить Диалог игровых опций"
+},
+{
+"id": 2872,
+"label": "GUI:OverchargeExhausted",
+"ru": "[ Дальнейшая перегрузка реактора невозможна ]"
+},
+{
+"id": 2873,
+"label": "GUI:OverwriteReplay",
+"ru": "Перезаписать?"
+},
+{
+"id": 2874,
+"label": "GUI:OverwriteReplayTitle",
+"ru": "Перезаписать"
+},
+{
+"id": 2875,
+"label": "GUI:OverwriteSaveConfirmation",
+"ru": "Переписать существующий файл?"
+},
+{
+"id": 2876,
+"label": "GUI:ParkingPlacesFull",
+"ru": "Все места для парковки заняты"
+},
+{
+"id": 2877,
+"label": "GUI:ParticleCap",
+"ru": "Частицы"
+},
+{
+"id": 2878,
+"label": "GUI:Password",
+"ru": "Пароль"
+},
+{
+"id": 2879,
+"label": "GUI:PatchAvailable",
+"ru": "ОБНОВЛЕНИЕ ДОСТУПНО"
+},
+{
+"id": 2880,
+"label": "GUI:Pause",
+"ru": "Пауза"
+},
+{
+"id": 2881,
+"label": "GUI:PerformanceTestingMessage",
+"ru": "Подождите, идет тестирование системы и определение оптимальных настроек"
+},
+{
+"id": 2882,
+"label": "GUI:PerformanceTestingTitle",
+"ru": "Тест производительности системы"
+},
+{
+"id": 2883,
+"label": "GUI:Persona",
+"ru": "ПЕРСОНА"
+},
+{
+"id": 2884,
+"label": "GUI:Play",
+"ru": "Играть"
+},
+{
+"id": 2885,
+"label": "GUI:Player",
+"ru": "Игрок"
+},
+{
+"id": 2886,
+"label": "GUI:Player'sName",
+"ru": "Имя Оппонента"
+},
+{
+"id": 2887,
+"label": "GUI:PlayerAlive",
+"ru": "Играющий"
+},
+{
+"id": 2888,
+"label": "GUI:PlayerDead",
+"ru": "Побеждённый"
+},
+{
+"id": 2889,
+"label": "GUI:PlayerGone",
+"ru": "Игрок ушел"
+},
+{
+"id": 2890,
+"label": "GUI:PlayerHasBeenDefeated",
+"ru": "%ls ===РАЗБИТ==="
+},
+{
+"id": 2891,
+"label": "GUI:PlayerInfo",
+"ru": "ИНФО ИГРОКА"
+},
+{
+"id": 2892,
+"label": "GUI:PlayerName",
+"ru": "Ник:"
+},
+{
+"id": 2893,
+"label": "GUI:PlayerNoMap",
+"ru": "%ls нет карты %ls"
+},
+{
+"id": 2894,
+"label": "GUI:PlayerNoMapWillTransfer",
+"ru": "У %ls нет карты %ls. Она будет передана в начале игры"
+},
+{
+"id": 2895,
+"label": "GUI:PlayerObserverGone",
+"ru": "Наблюдатель покинул игру"
+},
+{
+"id": 2896,
+"label": "GUI:Players",
+"ru": "Игроки"
+},
+{
+"id": 2897,
+"label": "GUI:PlayerStatistics",
+"ru": "%hs, из %ls"
+},
+{
+"id": 2898,
+"label": "GUI:PleaseEnterWOLInfo",
+"ru": "Пожалуйста введите информацию"
+},
+{
+"id": 2899,
+"label": "GUI:Preview",
+"ru": "Карта"
+},
+{
+"id": 2900,
+"label": "GUI:ProductionQueueFull",
+"ru": "Производственные мощности подразделения заполнены"
+},
+{
+"id": 2901,
+"label": "GUI:ProGenHonor",
+"ru": "ЛОКАЛИЗАЦИЮ СДЕЛАЛ\nМАСТЕР ЭЛИТЭР\n\nКРАСАВА ЖЁСТКО!!!"
+},
+{
+"id": 2902,
+"label": "GUI:Progress",
+"ru": "Прогресс"
+},
+{
+"id": 2903,
+"label": "GUI:PSCannotConnect",
+"ru": "Не удалось подключиться к серверу постоянного хранения"
+},
+{
+"id": 2904,
+"label": "GUI:PSErrorTitle",
+"ru": "ОШИБКА ПОСТОЯННОГО ХРАНЕНИЯ"
+},
+{
+"id": 2905,
+"label": "GUI:QMAborted",
+"ru": "Совпадение отменено"
+},
+{
+"id": 2906,
+"label": "GUI:QMWinStreak",
+"ru": "Полоса побед в Быстром Матче"
+},
+{
+"id": 2907,
+"label": "GUI:QuickMatch",
+"ru": "Быстрый матч"
+},
+{
+"id": 2908,
+"label": "GUI:QuickMatch800x600",
+"ru": "Быстрый Поединок требует разрешения 800 x 600. Переключите"
+},
+{
+"id": 2909,
+"label": "GUI:QuickMatchTitle",
+"ru": "Быстрый Матч"
+},
+{
+"id": 2910,
+"label": "GUI:QuitPopupMessage",
+"ru": "Вы уверены, что хотите выйти?"
+},
+{
+"id": 2911,
+"label": "GUI:QuitPopupTitle",
+"ru": "Выйти в лобби?"
+},
+{
+"id": 2912,
+"label": "GUI:QuitToDesktop",
+"ru": "ВЕРНУТЬСЯ НА РАБОЧИЙ СТОЛ"
+},
+{
+"id": 2913,
+"label": "GUI:QuitToDesktopConf",
+"ru": "Хотите вернуться на Рабочий Стол?"
+},
+{
+"id": 2914,
+"label": "GUI:RallyPointNoPath",
+"ru": "Нельзя установить там точку выхода"
+},
+{
+"id": 2915,
+"label": "GUI:RallyPointObjectsInTheWay",
+"ru": "Нельзя установить там точку выхода, тк путь преграждают объекты"
+},
+{
+"id": 2916,
+"label": "GUI:RallyPointSet",
+"ru": "Точка выхода установлена"
+},
+{
+"id": 2917,
+"label": "GUI:Random",
+"ru": "Случайно"
+},
+{
+"id": 2918,
+"label": "GUI:RandomSide",
+"ru": "Случайный"
+},
+{
+"id": 2919,
+"label": "GUI:Rank",
+"ru": "Ранг"
+},
+{
+"id": 2920,
+"label": "GUI:Rank1Required",
+"ru": "РАНГ 1"
+},
+{
+"id": 2921,
+"label": "GUI:Rank3Required",
+"ru": "РАНГ 3"
+},
+{
+"id": 2922,
+"label": "GUI:Rank8Required",
+"ru": "РАНГ 5"
+},
+{
+"id": 2923,
+"label": "GUI:RecentSave",
+"ru": "Последнее сохранение"
+},
+{
+"id": 2924,
+"label": "GUI:ReducedColor",
+"ru": "16 битный цвет"
+},
+{
+"id": 2925,
+"label": "GUI:Refresh",
+"ru": "Обновить"
+},
+{
+"id": 2926,
+"label": "GUI:Rehost",
+"ru": "Сыграть снова?"
+},
+{
+"id": 2927,
+"label": "GUI:RemainingSkillPoints",
+"ru": "Очки повышений"
+},
+{
+"id": 2928,
+"label": "GUI:RememberInfo",
+"ru": "Запомнить мою информацию"
+},
+{
+"id": 2929,
+"label": "GUI:RememberPassword",
+"ru": "Запомнить мой пароль"
+},
+{
+"id": 2930,
+"label": "GUI:RemoteIPDesc",
+"ru": "Удаленный IP "
+},
+{
+"id": 2931,
+"label": "GUI:RemoveBuddy",
+"ru": "Удалить товарища"
+},
+{
+"id": 2932,
+"label": "GUI:ReplayCamera",
+"ru": "Камера реплеев"
+},
+{
+"id": 2933,
+"label": "GUI:ReplaySaved",
+"ru": "Повтор сохранен"
+},
+{
+"id": 2934,
+"label": "GUI:Reset",
+"ru": "Сбросить"
+},
+{
+"id": 2935,
+"label": "GUI:ResetAll",
+"ru": "Сбросить все"
+},
+{
+"id": 2936,
+"label": "GUI:ResetFPS",
+"ru": "Установить FPS по умолчанию"
+},
+{
+"id": 2937,
+"label": "GUI:ResetHonors",
+"ru": "Обнулить статистику"
+},
+{
+"id": 2938,
+"label": "GUI:Resolution",
+"ru": "Разрешение"
+},
+{
+"id": 2939,
+"label": "GUI:Resolution0",
+"ru": "1024х768"
+},
+{
+"id": 2940,
+"label": "GUI:Resolution1",
+"ru": "800х600"
+},
+{
+"id": 2941,
+"label": "GUI:Resolution2",
+"ru": "640х480"
+},
+{
+"id": 2942,
+"label": "GUI:ResourcesCollected",
+"ru": "Ресурсов \n собрано"
+},
+{
+"id": 2943,
+"label": "GUI:RestartConfirmation",
+"ru": "Вы уверены, что хотите перезапустить игру?"
+},
+{
+"id": 2944,
+"label": "GUI:RestartConfirmationTitle",
+"ru": "Заново?"
+},
+{
+"id": 2945,
+"label": "GUI:RestartGame",
+"ru": "Перезапуск"
+},
+{
+"id": 2946,
+"label": "GUI:RestartMission",
+"ru": "Перезапустить миссию"
+},
+{
+"id": 2947,
+"label": "GUI:Retaliation",
+"ru": "Отключи эту кнопку чтобы отряды не отвечали на огонь"
+},
+{
+"id": 2948,
+"label": "GUI:RetaliationTitle",
+"ru": "Ответный огонь"
+},
+{
+"id": 2949,
+"label": "GUI:Retry",
+"ru": "Переиграть"
+},
+{
+"id": 2950,
+"label": "GUI:ReturnGraphicsToPreviousSettings",
+"ru": "Восстановить прежний уровень детализации графики"
+},
+{
+"id": 2951,
+"label": "GUI:ReturnToGame",
+"ru": "Закрыть меню ESC"
+},
+{
+"id": 2952,
+"label": "GUI:SandboxMode",
+"ru": "Вход в режим песочницы..."
+},
+{
+"id": 2953,
+"label": "GUI:SandboxWarning",
+"ru": "При повторном Щелчке Старта откроется игра начального уровня"
+},
+{
+"id": 2954,
+"label": "GUI:Save",
+"ru": "Сохранить"
+},
+{
+"id": 2955,
+"label": "GUI:SaveAndContinue",
+"ru": "ПРОДОЛЖИТЬ"
+},
+{
+"id": 2956,
+"label": "GUI:SaveAndExit",
+"ru": "СОХРАНИТЬ И ВЫЙТИ"
+},
+{
+"id": 2957,
+"label": "GUI:SaveAndLoad",
+"ru": "Сохранить/Загрузить"
+},
+{
+"id": 2958,
+"label": "GUI:SaveCamera",
+"ru": "Сохранить камеру в повторах"
+},
+{
+"id": 2959,
+"label": "GUI:SaveDate",
+"ru": "Дата"
+},
+{
+"id": 2960,
+"label": "GUI:SaveReplay",
+"ru": "Сохранить повтор"
+},
+{
+"id": 2961,
+"label": "GUI:SaveTime",
+"ru": "Время"
+},
+{
+"id": 2962,
+"label": "GUI:SaveView1",
+"ru": "Установить Закладку 1"
+},
+{
+"id": 2963,
+"label": "GUI:SaveView1Description",
+"ru": "Установить закладку на карте 1"
+},
+{
+"id": 2964,
+"label": "GUI:SaveView2",
+"ru": "Установить Закладку 2"
+},
+{
+"id": 2965,
+"label": "GUI:SaveView2Description",
+"ru": "Установить закладку на карте 2"
+},
+{
+"id": 2966,
+"label": "GUI:SaveView3",
+"ru": "Установить Закладку 3 "
+},
+{
+"id": 2967,
+"label": "GUI:SaveView3Description",
+"ru": "Установить закладку на карте 3"
+},
+{
+"id": 2968,
+"label": "GUI:SaveView4",
+"ru": "Установить Закладку 4"
+},
+{
+"id": 2969,
+"label": "GUI:SaveView4Description",
+"ru": "Установить закладку на карте 4"
+},
+{
+"id": 2970,
+"label": "GUI:Scatter",
+"ru": "Рассредоточиться"
+},
+{
+"id": 2971,
+"label": "GUI:ScatterDescription",
+"ru": "Разбросайте выделенные объекты"
+},
+{
+"id": 2972,
+"label": "GUI:Score",
+"ru": "Счёт"
+},
+{
+"id": 2973,
+"label": "GUI:ScreenCapture",
+"ru": "Снимок заснят в файл `%s`"
+},
+{
+"id": 2974,
+"label": "GUI:ScreenshotCapture",
+"ru": "Снимок экрана"
+},
+{
+"id": 2975,
+"label": "GUI:ScreenshotCaptureDescription",
+"ru": "Сделать снимок игрового экрана"
+},
+{
+"id": 2976,
+"label": "GUI:ScrollAnchor",
+"ru": "Курсор прокрутки"
+},
+{
+"id": 2977,
+"label": "GUI:ScrollSpeed",
+"ru": "Скорость прокрутки карты"
+},
+{
+"id": 2978,
+"label": "GUI:SelectAGame",
+"ru": "Игра"
+},
+{
+"id": 2979,
+"label": "GUI:SelectAll",
+"ru": "Выбрать все"
+},
+{
+"id": 2980,
+"label": "GUI:SelectAllAircraft",
+"ru": "Выбрать Все Самолеты"
+},
+{
+"id": 2981,
+"label": "GUI:SelectAllDescription",
+"ru": "Выбирает все военные подразделения"
+},
+{
+"id": 2982,
+"label": "GUI:SelectAMapLowerCase",
+"ru": "Выбор карты"
+},
+{
+"id": 2983,
+"label": "GUI:SelectDifficulty",
+"ru": "Уровень сложности"
+},
+{
+"id": 2984,
+"label": "GUI:SelectedAcrossMap",
+"ru": "***Выбраны юниты со всей карты***"
+},
+{
+"id": 2985,
+"label": "GUI:SelectedAcrossScreen",
+"ru": "*Выбраны юниты на экране*"
+},
+{
+"id": 2986,
+"label": "GUI:SELECTION",
+"ru": "Выбор"
+},
+{
+"id": 2987,
+"label": "GUI:SelectNextUnit",
+"ru": "Следующий Объект"
+},
+{
+"id": 2988,
+"label": "GUI:SelectNextUnitDescription",
+"ru": "Выбор следующего объекта"
+},
+{
+"id": 2989,
+"label": "GUI:SelectNextWorker",
+"ru": "Следующий Рабочий"
+},
+{
+"id": 2990,
+"label": "GUI:SelectNextWorkerDescription",
+"ru": "Выбор следующего рабочего"
+},
+{
+"id": 2991,
+"label": "GUI:SelectNone",
+"ru": "Ничего не выбирать"
+},
+{
+"id": 2992,
+"label": "GUI:SelectPrevUnit",
+"ru": "Предыдущий Оьъект"
+},
+{
+"id": 2993,
+"label": "GUI:SelectPrevUnitDescription",
+"ru": "Выбор предыдущего подразделения"
+},
+{
+"id": 2994,
+"label": "GUI:SelectPrevWorker",
+"ru": "Предыдущий Рабочий"
+},
+{
+"id": 2995,
+"label": "GUI:SelectPrevWorkerDescription",
+"ru": "Выбор предыдущего рабочего"
+},
+{
+"id": 2996,
+"label": "GUI:SelectTeam0",
+"ru": "Выбрать команду 0"
+},
+{
+"id": 2997,
+"label": "GUI:SelectTeam0Description",
+"ru": "Выбор членов команды 0"
+},
+{
+"id": 2998,
+"label": "GUI:SelectTeam1",
+"ru": "Выбрать команду 1"
+},
+{
+"id": 2999,
+"label": "GUI:SelectTeam1Description",
+"ru": "Выбор членов команды 1"
+},
+{
+"id": 3000,
+"label": "GUI:SelectTeam2",
+"ru": "Выбрать команду 2"
+},
+{
+"id": 3001,
+"label": "GUI:SelectTeam2Description",
+"ru": "Выбор членов команды 2"
+},
+{
+"id": 3002,
+"label": "GUI:SelectTeam3",
+"ru": "Выбрать команду 3"
+},
+{
+"id": 3003,
+"label": "GUI:SelectTeam3Description",
+"ru": "Выбор членов команды 3"
+},
+{
+"id": 3004,
+"label": "GUI:SelectTeam4",
+"ru": "Выбрать команду 4"
+},
+{
+"id": 3005,
+"label": "GUI:SelectTeam4Description",
+"ru": "Выбор членов команды 4"
+},
+{
+"id": 3006,
+"label": "GUI:SelectTeam5",
+"ru": "Выбрать команду 5"
+},
+{
+"id": 3007,
+"label": "GUI:SelectTeam5Description",
+"ru": "Выбор членов команды 5"
+},
+{
+"id": 3008,
+"label": "GUI:SelectTeam6",
+"ru": "Выбрать команду 6"
+},
+{
+"id": 3009,
+"label": "GUI:SelectTeam6Description",
+"ru": "Выбор членов команды 6"
+},
+{
+"id": 3010,
+"label": "GUI:SelectTeam7",
+"ru": "Выбрать команду 7"
+},
+{
+"id": 3011,
+"label": "GUI:SelectTeam7Description",
+"ru": "Выбор членов команды 7"
+},
+{
+"id": 3012,
+"label": "GUI:SelectTeam8",
+"ru": "Выбрать команду 8"
+},
+{
+"id": 3013,
+"label": "GUI:SelectTeam8Description",
+"ru": "Выбор членов команды 8"
+},
+{
+"id": 3014,
+"label": "GUI:SelectTeam9",
+"ru": "Выбрать команду 9"
+},
+{
+"id": 3015,
+"label": "GUI:SelectTeam9Description",
+"ru": "Выбор членов команды 9"
+},
+{
+"id": 3016,
+"label": "GUI:SendDelay",
+"ru": "Послать Задержку"
+},
+{
+"id": 3017,
+"label": "GUI:Server",
+"ru": "Сервер"
+},
+{
+"id": 3018,
+"label": "GUI:SetLocale",
+"ru": "Установить расположение"
+},
+{
+"id": 3019,
+"label": "GUI:Setup",
+"ru": "НАСТРОЙКА"
+},
+{
+"id": 3020,
+"label": "GUI:SFXVolume",
+"ru": "Громкость эффектов"
+},
+{
+"id": 3021,
+"label": "GUI:Shadows",
+"ru": "Тени"
+},
+{
+"id": 3022,
+"label": "GUI:Shadows2D",
+"ru": "2д Тени"
+},
+{
+"id": 3023,
+"label": "GUI:Shadows3D",
+"ru": "3д Тени"
+},
+{
+"id": 3024,
+"label": "GUI:ShortDescription",
+"ru": "Короткое описание этой игры:"
+},
+{
+"id": 3025,
+"label": "GUI:ShowBehindBuildings",
+"ru": "Отображение объектов за зданиями включено"
+},
+{
+"id": 3026,
+"label": "GUI:ShowProps",
+"ru": "Показывать реквизит"
+},
+{
+"id": 3027,
+"label": "GUI:SinglePlayer",
+"ru": "Один игрок"
+},
+{
+"id": 3028,
+"label": "GUI:Skirmish",
+"ru": "Перестрелка "
+},
+{
+"id": 3029,
+"label": "GUI:SkirmishLower",
+"ru": "Свободный и настраиваемый режим игры"
+},
+{
+"id": 3030,
+"label": "GUI:Slower",
+"ru": "Медленнее"
+},
+{
+"id": 3031,
+"label": "GUI:SlowGameSpeed",
+"ru": "Медленно"
+},
+{
+"id": 3032,
+"label": "GUI:SmoothWater",
+"ru": "Ровные края воды"
+},
+{
+"id": 3033,
+"label": "GUI:SocketError",
+"ru": "Сбой подключения к сети, проверьте соединение"
+},
+{
+"id": 3034,
+"label": "GUI:SortAlpha",
+"ru": "Имя"
+},
+{
+"id": 3035,
+"label": "GUI:SortPing",
+"ru": "Соединение"
+},
+{
+"id": 3036,
+"label": "GUI:SpecialAbilityDetonateCharges",
+"ru": "Взорвать заряд"
+},
+{
+"id": 3037,
+"label": "GUI:SpecialAbilityGuidedMissiles",
+"ru": "Ракеты с лазерным наведением"
+},
+{
+"id": 3038,
+"label": "GUI:Start",
+"ru": "Начать"
+},
+{
+"id": 3039,
+"label": "GUI:Stats",
+"ru": "Личность"
+},
+{
+"id": 3040,
+"label": "GUI:Status",
+"ru": "Статус"
+},
+{
+"id": 3041,
+"label": "GUI:Stop",
+"ru": "Остановить"
+},
+{
+"id": 3042,
+"label": "GUI:StopObject",
+"ru": "Остановить объект  "
+},
+{
+"id": 3043,
+"label": "GUI:StopObjectDescription",
+"ru": "Остановить выбранные объект(ы)"
+},
+{
+"id": 3044,
+"label": "GUI:Strat",
+"ru": "Стратегия"
+},
+{
+"id": 3045,
+"label": "GUI:Struct",
+"ru": "Структура"
+},
+{
+"id": 3046,
+"label": "GUI:SuperweaponCloning",
+"ru": "Клонирование"
+},
+{
+"id": 3047,
+"label": "GUI:SuperweaponComandoParadrop",
+"ru": "Сброс Киборга-Командо"
+},
+{
+"id": 3048,
+"label": "GUI:SuperweaponCrateDrop",
+"ru": "Выброс снабжения"
+},
+{
+"id": 3049,
+"label": "GUI:SuperweaponDemoralize",
+"ru": "Деморализовать"
+},
+{
+"id": 3050,
+"label": "GUI:SuperWeaponHatfVMissile",
+"ru": "Ракета Хатф-V"
+},
+{
+"id": 3051,
+"label": "GUI:SuperweaponICBMMissile",
+"ru": "МБР"
+},
+{
+"id": 3052,
+"label": "GUI:SuperweaponScudStormSmall",
+"ru": "Ракета «СКАД»"
+},
+{
+"id": 3053,
+"label": "GUI:SuperweaponSpectreGunship",
+"ru": "Штурмовик «Спектр»"
+},
+{
+"id": 3054,
+"label": "GUI:SuperweaponStrategicBombing",
+"ru": "Бомбардировка"
+},
+{
+"id": 3055,
+"label": "GUI:SuperweaponTankParadrop",
+"ru": "Танковый десант"
+},
+{
+"id": 3056,
+"label": "GUI:SuperweaponTerrorCell",
+"ru": "Засада смертников"
+},
+{
+"id": 3057,
+"label": "GUI:Surrender",
+"ru": "Сдаться"
+},
+{
+"id": 3058,
+"label": "GUI:SurrenderConfirmation",
+"ru": "Ты уверен, что хочешь сдаться?"
+},
+{
+"id": 3059,
+"label": "GUI:SurrenderConfirmationTitle",
+"ru": "Сдаться?"
+},
+{
+"id": 3060,
+"label": "GUI:SystemMaps",
+"ru": "Офиц. карты"
+},
+{
+"id": 3061,
+"label": "GUI:Tac",
+"ru": "Тактика"
+},
+{
+"id": 3062,
+"label": "GUI:TankTreads",
+"ru": "Следы машин"
+},
+{
+"id": 3063,
+"label": "GUI:TAUNT",
+"ru": "Насмешка"
+},
+{
+"id": 3064,
+"label": "GUI:Team",
+"ru": "Команда"
+},
+{
+"id": 3065,
+"label": "GUI:TestBrowser",
+"ru": "Протестировать браузер"
+},
+{
+"id": 3066,
+"label": "GUI:TextureHigh",
+"ru": "Высокое Качество "
+},
+{
+"id": 3067,
+"label": "GUI:TextureLow",
+"ru": "Низкое Качество "
+},
+{
+"id": 3068,
+"label": "GUI:TextureMedium",
+"ru": "Среднее Качество"
+},
+{
+"id": 3069,
+"label": "GUI:TimeAM",
+"ru": "утра"
+},
+{
+"id": 3070,
+"label": "GUI:TimeInMilliseconds",
+"ru": "%d мс"
+},
+{
+"id": 3071,
+"label": "GUI:TimePM",
+"ru": "дня"
+},
+{
+"id": 3072,
+"label": "GUI:ToggleControlBar",
+"ru": "Переключить Панель Управления"
+},
+{
+"id": 3073,
+"label": "GUI:ToggleControlBarDescription",
+"ru": "Панель управления игрой включена/выключена"
+},
+{
+"id": 3074,
+"label": "GUI:ToggleLetterbox",
+"ru": "Переключить Ящик Писем"
+},
+{
+"id": 3075,
+"label": "GUI:ToggleLetterboxDescription",
+"ru": "Режим почтового ящика включен/выключен"
+},
+{
+"id": 3076,
+"label": "GUI:ToggleOnOff",
+"ru": "Визуальные эффекты"
+},
+{
+"id": 3077,
+"label": "GUI:TooManyBeacons",
+"ru": "Простите, вы не можете больше устанавливать маяки"
+},
+{
+"id": 3078,
+"label": "GUI:TooManyPlayers",
+"ru": "Эта карта поддерживает только %d игроков"
+},
+{
+"id": 3079,
+"label": "GUI:TOS",
+"ru": "Условия соглашения"
+},
+{
+"id": 3080,
+"label": "GUI:TotalBuddys",
+"ru": "Всего товарищей"
+},
+{
+"id": 3081,
+"label": "GUI:TotalBuilt",
+"ru": "Всего построено"
+},
+{
+"id": 3082,
+"label": "GUI:TotalDeaths",
+"ru": "Всего смертей"
+},
+{
+"id": 3083,
+"label": "GUI:TotalDesyncs",
+"ru": "Рассинхронизаций"
+},
+{
+"id": 3084,
+"label": "GUI:TotalKills",
+"ru": "Всего убито"
+},
+{
+"id": 3085,
+"label": "GUI:TRAINING",
+"ru": "Тренировка"
+},
+{
+"id": 3086,
+"label": "GUI:TransferWarning",
+"ru": "Предупреждение: если вы собираетесь получить\n карту с измененным кодом (map.ini),\n не забудьте перезапустить игру после\n передачи или игра выдаст рассинхрон."
+},
+{
+"id": 3087,
+"label": "GUI:TreeSway",
+"ru": "Анимация деревьев"
+},
+{
+"id": 3088,
+"label": "GUI:TryAgain",
+"ru": "Попробуйте Заново"
+},
+{
+"id": 3089,
+"label": "GUI:TypeSelect",
+"ru": "Выбор типа"
+},
+{
+"id": 3090,
+"label": "GUI:TypeSelectDescription",
+"ru": "Выбирает подразделения по типу. Двойной щелчок левой кнопкой мыши на подразделении отбирает одинаковые по типу подразделения"
+},
+{
+"id": 3091,
+"label": "GUI:Unignore",
+"ru": "Не игнорировать"
+},
+{
+"id": 3092,
+"label": "GUI:UnitMaxedOut",
+"ru": "У вас уже есть максимум для этого подразделения"
+},
+{
+"id": 3093,
+"label": "GUI:Units",
+"ru": "Юниты"
+},
+{
+"id": 3094,
+"label": "GUI:UnitsBuilt",
+"ru": "Юнитов \n создано"
+},
+{
+"id": 3095,
+"label": "GUI:UnitsKilled",
+"ru": "Юнитов \n уничтожено"
+},
+{
+"id": 3096,
+"label": "GUI:UnitsKilledObs",
+"ru": "Юнитов уничтожено:"
+},
+{
+"id": 3097,
+"label": "GUI:UnitsLost",
+"ru": "Юнитов \n потеряно"
+},
+{
+"id": 3098,
+"label": "GUI:UnitsLostObs",
+"ru": "Юнитов потеряно:"
+},
+{
+"id": 3099,
+"label": "GUI:UnitsObs",
+"ru": "Юниты:"
+},
+{
+"id": 3100,
+"label": "GUI:UnknownConnectionState",
+"ru": "Состояние ТСА/Брандмауэра неизвестно"
+},
+{
+"id": 3101,
+"label": "GUI:UnknownLadder",
+"ru": "Неизвестный Ладдер"
+},
+{
+"id": 3102,
+"label": "GUI:UnlockMaxFPS",
+"ru": "Неограниченный FPS"
+},
+{
+"id": 3103,
+"label": "GUI:USA",
+"ru": "США"
+},
+{
+"id": 3104,
+"label": "GUI:USAAllies",
+"ru": "Союзники США"
+},
+{
+"id": 3105,
+"label": "GUI:USAEnemies",
+"ru": "Противники США"
+},
+{
+"id": 3106,
+"label": "GUI:UseAccount",
+"ru": "Использовать учетную запись"
+},
+{
+"id": 3107,
+"label": "GUI:UseCamera",
+"ru": "Использовать сохраненную камеру"
+},
+{
+"id": 3108,
+"label": "GUI:UserMaps",
+"ru": "Неофиц. карты"
+},
+{
+"id": 3109,
+"label": "GUI:Username",
+"ru": "Ник"
+},
+{
+"id": 3110,
+"label": "GUI:UseStats",
+"ru": "Таблица Рекордов"
+},
+{
+"id": 3111,
+"label": "GUI:Victory",
+"ru": "Победа"
+},
+{
+"id": 3112,
+"label": "GUI:ViewTeam0",
+"ru": "Центрировать команду 0"
+},
+{
+"id": 3113,
+"label": "GUI:ViewTeam0Description",
+"ru": "Выбор и обзор по центру команды 0"
+},
+{
+"id": 3114,
+"label": "GUI:ViewTeam1",
+"ru": "Центрировать команду 1"
+},
+{
+"id": 3115,
+"label": "GUI:ViewTeam1Description",
+"ru": "Выбор и обзор по центру команды 1"
+},
+{
+"id": 3116,
+"label": "GUI:ViewTeam2",
+"ru": "Центрировать команду 2"
+},
+{
+"id": 3117,
+"label": "GUI:ViewTeam2Description",
+"ru": "Выбор и обзор по центру команды 2"
+},
+{
+"id": 3118,
+"label": "GUI:ViewTeam3",
+"ru": "Центрировать команду 3"
+},
+{
+"id": 3119,
+"label": "GUI:ViewTeam3Description",
+"ru": "Выбор и обзор по центру команды 3"
+},
+{
+"id": 3120,
+"label": "GUI:ViewTeam4",
+"ru": "Центрировать команду 4"
+},
+{
+"id": 3121,
+"label": "GUI:ViewTeam4Description",
+"ru": "Выбор и обзор по центру команды 4"
+},
+{
+"id": 3122,
+"label": "GUI:ViewTeam5",
+"ru": "Центрировать команду 5"
+},
+{
+"id": 3123,
+"label": "GUI:ViewTeam5Description",
+"ru": "Выбор и обзор по центру команды 5"
+},
+{
+"id": 3124,
+"label": "GUI:ViewTeam6",
+"ru": "Центрировать команду 6"
+},
+{
+"id": 3125,
+"label": "GUI:ViewTeam6Description",
+"ru": "Выбор и обзор по центру команды 6"
+},
+{
+"id": 3126,
+"label": "GUI:ViewTeam7",
+"ru": "Центрировать команду 7"
+},
+{
+"id": 3127,
+"label": "GUI:ViewTeam7Description",
+"ru": "Выбор и обзор по центру команды 7"
+},
+{
+"id": 3128,
+"label": "GUI:ViewTeam8",
+"ru": "Центрировать команду 8"
+},
+{
+"id": 3129,
+"label": "GUI:ViewTeam8Description",
+"ru": "Выбор и обзор по центру команды 8"
+},
+{
+"id": 3130,
+"label": "GUI:ViewTeam9",
+"ru": "Центрировать команду 9"
+},
+{
+"id": 3131,
+"label": "GUI:ViewTeam9Description",
+"ru": "Выбор и обзор по центру команды 9"
+},
+{
+"id": 3132,
+"label": "GUI:ViewView1",
+"ru": "Просмотреть Закладку 1"
+},
+{
+"id": 3133,
+"label": "GUI:ViewView1Description",
+"ru": "Просмотр позиции на карте 1"
+},
+{
+"id": 3134,
+"label": "GUI:ViewView2",
+"ru": "Просмотреть Закладку 2"
+},
+{
+"id": 3135,
+"label": "GUI:ViewView2Description",
+"ru": "Просмотр позиции на карте 2"
+},
+{
+"id": 3136,
+"label": "GUI:ViewView3",
+"ru": "Просмотреть Закладку 3"
+},
+{
+"id": 3137,
+"label": "GUI:ViewView3Description",
+"ru": "Просмотр позиции на карте 3"
+},
+{
+"id": 3138,
+"label": "GUI:ViewView4",
+"ru": "Просмотреть Закладку 4"
+},
+{
+"id": 3139,
+"label": "GUI:ViewView4Description",
+"ru": "Просмотр позиции на карте 4"
+},
+{
+"id": 3140,
+"label": "GUI:VoiceVolume",
+"ru": "Громкость Голоса"
+},
+{
+"id": 3141,
+"label": "GUI:WaitingForMangledPort",
+"ru": "Ожидание номера порта"
+},
+{
+"id": 3142,
+"label": "GUI:WaitingForManglerResponse",
+"ru": "Ожидание ответа внешнего Интернет Провайдера"
+},
+{
+"id": 3143,
+"label": "GUI:WaitingForResponse",
+"ru": "Ожидание пробного ответа"
+},
+{
+"id": 3144,
+"label": "GUI:WaitingToBeginConnection",
+"ru": "Ожидание начала соединения"
+},
+{
+"id": 3145,
+"label": "GUI:WaterWaves",
+"ru": "Волны на воде"
+},
+{
+"id": 3146,
+"label": "GUI:WeatherEffects",
+"ru": "Погодные Эффекты"
+},
+{
+"id": 3147,
+"label": "GUI:WestwoodPacific",
+"ru": "Тихоокеанский регион"
+},
+{
+"id": 3148,
+"label": "GUI:WidenSearch",
+"ru": "Расширить поиск"
+},
+{
+"id": 3149,
+"label": "GUI:WinLoss",
+"ru": "Победа/Поражение"
+},
+{
+"id": 3150,
+"label": "GUI:WinnersLastWeek",
+"ru": "ПОБЕДИТЕЛИ ПОСЛЕДНЕЙ НЕДЕЛИ"
+},
+{
+"id": 3151,
+"label": "GUI:WinnersToday",
+"ru": "СЕГОДНЯШНИЕ ПОБЕДИТЕЛИ"
+},
+{
+"id": 3152,
+"label": "GUI:Wins",
+"ru": "Побед"
+},
+{
+"id": 3153,
+"label": "GUI:WinStreak",
+"ru": "Полоса Выигрыша"
+},
+{
+"id": 3154,
+"label": "GUI:WOLIconKey",
+"ru": "Клавиша Иконки"
+},
+{
+"id": 3155,
+"label": "GUI:WOLLogin",
+"ru": "ВХОД В ГЕНЕРАЛЫ ОНЛАЙН"
+},
+{
+"id": 3156,
+"label": "GUI:WOLStatus",
+"ru": "Статус игры C&C Generals в режиме онлайн"
+},
+{
+"id": 3157,
+"label": "GUI:WOLWelcome",
+"ru": "Добро пожаловать, генерал %hs"
+},
+{
+"id": 3158,
+"label": "GUI:WorldBuilder",
+"ru": "Редактор карт"
+},
+{
+"id": 3159,
+"label": "GUI:WorldBuilderLoadFailed",
+"ru": "Ошибка загрузки WorldBuilder-а"
+},
+{
+"id": 3160,
+"label": "GUI:X",
+"ru": "Х"
+},
+{
+"id": 3161,
+"label": "GUI:Year",
+"ru": "Год (YYYY)"
+},
+{
+"id": 3162,
+"label": "GUI:Yes",
+"ru": "Да"
+},
+{
+"id": 3163,
+"label": "GUI:YouAreVictorious",
+"ru": "Вы одержали Победу!"
+},
+{
+"id": 3164,
+"label": "GUI:YouHaveBeenDefeated",
+"ru": "Вы потерпели Поражение"
+},
+{
+"id": 3165,
+"label": "TOOLTIP:AcceptButton",
+"ru": "Принять ваш текущий выбор"
+},
+{
+"id": 3166,
+"label": "TOOLTIP:AddToBuddies",
+"ru": "Добавить игрока в ваш список Друзей"
+},
+{
+"id": 3167,
+"label": "TOOLTIP:AdvanceOptionsAccept",
+"ru": "Принять изменения, сделанные в Дополнительных Опциях Дисплея"
+},
+{
+"id": 3168,
+"label": "TOOLTIP:AdvanceOptionsCancel",
+"ru": "Выйти из Дополнительных Опций Дисплея без принятия сделанных изменений"
+},
+{
+"id": 3169,
+"label": "TOOLTIP:AlreadyUpgradedDefault",
+"ru": "[ Это улучшение уже сделано ]"
+},
+{
+"id": 3170,
+"label": "TOOLTIP:AlternateMouse",
+"ru": "Правая кнопка - отдать приказ боевой единице (атака, движение, др.)"
+},
+{
+"id": 3171,
+"label": "TOOLTIP:AsianText",
+"ru": "Щелкните чтобы подключиться к азиатскому чату, и т.д."
+},
+{
+"id": 3172,
+"label": "TOOLTIP:AssignButton",
+"ru": "Назначить вашу выбранную команду горячей клавише"
+},
+{
+"id": 3173,
+"label": "TOOLTIP:AssignHotkey",
+"ru": "Введите здесь вашу новую горячую клавишу для команды"
+},
+{
+"id": 3174,
+"label": "TOOLTIP:AssignHotkeyCurrent",
+"ru": "Команда, которой соответствует эта горячая клавиша"
+},
+{
+"id": 3175,
+"label": "TOOLTIP:AudioSurround",
+"ru": "Нажмите тут, если у вас колонки системы сьюраунд."
+},
+{
+"id": 3176,
+"label": "TOOLTIP:Back",
+"ru": "Вернуться к предыдущему экрану"
+},
+{
+"id": 3177,
+"label": "TOOLTIP:BackButton",
+"ru": "Вернуться к предыдущему меню"
+},
+{
+"id": 3178,
+"label": "TOOLTIP:BattleHonorAirWing",
+"ru": "[ Пилот ]\n\nПостройте 20+ самолётов"
+},
+{
+"id": 3179,
+"label": "TOOLTIP:BattleHonorApocalypse",
+"ru": "[ Фул-Хаос ]\n\nЗаимейте Лучевую пушку, Ядерную ракету и СКАД-Шторм\nв одной игре одновременно"
+},
+{
+"id": 3180,
+"label": "TOOLTIP:BattleHonorBattleTank",
+"ru": "[ Танкист ]\n\nПостройте 50+ танков"
+},
+{
+"id": 3181,
+"label": "TOOLTIP:BattleHonorBlitz10",
+"ru": "[ БЛИЦКРИГ ]\n\nПобедите за 10 минут или меньше"
+},
+{
+"id": 3182,
+"label": "TOOLTIP:BattleHonorBlitz5",
+"ru": "[ БЛИЦКРИГ ]\n\nПобедите за 5 минут или меньше"
+},
+{
+"id": 3183,
+"label": "TOOLTIP:BattleHonorCampaignChallenge",
+"ru": "[ Генералы ]\n\nПройдите сюжетку всех фракций\nна лёгком | нормальном | тяжёлом"
+},
+{
+"id": 3184,
+"label": "TOOLTIP:BattleHonorCampaignChina",
+"ru": "[ Кампания Китая ]\n\nПройдите сюжетку Китая на лёгком | нормальном | тяжёлом"
+},
+{
+"id": 3185,
+"label": "TOOLTIP:BattleHonorCampaignGLA",
+"ru": "[ Кампания ГЛА ]\n\nПройдите сюжетку ГЛА на лёгком | нормальном | тяжёлом"
+},
+{
+"id": 3186,
+"label": "TOOLTIP:BattleHonorCampaignUSA",
+"ru": "[ Кампания США ]\n\nПройдите сюжетку США на лёгком | нормальном | тяжёлом"
+},
+{
+"id": 3187,
+"label": "TOOLTIP:BattleHonorChallenge",
+"ru": "[ Поединок ]\n\nПройдите полностью миссии Поединка за какого-либо генерала на лёгком | нормальном | тяжёлом"
+},
+{
+"id": 3188,
+"label": "TOOLTIP:BattleHonorDomination100",
+"ru": "[ Доминатор ]\n\nПобедите в 100 | 500 | 1000 | 10.000+ играх"
+},
+{
+"id": 3189,
+"label": "TOOLTIP:BattleHonorDomination10000",
+"ru": "[ Доминатор ]\n\nПобедите в 10.000+ играх"
+},
+{
+"id": 3190,
+"label": "TOOLTIP:BattleHonorDomination10000Online",
+"ru": "Доминантная Награда \n Игрок победил в более 10,000 играх онлайн"
+},
+{
+"id": 3191,
+"label": "TOOLTIP:BattleHonorDomination1000Online",
+"ru": "Доминантная Награда \n Игрок победил в более 1,000 играх онлайн \n Получите новую медаль за 100, 500, 1000 и 10000 побед"
+},
+{
+"id": 3192,
+"label": "TOOLTIP:BattleHonorDomination100Online",
+"ru": "Доминантная Награда \n Игрок победил в более 100 играх онлайн \n Получите новую медаль за 100, 500, 1000 и 10000 побед"
+},
+{
+"id": 3193,
+"label": "TOOLTIP:BattleHonorDomination500Online",
+"ru": "Доминантная Награда \n Игрок победил в более 500 играх онлайн \n Получите новую медаль за 100, 500, 1000 и 10000 побед"
+},
+{
+"id": 3194,
+"label": "TOOLTIP:BattleHonorEndurance",
+"ru": "[ Потом и Кровью ]\n\nПобедите на всех картах против\nлёгких | нормальных | безумных ботов"
+},
+{
+"id": 3195,
+"label": "TOOLTIP:BattleHonorFairPlay",
+"ru": "Честная Игра \n Выйдите из игры в режиме Онлайн меньше чем за 10% времени (должно быть сыграно не меньше 10 игр) - \nполучите эту медаль"
+},
+{
+"id": 3196,
+"label": "TOOLTIP:BattleHonorFairPlayDisabled",
+"ru": "Честная Игра \n Выйдите из игры в режиме Онлайн меньше чем за 10% времени (должно быть сыграно не меньше 10 игр) - получите эту медаль"
+},
+{
+"id": 3197,
+"label": "TOOLTIP:BattleHonorGlobalGeneral",
+"ru": "Мировая Награда \n Чтобы получить медаль одержи победу в одной игре Онлайн в роли всех Генералов"
+},
+{
+"id": 3198,
+"label": "TOOLTIP:BattleHonorGlobalGeneralDisabled",
+"ru": "Мировая Награда \n Чтобы получить эту награду, победите в одной игре Онлайнme в роли всех Генералов"
+},
+{
+"id": 3199,
+"label": "TOOLTIP:BattleHonorLoyaltyChina",
+"ru": "[ Верность Китаю ]\n\nСыграйте 20+ игр подряд за Китай"
+},
+{
+"id": 3200,
+"label": "TOOLTIP:BattleHonorLoyaltyGLA",
+"ru": "[ Верность ГЛА ]\n\nСыграйте 20+ игр подряд за ГЛА"
+},
+{
+"id": 3201,
+"label": "TOOLTIP:BattleHonorLoyaltyUSA",
+"ru": "[ Верность США ]\n\nСыграйте 20+ игр подряд за США"
+},
+{
+"id": 3202,
+"label": "TOOLTIP:BattleHonorOfficersClub",
+"ru": "Офицерский Клуб \n Член Общества Дженералс"
+},
+{
+"id": 3203,
+"label": "TOOLTIP:BattleHonorPreorder",
+"ru": "Честь Офицера \n Игрок является членом общества Дженералс"
+},
+{
+"id": 3204,
+"label": "TOOLTIP:BattleHonorPreorderDisabled",
+"ru": "Медаль Офицера \n Игрок не заказал Дженералс"
+},
+{
+"id": 3205,
+"label": "TOOLTIP:BattleHonors",
+"ru": "Всё собрал?\n\nПора выйти в онлайн, герой!"
+},
+{
+"id": 3206,
+"label": "TOOLTIP:BattleHonorStreak10",
+"ru": "[ Непобедимый ]\n\nПобедите 3 | 10 | 25 | 100 | 500 | 1000 раз подряд"
+},
+{
+"id": 3207,
+"label": "TOOLTIP:BattleHonorStreak100",
+"ru": "Стремительная Награда \n Игрок победил в 100 играх подряд \n Победите в 3, 10, 25, 100, 500 & 1000 играх подряд и получите новую медаль"
+},
+{
+"id": 3208,
+"label": "TOOLTIP:BattleHonorStreak1000",
+"ru": "Стремительная Награда \n Игрок победил в 1000 играх подряд"
+},
+{
+"id": 3209,
+"label": "TOOLTIP:BattleHonorStreak1000Online",
+"ru": "Стремительная Награда \n Игрок победил в 1000 играх онлайн подряд"
+},
+{
+"id": 3210,
+"label": "TOOLTIP:BattleHonorStreak100Online",
+"ru": "Стремительная Награда \n Игрок победил в 100 играх онлайн подряд \n Победите в 3, 10, 25, 100, 500 & 1000 играх подряд и получите новую медаль"
+},
+{
+"id": 3211,
+"label": "TOOLTIP:BattleHonorStreak10Online",
+"ru": "Стремительная Награда \n Игрок победил в 10 играх онлайн подряд \n Победите в 3, 10, 25, 100, 500 & 1000 играх подряд и получите новую медаль"
+},
+{
+"id": 3212,
+"label": "TOOLTIP:BattleHonorStreak25",
+"ru": "Стремительная Награда \n Игрок выиграл 25 игр подряд \n За выигрыш в 3, 10, 25, 100, 500 & 1000 играх подряд вы получаете новую \nмедаль"
+},
+{
+"id": 3213,
+"label": "TOOLTIP:BattleHonorStreak25Online",
+"ru": "Стремительная Награда \n Игрок победил в 25 играх онлайн подряд \n Победите в 3, 10, 25, 100, 500 & 1000 играх подряд и получите новую медаль"
+},
+{
+"id": 3214,
+"label": "TOOLTIP:BattleHonorStreak3Online",
+"ru": "Стремительная Награда \n Игрок победил в 3 играх онлайн подряд \n Победите в 3, 10, 25, 100, 500 & 1000 играх подряд и получите новую медаль"
+},
+{
+"id": 3215,
+"label": "TOOLTIP:BattleHonorStreak500",
+"ru": "Стремительная Награда \n Игрок победил в 500 играх подряд \n Победите в 3, 10, 25, 100, 500 & 1000 играх подряд и получите новую медаль"
+},
+{
+"id": 3216,
+"label": "TOOLTIP:BattleHonorStreak500Online",
+"ru": "Стремительная Награда \n Игрок победил в 500 играх онлайн подряд \n Победите в 3, 10, 25, 100, 500 & 1000 играх подряд и получите новую медаль"
+},
+{
+"id": 3217,
+"label": "TOOLTIP:BattleHonorStreakDisabled",
+"ru": "Стремительная Награда \n Победите в 3, 10, 25, 100, 500 и 1000 играх подряд - получите новую медаль"
+},
+{
+"id": 3218,
+"label": "TOOLTIP:BattleHonorUltimate",
+"ru": "Высшая награда \n Чтобы получить эту медаль победите в поединке с максимальным количеством самого сильного противника на \nвсех картах"
+},
+{
+"id": 3219,
+"label": "TOOLTIP:BattleHonorUltimateDisabled",
+"ru": "[ Выживший ]\n\nПобедите против 7 Безумных ботов\nна одной карте одновременно"
+},
+{
+"id": 3220,
+"label": "TOOLTIP:BehindBuilding",
+"ru": "Показать единицы за зданиями. Выключить для лучшей работы"
+},
+{
+"id": 3221,
+"label": "TOOLTIP:BioStrategyLong_China",
+"ru": "Китай побеждает засчёт атак большими едиными армиями из наилучших солдат и техники."
+},
+{
+"id": 3222,
+"label": "TOOLTIP:BioStrategyLong_GLA",
+"ru": "Глобальная Армия Освобождения использует партизанскую тактику\nи террористические операции для победы в реалиях современной войны."
+},
+{
+"id": 3223,
+"label": "TOOLTIP:BioStrategyLong_Pos0",
+"ru": "Опытный генерал «Ас»\nМалкольм Грэйнджер\nспециализируется на продвинутой и\nсовременной авиации на любой вкус."
+},
+{
+"id": 3224,
+"label": "TOOLTIP:BioStrategyLong_Pos1",
+"ru": "Легендарный «Доктор Тракс»\nиспользует смертоноснейшие смеси\nтоксинов и кислот для истребления\nвсего живого на своем пути."
+},
+{
+"id": 3225,
+"label": "TOOLTIP:BioStrategyLong_Pos2",
+"ru": "Безумный националист и генерал\nЦинь Ши Тао ставит ставку\nна быстрые и мощные войска с\nпередовыми ядерными технологиями."
+},
+{
+"id": 3226,
+"label": "TOOLTIP:BioStrategyLong_Pos3",
+"ru": "Самоуверенная генеральша Александра\nАлексис использует наилучшие\nмобильные оборонительные сооружения\nи мощные технологии будущего."
+},
+{
+"id": 3227,
+"label": "TOOLTIP:BioStrategyLong_Pos4",
+"ru": "Консервативный генерал Та Хан Квай\nруководит проверенной временем\nармией его современных танков."
+},
+{
+"id": 3228,
+"label": "TOOLTIP:BioStrategyLong_Pos5",
+"ru": "Несравненный генерал\n«Клинок» Таунс отдаёт предпочтение\nпрактичным и мощным\nвозможностям лазерных технологий."
+},
+{
+"id": 3229,
+"label": "TOOLTIP:BioStrategyLong_Pos6",
+"ru": "Изворотливый Принц Кассад\nиспользует маскировку и\nпередовые стелс-технологии для\nсвоих секретных операций и диверсий."
+},
+{
+"id": 3230,
+"label": "TOOLTIP:BioStrategyLong_Pos7",
+"ru": "Традиционный генерал «Наковальня»\nШин Фай гордится миллионами\nпрофессиональных солдат\nв своей великой пехотной армии."
+},
+{
+"id": 3231,
+"label": "TOOLTIP:BioStrategyLong_Pos8",
+"ru": "Опаснейший террорист и\nорганизатор крупнейших терактов\nРодалл Джазиз «Подрыв» использует\nотряды бесстрашных смертников."
+},
+{
+"id": 3232,
+"label": "TOOLTIP:BioStrategyLong_PosA",
+"ru": "Инновационный генерал «ИИ»\nАлгрин Айронхэнд командует огромной\nармией киборгов, дополняя её\nроботами с искуственным интеллектом."
+},
+{
+"id": 3233,
+"label": "TOOLTIP:BioStrategyLong_PosB",
+"ru": "Яростный генерал Хуан Лин Бао\nиспользует своё  практичное\nтермическое оружие и огненные смеси."
+},
+{
+"id": 3234,
+"label": "TOOLTIP:BioStrategyLong_PosC",
+"ru": "Талантливейший генерал\nМахмуд аль Хучум вооружается самыми\nлучшими образцами бронетехники ГЛА,\nпобеждая с помощью её\nчисленности и стратегии."
+},
+{
+"id": 3235,
+"label": "TOOLTIP:BioStrategyLong_PosD",
+"ru": "Генерал Линг предпочитает объединять подразделения и силы всех китайских генералов, чтобы сокрушить своих противников."
+},
+{
+"id": 3236,
+"label": "TOOLTIP:BioStrategyLong_PosE",
+"ru": "Генерал Мохмар «Смертельный удар» объединяет технологии всех генералов ГЛА, чтобы победить своих противников."
+},
+{
+"id": 3237,
+"label": "TOOLTIP:BioStrategyLong_PosF",
+"ru": "Генерал Айронсайд использует очень высокотехнологичные здания и юниты в сочетании с сильными особыми способностями, чтобы победить своих врагов."
+},
+{
+"id": 3238,
+"label": "TOOLTIP:BioStrategyLong_Random",
+"ru": "Армия выберется случайным образом"
+},
+{
+"id": 3239,
+"label": "TOOLTIP:BioStrategyLong_USA",
+"ru": "США во всю использует свою универсальность как в защите, так и в нападении."
+},
+{
+"id": 3240,
+"label": "TOOLTIP:Brightness",
+"ru": "Настроить яркость экрана"
+},
+{
+"id": 3241,
+"label": "TOOLTIP:buddies",
+"ru": "Сортировать список игр по Приятелям"
+},
+{
+"id": 3242,
+"label": "TOOLTIP:BuddyPlayer",
+"ru": "Ваш приятель %s"
+},
+{
+"id": 3243,
+"label": "TOOLTIP:BuildupAnimations",
+"ru": "Показывает дополнительную анимацию во время постройки. Выключение ускорит игру "
+},
+{
+"id": 3244,
+"label": "TOOLTIP:ButtonClear",
+"ru": "Убрать текущий ник"
+},
+{
+"id": 3245,
+"label": "TOOLTIP:Campaign1",
+"ru": "Кампания III"
+},
+{
+"id": 3246,
+"label": "TOOLTIP:Campaign2",
+"ru": "Кампания II"
+},
+{
+"id": 3247,
+"label": "TOOLTIP:Campaign3",
+"ru": "Кампания I"
+},
+{
+"id": 3248,
+"label": "TOOLTIP:CancelButton",
+"ru": "Нажмите, чтобы отменить текущую операцию"
+},
+{
+"id": 3249,
+"label": "TOOLTIP:ChallengeButton",
+"ru": "Внесюжетные дуэльные миссии"
+},
+{
+"id": 3250,
+"label": "TOOLTIP:ChatWindow",
+"ru": "Наберите и нажмите Ввод в окне Ввода Текста ниже, чтобы послать сообщение в это окно Чата. Другие игроки могут читать и отвечать"
+},
+{
+"id": 3251,
+"label": "TOOLTIP:CheckAudioHardware",
+"ru": "Нажмите тут для разрешения аппаратного ускорения звука."
+},
+{
+"id": 3252,
+"label": "TOOLTIP:ClearButton",
+"ru": "Очистить текстовое окно чата"
+},
+{
+"id": 3253,
+"label": "TOOLTIP:CloseExpScreen",
+"ru": "Назад в игру"
+},
+{
+"id": 3254,
+"label": "TOOLTIP:CloudShadows",
+"ru": "Включить показ тени облаков на местности. Выключение ускорит игру "
+},
+{
+"id": 3255,
+"label": "TOOLTIP:CommandCategory",
+"ru": "Выберите категорию клавиатурных команд"
+},
+{
+"id": 3256,
+"label": "TOOLTIP:CommandDescription",
+"ru": "Описание выбранной вами команды"
+},
+{
+"id": 3257,
+"label": "TOOLTIP:CommandList",
+"ru": "Доступные команды для текущей категории"
+},
+{
+"id": 3258,
+"label": "TOOLTIP:CommunicatorButton",
+"ru": "Свяжитесь с вашими товарищами"
+},
+{
+"id": 3259,
+"label": "TOOLTIP:Community",
+"ru": "Процент побед каждой армии основан на всех сыгранных сетевых играх"
+},
+{
+"id": 3260,
+"label": "TOOLTIP:ConnectionSpeed",
+"ru": "Скорость соединения"
+}
+]

@@ -1,0 +1,2707 @@
+[
+{
+"id": 3856,
+"label": "MAP:GwallNoWall",
+"ru": "Павшая империя (без стены)"
+},
+{
+"id": 3857,
+"label": "MAP:HardWinter",
+"ru": "Тяжелая зима"
+},
+{
+"id": 3858,
+"label": "MAP:HazEnv",
+"ru": "Опасная среда"
+},
+{
+"id": 3859,
+"label": "MAP:HeavyCas",
+"ru": "Большие потери"
+},
+{
+"id": 3860,
+"label": "MAP:HellOnRails",
+"ru": "Ад на рельсах"
+},
+{
+"id": 3861,
+"label": "MAP:HiddenTreasures",
+"ru": "Спрятанные сокровища"
+},
+{
+"id": 3862,
+"label": "MAP:HillFortress",
+"ru": "Крепость на холме"
+},
+{
+"id": 3863,
+"label": "MAP:HomelandRocks",
+"ru": "Родные скалы"
+},
+{
+"id": 3864,
+"label": "MAP:Hometown",
+"ru": "Родной город"
+},
+{
+"id": 3865,
+"label": "MAP:HostileDawn",
+"ru": "Враждебная заря"
+},
+{
+"id": 3866,
+"label": "MAP:IcyFrontier",
+"ru": "Ледяной фронтир"
+},
+{
+"id": 3867,
+"label": "MAP:InfiniteJustice",
+"ru": "Каирские командос"
+},
+{
+"id": 3868,
+"label": "MAP:InternationalAirlines",
+"ru": "Международные авиалинии"
+},
+{
+"id": 3869,
+"label": "MAP:InterstateInferno",
+"ru": "Межпространственный ад"
+},
+{
+"id": 3870,
+"label": "MAP:Intro_Loc",
+"ru": "За чертой города..."
+},
+{
+"id": 3871,
+"label": "MAP:Intro_MO_1",
+"ru": "ЗАДАНИЕ МИССИИ ¹1: \n Найдите покинутую базу ВОА"
+},
+{
+"id": 3872,
+"label": "MAP:Intro_MO_1a",
+"ru": "ЗАДАНИЕ МИССИИ: \n Сопроводите ВОА Лидера на взлетно-посадочную полосу \n ВОА Лидер должен выжить"
+},
+{
+"id": 3873,
+"label": "MAP:Intro_MO_2",
+"ru": "ЗАДАНИЕ МИССИИ ¹2: \n Доставте нашего лидера безопасно на взлетно-посадочную полосу "
+},
+{
+"id": 3874,
+"label": "MAP:Intro_MO_2a",
+"ru": "ПОЛУЧЕНО СООБЩЕНИЕ: \n Заброшенная ВОА база находится в этом регионе. Займите ее"
+},
+{
+"id": 3875,
+"label": "MAP:Intro_MO_2b",
+"ru": "ПОЛУЧЕНО СООБЩЕНИЕ: \n Отвезите Лидера ВОА на взлетно-посадочную полосу на Северо-западе"
+},
+{
+"id": 3876,
+"label": "MAP:Intro_Title",
+"ru": "Аль Сафир, Сирия \n «Массовое Бегство»"
+},
+{
+"id": 3877,
+"label": "MAP:Intro_Title2",
+"ru": "Халиб, Судан \n «Большой Побег»"
+},
+{
+"id": 3878,
+"label": "MAP:IronFist",
+"ru": "[База Босса США] Железный кулак"
+},
+{
+"id": 3879,
+"label": "MAP:KandaharHighlands",
+"ru": "Сумеречное пламя"
+},
+{
+"id": 3880,
+"label": "MAP:KandaharHighlandsSmall",
+"ru": "Сумеречное пламя (мелкое)"
+},
+{
+"id": 3881,
+"label": "MAP:KashmarKlash",
+"ru": "Повелители пустошей"
+},
+{
+"id": 3882,
+"label": "MAP:KillingFields",
+"ru": "Поля смерти"
+},
+{
+"id": 3883,
+"label": "MAP:Lagoon",
+"ru": "Лагуна (ночная)"
+},
+{
+"id": 3884,
+"label": "MAP:LagoonDay",
+"ru": "Лагуна"
+},
+{
+"id": 3885,
+"label": "MAP:LagoonXmas",
+"ru": "Лагуна (новогодняя)"
+},
+{
+"id": 3886,
+"label": "Map:LeipzigLowlands",
+"ru": "Низовье Лейпцига"
+},
+{
+"id": 3887,
+"label": "MAP:LethalMill",
+"ru": "Смертельная мельница"
+},
+{
+"id": 3888,
+"label": "MAP:LightsOut",
+"ru": "Свет погас"
+},
+{
+"id": 3889,
+"label": "MAP:LionHeart",
+"ru": "Львиное сердце"
+},
+{
+"id": 3890,
+"label": "MAP:LocalDisturbance",
+"ru": "Местное беспокойство"
+},
+{
+"id": 3891,
+"label": "MAP:LostCanyon",
+"ru": "Потерянный каньон"
+},
+{
+"id": 3892,
+"label": "MAP:LostCause",
+"ru": "Гиблое дело"
+},
+{
+"id": 3893,
+"label": "MAP:LotD2",
+"ru": "Земля проклятых II"
+},
+{
+"id": 3894,
+"label": "MAP:LotD3",
+"ru": "Земля проклятых III"
+},
+{
+"id": 3895,
+"label": "MAP:Luzon",
+"ru": "Город Лусон"
+},
+{
+"id": 3896,
+"label": "MAP:LuzonLarge",
+"ru": "Город Лусон 3v3"
+},
+{
+"id": 3897,
+"label": "MAP:Maguso",
+"ru": "Магусо"
+},
+{
+"id": 3898,
+"label": "MAP:ManicAggression",
+"ru": "Маниакальная агрессия"
+},
+{
+"id": 3899,
+"label": "MAP:MedievalEra",
+"ru": "Эпоха средневековья"
+},
+{
+"id": 3900,
+"label": "MAP:MeltingSnow",
+"ru": "Тающий снег"
+},
+{
+"id": 3901,
+"label": "MAP:MiddleFight",
+"ru": "Борьба в середине"
+},
+{
+"id": 3902,
+"label": "MAP:MiddleMan",
+"ru": "Посредник"
+},
+{
+"id": 3903,
+"label": "MAP:MideastRailroad",
+"ru": "| Ближневосточная железная дорога [Поезд + ББ ГЛА]"
+},
+{
+"id": 3904,
+"label": "MAP:MM-MB-DC",
+"ru": "[Миномётные багги] Каньон смерти"
+},
+{
+"id": 3905,
+"label": "MAP:MM-RB-FR",
+"ru": "[Ракетные багги] Забытые руины"
+},
+{
+"id": 3906,
+"label": "MAP:Moon2050",
+"ru": "Луна 2050"
+},
+{
+"id": 3907,
+"label": "MAP:MountainCliffs",
+"ru": "Горные скалы"
+},
+{
+"id": 3908,
+"label": "MAP:MountainGuns",
+"ru": "Горные пушки"
+},
+{
+"id": 3909,
+"label": "MAP:MountainMayhem",
+"ru": "Горное ущелье"
+},
+{
+"id": 3910,
+"label": "MAP:MountianConflict",
+"ru": "Горный конфликт"
+},
+{
+"id": 3911,
+"label": "MAP:MountianRush",
+"ru": "Горная спешка"
+},
+{
+"id": 3912,
+"label": "MAP:MtPinatubo",
+"ru": "Вулкан Пинатубо"
+},
+{
+"id": 3913,
+"label": "MAP:NaturalThreats",
+"ru": "Естественные угрозы"
+},
+{
+"id": 3914,
+"label": "MAP:NaturesAmbience",
+"ru": "Окружение природы"
+},
+{
+"id": 3915,
+"label": "MAP:NavalPortReyes",
+"ru": "Военно-морской порт Рейес"
+},
+{
+"id": 3916,
+"label": "MAP:NeutralUnits",
+"ru": "На карте разбросаны брошенные юниты,\nкоторые можно захватить и получить быстрое преимущество."
+},
+{
+"id": 3917,
+"label": "MAP:NightSky",
+"ru": "Ночное небо"
+},
+{
+"id": 3918,
+"label": "MAP:NoMansLand",
+"ru": "Безлюдная земля"
+},
+{
+"id": 3919,
+"label": "MAP:NorzagarayDownstream",
+"ru": "Низовье Норзагарая"
+},
+{
+"id": 3920,
+"label": "MAP:NorzagarayDownstreamCTF",
+"ru": "[Захват флага] Низовье Норзагарая"
+},
+{
+"id": 3921,
+"label": "MAP:NovaBeach",
+"ru": "Пляж Нова"
+},
+{
+"id": 3922,
+"label": "MAP:NuclearCombat",
+"ru": "Ядерная битва"
+},
+{
+"id": 3923,
+"label": "MAP:NuclearWorld",
+"ru": "[Специальная] Ядерный мир"
+},
+{
+"id": 3924,
+"label": "MAP:OakValley",
+"ru": "Дубовая долина"
+},
+{
+"id": 3925,
+"label": "MAP:Oasis",
+"ru": "Золотой оазис"
+},
+{
+"id": 3926,
+"label": "MAP:OceanRiptides",
+"ru": "Океанические приливы"
+},
+{
+"id": 3927,
+"label": "MAP:OilOasis",
+"ru": "Нефтяной оазис"
+},
+{
+"id": 3928,
+"label": "MAP:OmahaBeach",
+"ru": "Пляж Омаха"
+},
+{
+"id": 3929,
+"label": "MAP:OnwardTakedown",
+"ru": "Продвигающийся захват"
+},
+{
+"id": 3930,
+"label": "MAP:Onza",
+"ru": "Онза"
+},
+{
+"id": 3931,
+"label": "MAP:OpDryStorm",
+"ru": "[ББ ГЛА + Китая] Операция «Сухая Гроза»"
+},
+{
+"id": 3932,
+"label": "MAP:OpHotOasis",
+"ru": "[ББ х3 + техника] Операция «Жаркий Оазис»"
+},
+{
+"id": 3933,
+"label": "MAP:Optimal",
+"ru": "Оптимум"
+},
+{
+"id": 3934,
+"label": "MAP:OverlandOffensive",
+"ru": "Сухопутное наступление"
+},
+{
+"id": 3935,
+"label": "MAP:PagasaFortress",
+"ru": "Крепость Пагаса"
+},
+{
+"id": 3936,
+"label": "MAP:PhilippineHighlands",
+"ru": "Филиппинское нагорье"
+},
+{
+"id": 3937,
+"label": "MAP:PlantWaste",
+"ru": "Заводские отходы"
+},
+{
+"id": 3938,
+"label": "MAP:PolarStorm",
+"ru": "Полярный ветер"
+},
+{
+"id": 3939,
+"label": "MAP:PrecipicePass",
+"ru": "Крепость «Лавина»"
+},
+{
+"id": 3940,
+"label": "MAP:Purification",
+"ru": "Очищение"
+},
+{
+"id": 3941,
+"label": "MAP:PurpleHearts",
+"ru": "Пурпурные сердца"
+},
+{
+"id": 3942,
+"label": "MAP:RadiationUltima",
+"ru": "Радиация Ультима"
+},
+{
+"id": 3943,
+"label": "MAP:RailedWoods",
+"ru": "[Поезда] Ограждённый лес"
+},
+{
+"id": 3944,
+"label": "MAP:RedRock",
+"ru": "Красный Камень"
+},
+{
+"id": 3945,
+"label": "MAP:ReliableResources",
+"ru": "Надёжные ресурсы"
+},
+{
+"id": 3946,
+"label": "MAP:RiversideValley",
+"ru": "Прибрежная долина"
+},
+{
+"id": 3947,
+"label": "MAP:RiverSnakes",
+"ru": "Извилистая река"
+},
+{
+"id": 3948,
+"label": "MAP:RiverStronghold",
+"ru": "Речная крепость"
+},
+{
+"id": 3949,
+"label": "MAP:Road",
+"ru": "Дорога"
+},
+{
+"id": 3950,
+"label": "MAP:RoadRage",
+"ru": "Свирепая дорога"
+},
+{
+"id": 3951,
+"label": "MAP:RockyRampage",
+"ru": "Скалистая ярость"
+},
+{
+"id": 3952,
+"label": "MAP:RogueAgent",
+"ru": "Вражеский агент"
+},
+{
+"id": 3953,
+"label": "MAP:RouteN13",
+"ru": "Маршрут N13"
+},
+{
+"id": 3954,
+"label": "MAP:RundownArena",
+"ru": "Павшая арена"
+},
+{
+"id": 3955,
+"label": "MAP:RundownDistrict",
+"ru": "Павший район"
+},
+{
+"id": 3956,
+"label": "MAP:RundownDistrictMD",
+"ru": "[Ядерка] Павший район"
+},
+{
+"id": 3957,
+"label": "MAP:SakuraForestII",
+"ru": "Лес сакуры II"
+},
+{
+"id": 3958,
+"label": "MAP:SaltLakeRiver",
+"ru": "Река Солёного озера"
+},
+{
+"id": 3959,
+"label": "MAP:SandIslands",
+"ru": "Песчаные острова"
+},
+{
+"id": 3960,
+"label": "MAP:SandScorpion",
+"ru": "Песчаный скорпион"
+},
+{
+"id": 3961,
+"label": "MAP:SBlast",
+"ru": "Песчаный змей"
+},
+{
+"id": 3962,
+"label": "MAP:Scaraa",
+"ru": "Скараа"
+},
+{
+"id": 3963,
+"label": "MAP:ScorchedCity",
+"ru": "Развалины города"
+},
+{
+"id": 3964,
+"label": "MAP:ScorchedEarth",
+"ru": "Выжженная земля"
+},
+{
+"id": 3965,
+"label": "MAP:SeasideMutiny",
+"ru": "Побережный бунт"
+},
+{
+"id": 3966,
+"label": "MAP:Sequoia",
+"ru": "Северная глушь"
+},
+{
+"id": 3967,
+"label": "MAP:Series7",
+"ru": "Серия 7"
+},
+{
+"id": 3968,
+"label": "MAP:SiegeIsland",
+"ru": "Осаждённый остров"
+},
+{
+"id": 3969,
+"label": "MAP:SiegeIslandSmall",
+"ru": "Осаждённый остров (мелкий)"
+},
+{
+"id": 3970,
+"label": "MAP:SleepingGiant",
+"ru": "Тёмная гора"
+},
+{
+"id": 3971,
+"label": "MAP:SleepyHollow",
+"ru": "Защита тыла"
+},
+{
+"id": 3972,
+"label": "MAP:SmalltownUSA",
+"ru": "Альянс родины"
+},
+{
+"id": 3973,
+"label": "MAP:SnowblindStrike",
+"ru": "Удар лавины"
+},
+{
+"id": 3974,
+"label": "MAP:SnowyDrought",
+"ru": "Ущелье (снежное)"
+},
+{
+"id": 3975,
+"label": "MAP:SnowyRoads",
+"ru": "Заснеженные дороги"
+},
+{
+"id": 3976,
+"label": "MAP:SouthernFalcon",
+"ru": "Южный сокол"
+},
+{
+"id": 3977,
+"label": "MAP:SteelTrap",
+"ru": "Стальная ловушка"
+},
+{
+"id": 3978,
+"label": "MAP:StormingHarvest",
+"ru": "Бушующая жатва"
+},
+{
+"id": 3979,
+"label": "MAP:StraightDefiance",
+"ru": "Прямое неповиновение"
+},
+{
+"id": 3980,
+"label": "MAP:Subbotnik",
+"ru": "Субботник"
+},
+{
+"id": 3981,
+"label": "MAP:Subjugation",
+"ru": "Подчинение"
+},
+{
+"id": 3982,
+"label": "MAP:SummerArena",
+"ru": "Летняя арена"
+},
+{
+"id": 3983,
+"label": "MAP:SupplyCrisis",
+"ru": "Ресурсный кризис"
+},
+{
+"id": 3984,
+"label": "MAP:SwissMP",
+"ru": "Одинокий орёл"
+},
+{
+"id": 3985,
+"label": "MAP:Syberia",
+"ru": "Сибирь"
+},
+{
+"id": 3986,
+"label": "MAP:Sylt",
+"ru": "Зильт"
+},
+{
+"id": 3987,
+"label": "MAP:TaalLake",
+"ru": "Озеро Таал"
+},
+{
+"id": 3988,
+"label": "MAP:TampicoTrauma",
+"ru": "Тихая река"
+},
+{
+"id": 3989,
+"label": "MAP:TDClassic",
+"ru": "Пустыня (классическая)"
+},
+{
+"id": 3990,
+"label": "MAP:TerritorialAlliances",
+"ru": "Территориальные альянсы"
+},
+{
+"id": 3991,
+"label": "MAP:TerritorialDispute",
+"ru": "Территориальный спор"
+},
+{
+"id": 3992,
+"label": "MAP:TerrorCell",
+"ru": "Террористическая ячейка"
+},
+{
+"id": 3993,
+"label": "MAP:TheFrontline",
+"ru": "Фронт"
+},
+{
+"id": 3994,
+"label": "MAP:TheGrandCanyon",
+"ru": "Большой каньон"
+},
+{
+"id": 3995,
+"label": "MAP:TheNewExpanse",
+"ru": "Новые просторы"
+},
+{
+"id": 3996,
+"label": "MAP:TheStronghold",
+"ru": "[1v5] Крепость"
+},
+{
+"id": 3997,
+"label": "MAP:TheStronghold2",
+"ru": "[2v5] Крепость"
+},
+{
+"id": 3998,
+"label": "MAP:TheSurvivors",
+"ru": "Выжившие"
+},
+{
+"id": 3999,
+"label": "MAP:ThinIce",
+"ru": "Тонкий лед"
+},
+{
+"id": 4000,
+"label": "MAP:ThirstySnake",
+"ru": "Голодный змей"
+},
+{
+"id": 4001,
+"label": "MAP:TigersLair",
+"ru": "[1v2 + ББ Китая] Логово тигра"
+},
+{
+"id": 4002,
+"label": "MAP:TournamentA",
+"ru": "Чемпионат A"
+},
+{
+"id": 4003,
+"label": "MAP:TournamentArena",
+"ru": "Арена Чемпионата"
+},
+{
+"id": 4004,
+"label": "MAP:TournamentB",
+"ru": "Чемпионат B"
+},
+{
+"id": 4005,
+"label": "MAP:TournamentCity",
+"ru": "Город Чемпионата"
+},
+{
+"id": 4006,
+"label": "MAP:TournamentCityNMC",
+"ru": "Город Чемпионата (NMC)"
+},
+{
+"id": 4007,
+"label": "MAP:TournamentCoastline",
+"ru": "Побережье Чемпионата"
+},
+{
+"id": 4008,
+"label": "MAP:TournamentContinent",
+"ru": "Континент Чемпионата"
+},
+{
+"id": 4009,
+"label": "MAP:TournamentD",
+"ru": "Турнир D"
+},
+{
+"id": 4010,
+"label": "MAP:TournamentDesertLarge",
+"ru": "Пустыня (большая)"
+},
+{
+"id": 4011,
+"label": "MAP:TournamentDesertOpenMid",
+"ru": "Пустыня (открытая середина)"
+},
+{
+"id": 4012,
+"label": "MAP:TournamentGraveyard",
+"ru": "Кладбище Чемпионата"
+},
+{
+"id": 4013,
+"label": "MAP:TournamentIslandNight",
+"ru": "Остров Чемпионата (ночной)"
+},
+{
+"id": 4014,
+"label": "MAP:TournamentIslandXmas",
+"ru": "Остров Чемпионата (новогодний)"
+},
+{
+"id": 4015,
+"label": "MAP:TournamentLadder01",
+"ru": "Лестница Чемпионата 01"
+},
+{
+"id": 4016,
+"label": "MAP:TournamentLadder02",
+"ru": "Лестница Чемпионата 02"
+},
+{
+"id": 4017,
+"label": "MAP:TournamentLadder03",
+"ru": "Лестница Чемпионата 03"
+},
+{
+"id": 4018,
+"label": "MAP:TournamentLadder04",
+"ru": "Лестница Чемпионата 04"
+},
+{
+"id": 4019,
+"label": "MAP:TournamentLagoon",
+"ru": "Лагуна Чемпионата"
+},
+{
+"id": 4020,
+"label": "MAP:TournamentLockdown",
+"ru": "Изоляция Чемпионата"
+},
+{
+"id": 4021,
+"label": "MAP:TournamentPlains",
+"ru": "Равнины Чемпионата"
+},
+{
+"id": 4022,
+"label": "MAP:TournamentSpaceship",
+"ru": "Космический корабль Чемпионата"
+},
+{
+"id": 4023,
+"label": "MAP:TournamentUrban",
+"ru": "Городской Чемпионат"
+},
+{
+"id": 4024,
+"label": "MAP:TourneyArena",
+"ru": "Пустыня"
+},
+{
+"id": 4025,
+"label": "MAP:TourofEgypt",
+"ru": "Тур по Египту"
+},
+{
+"id": 4026,
+"label": "MAP:Towers",
+"ru": "Башни"
+},
+{
+"id": 4027,
+"label": "MAP:ToxinMountains",
+"ru": "Токсиновые горы"
+},
+{
+"id": 4028,
+"label": "MAP:TrainCenter",
+"ru": "В центре находится поезд, который можно захватить.\nДля этого вам нужно применить пехотную способность захвата на главном вагоне."
+},
+{
+"id": 4029,
+"label": "MAP:TrainingGenerals",
+"ru": "ЛКМ справа снизу по кнопке со звёздами открывает меню Повышений (способностей вашего генерала).\nПолучайте опыт и зарабывайте себе новый ранг.\nОпыт начисляется за уничтожения врага и захваты зданий.\nЧем дороже цель и чем больше у нее званий (если это юнит) — тем больше опыта вы получите."
+},
+{
+"id": 4030,
+"label": "MAP:TrainingGLAHole",
+"ru": "После уничтожения зданий и обороны ГЛА остается дыра в подвал.\nЧерез некоторое время, если дыра не была уничтожена, здание автоматически отстроится вновь."
+},
+{
+"id": 4031,
+"label": "MAP:TrainingSalvage",
+"ru": "Это куча металлолома. Они остаются после уничтожения наземной техники, если вы играете за ГЛА.\nПри подборе металлома техника улучшит свои характеристики.\nЕсли же онна не имеет такого функционала — вы получите 100$"
+},
+{
+"id": 4032,
+"label": "MAP:TrainingUpgrade",
+"ru": "Обновления можно купить в различных зданиях. Они усовершенствуют ваши юниты.\nОткройте меню Казармы и изучите Захват зданий."
+},
+{
+"id": 4033,
+"label": "MAP:TrainingWarFactory",
+"ru": "ЦЕЛЬ МИССИИ:\nИспользовать бульдозер для постройки Военного Завода"
+},
+{
+"id": 4034,
+"label": "MAP:TropicalTournament",
+"ru": "Тропический турнир"
+},
+{
+"id": 4035,
+"label": "MAP:TTourney",
+"ru": "Тундра Чемпионата"
+},
+{
+"id": 4036,
+"label": "MAP:Turmoil",
+"ru": "Беспорядок"
+},
+{
+"id": 4037,
+"label": "MAP:Turtledom",
+"ru": "Черепаший дом"
+},
+{
+"id": 4038,
+"label": "MAP:TwoRoads",
+"ru": "Две дороги"
+},
+{
+"id": 4039,
+"label": "MAP:TyrantsVengeance",
+"ru": "Месть тирана"
+},
+{
+"id": 4040,
+"label": "MAP:UnityA",
+"ru": "Единство А"
+},
+{
+"id": 4041,
+"label": "MAP:UnityB",
+"ru": "Единство B"
+},
+{
+"id": 4042,
+"label": "MAP:UnityNoWat",
+"ru": "Единство А (без воды)"
+},
+{
+"id": 4043,
+"label": "MAP:UrbanUnderground",
+"ru": "Подземелье города"
+},
+{
+"id": 4044,
+"label": "MAP:Vendetta",
+"ru": "Вендетта"
+},
+{
+"id": 4045,
+"label": "MAP:VictoryValley",
+"ru": "Аллея победы"
+},
+{
+"id": 4046,
+"label": "MAP:VolcanoRush",
+"ru": "Извержение вулкана"
+},
+{
+"id": 4047,
+"label": "MAP:War-1",
+"ru": "Война-1"
+},
+{
+"id": 4048,
+"label": "MAP:WarmField",
+"ru": "Теплое поле"
+},
+{
+"id": 4049,
+"label": "MAP:WarPlace",
+"ru": "Зона войны"
+},
+{
+"id": 4050,
+"label": "MAP:WastelandsDust",
+"ru": "Пыль пустошей"
+},
+{
+"id": 4051,
+"label": "MAP:WastelandWarfare",
+"ru": "Война в пустыне"
+},
+{
+"id": 4052,
+"label": "MAP:Whiteout",
+"ru": "Белая мгла"
+},
+{
+"id": 4053,
+"label": "MAP:WinterArena",
+"ru": "Зимняя aрена"
+},
+{
+"id": 4054,
+"label": "MAP:WoodcrestCircle",
+"ru": "Последний крестоносец"
+},
+{
+"id": 4055,
+"label": "MAP:XinjiangBang",
+"ru": "Зимний волк"
+},
+{
+"id": 4056,
+"label": "MAP:YellingAvalanche",
+"ru": "Кричащая лавина"
+},
+{
+"id": 4057,
+"label": "Audio:Speakers0",
+"ru": "2 громкоговорителя"
+},
+{
+"id": 4058,
+"label": "Audio:Speakers1",
+"ru": "Наушники"
+},
+{
+"id": 4059,
+"label": "Audio:Speakers2",
+"ru": "Окружающий звук"
+},
+{
+"id": 4060,
+"label": "Audio:Speakers3",
+"ru": "4 громкоговорителя"
+},
+{
+"id": 4061,
+"label": "Audio:Speakers4",
+"ru": "5.1 окружающий звук"
+},
+{
+"id": 4062,
+"label": "Audio:Speakers5",
+"ru": "7.1 окружающий звук"
+},
+{
+"id": 4063,
+"label": "Buddy:AddNotification",
+"ru": "Добавить запрос на Товарища из %hs"
+},
+{
+"id": 4064,
+"label": "Buddy:CantTalkToIngameBuddy",
+"ru": "Во время наблюдения невозможно отправить сообщения друзьям по игре"
+},
+{
+"id": 4065,
+"label": "Buddy:Chatting",
+"ru": "Разговор в %ls"
+},
+{
+"id": 4066,
+"label": "Buddy:Disconnected",
+"ru": "Вас отсоединили \n от списка"
+},
+{
+"id": 4067,
+"label": "Buddy:Loading",
+"ru": "Загрузка в %ls"
+},
+{
+"id": 4068,
+"label": "Buddy:LoadingNotification",
+"ru": "%hs запускает игру"
+},
+{
+"id": 4069,
+"label": "Buddy:MatchingNotification",
+"ru": "%hs БыстыйМатч"
+},
+{
+"id": 4070,
+"label": "Buddy:MessageNotification",
+"ru": "%hs говорит: \n `%s...`"
+},
+{
+"id": 4071,
+"label": "Buddy:MultipleOnlineNotification",
+"ru": "Ваши друзья в онлайне"
+},
+{
+"id": 4072,
+"label": "Buddy:Offline",
+"ru": "Оффлайн"
+},
+{
+"id": 4073,
+"label": "Buddy:OfflineNotification",
+"ru": "%hs сейчас оффлайн"
+},
+{
+"id": 4074,
+"label": "Buddy:Online",
+"ru": "Онлайн"
+},
+{
+"id": 4075,
+"label": "Buddy:OnlineNotification",
+"ru": "%hs сейчас онлайн"
+},
+{
+"id": 4076,
+"label": "Buddy:Playing",
+"ru": "Игра в %ls"
+},
+{
+"id": 4077,
+"label": "Buddy:PlayingNotification",
+"ru": "%hs играет в игру"
+},
+{
+"id": 4078,
+"label": "Buddy:SelectBuddyToChat",
+"ru": "Выбери друга для разговора"
+},
+{
+"id": 4079,
+"label": "Buddy:Staging",
+"ru": "Установка в %ls"
+},
+{
+"id": 4080,
+"label": "Buddy:StagingNotification",
+"ru": "%hs настраивает игру"
+},
+{
+"id": 4081,
+"label": "CAMPAIGN:CHALLENGE_0",
+"ru": "Поединок — США ВВС"
+},
+{
+"id": 4082,
+"label": "CAMPAIGN:CHALLENGE_1",
+"ru": "Поединок — ГЛА Химик"
+},
+{
+"id": 4083,
+"label": "CAMPAIGN:CHALLENGE_10",
+"ru": "Поединок — КНР Огонь"
+},
+{
+"id": 4084,
+"label": "CAMPAIGN:CHALLENGE_11",
+"ru": "Поединок — ГЛА Штурм"
+},
+{
+"id": 4085,
+"label": "CAMPAIGN:CHALLENGE_2",
+"ru": "Поединок — КНР Ядер"
+},
+{
+"id": 4086,
+"label": "CAMPAIGN:CHALLENGE_3",
+"ru": "Поединок — США Супер"
+},
+{
+"id": 4087,
+"label": "CAMPAIGN:CHALLENGE_4",
+"ru": "Поединок — КНР Танк"
+},
+{
+"id": 4088,
+"label": "CAMPAIGN:CHALLENGE_5",
+"ru": "Поединок — США Лазер"
+},
+{
+"id": 4089,
+"label": "CAMPAIGN:CHALLENGE_6",
+"ru": "Поединок — ГЛА Стелс"
+},
+{
+"id": 4090,
+"label": "CAMPAIGN:CHALLENGE_7",
+"ru": "Поединок — КНР Пех"
+},
+{
+"id": 4091,
+"label": "CAMPAIGN:CHALLENGE_8",
+"ru": "Поединок — ГЛА Подрыв"
+},
+{
+"id": 4092,
+"label": "CAMPAIGN:CHALLENGE_9",
+"ru": "Поединок — США Кибер"
+},
+{
+"id": 4093,
+"label": "Chat:Allies",
+"ru": "Союзникам:"
+},
+{
+"id": 4094,
+"label": "Chat:Everyone",
+"ru": "Всем:"
+},
+{
+"id": 4095,
+"label": "Chat:Observers",
+"ru": "Режим Наблюдателя"
+},
+{
+"id": 4096,
+"label": "Color:Aquamarine",
+"ru": "Аквамарин"
+},
+{
+"id": 4097,
+"label": "Color:Beige",
+"ru": "Бежевый"
+},
+{
+"id": 4098,
+"label": "Color:Blue",
+"ru": "Синий"
+},
+{
+"id": 4099,
+"label": "Color:Brown",
+"ru": "Коричневый"
+},
+{
+"id": 4100,
+"label": "Color:Cherry",
+"ru": "Вишнёвый"
+},
+{
+"id": 4101,
+"label": "Color:Gold",
+"ru": "Жёлтый"
+},
+{
+"id": 4102,
+"label": "Color:Green",
+"ru": "Зелёный"
+},
+{
+"id": 4103,
+"label": "Color:Lavender",
+"ru": "Лавандовый"
+},
+{
+"id": 4104,
+"label": "Color:Orange",
+"ru": "Оранжевый"
+},
+{
+"id": 4105,
+"label": "Color:Pink",
+"ru": "Розовый"
+},
+{
+"id": 4106,
+"label": "Color:Purple",
+"ru": "Фиолетовый"
+},
+{
+"id": 4107,
+"label": "Color:Red",
+"ru": "Красный"
+},
+{
+"id": 4108,
+"label": "Color:Roman",
+"ru": "Римский"
+},
+{
+"id": 4109,
+"label": "Color:Salat",
+"ru": "Салатовый"
+},
+{
+"id": 4110,
+"label": "Color:SkyBlue",
+"ru": "Голубой"
+},
+{
+"id": 4111,
+"label": "Color:Turquoise",
+"ru": "Бирюзовый"
+},
+{
+"id": 4112,
+"label": "DOZER:ConstructionComplete",
+"ru": "Достроилась постройка «%s»"
+},
+{
+"id": 4113,
+"label": "DOZER:RepairComplete",
+"ru": "Ремонтные работы окончены."
+},
+{
+"id": 4114,
+"label": "ERROR:D3DFailureMessage",
+"ru": "У вас должна быть инсталлирована DirectX 8.1 или более новая версия. Видеокарта должна подходить по минимальным \nтребованиям."
+},
+{
+"id": 4115,
+"label": "Error:InitialCredit",
+"ru": "ОШИБКА:\nПервоначальный кредит не может быть определен"
+},
+{
+"id": 4116,
+"label": "Error:LowTeams",
+"ru": "ОШИБКА:\nДля подсчета очков требуется как минимум 2 команды"
+},
+{
+"id": 4117,
+"label": "Error:NoPlayer",
+"ru": "ОШИБКА:\nИгрок не обнаружен"
+},
+{
+"id": 4118,
+"label": "Error:NoWin",
+"ru": "ОШИБКА:\nПобедитель не обнаружен | Матч не подтвержден Ничьей\nРаздел отладки 'MP_ScoreManagement'"
+},
+{
+"id": 4119,
+"label": "Error:TransferLinker",
+"ru": "ОШИБКА:\nTeamLinker не был передан ни одному игроку\nРаздел отладки 'MP_TeamLink'"
+},
+{
+"id": 4120,
+"label": "FTP:CouldNotConnect",
+"ru": "Не Удалось Подключиться"
+},
+{
+"id": 4121,
+"label": "FTP:DisconnectError",
+"ru": "Ошибка отсоединения"
+},
+{
+"id": 4122,
+"label": "FTP:LocalFileOpenFailed",
+"ru": "Не Удалось Открыть Локальный Файл"
+},
+{
+"id": 4123,
+"label": "FTP:LoginFailed",
+"ru": "Вход Не Удался"
+},
+{
+"id": 4124,
+"label": "FTP:NoSuchFile",
+"ru": "Нет Такого Файла"
+},
+{
+"id": 4125,
+"label": "FTP:NoSuchServer",
+"ru": "Нет Такого Сервера"
+},
+{
+"id": 4126,
+"label": "FTP:StatusDisconnecting",
+"ru": "Разъединение"
+},
+{
+"id": 4127,
+"label": "FTP:StatusFindingFile",
+"ru": "Поиск Файла"
+},
+{
+"id": 4128,
+"label": "FTP:StatusFinishing",
+"ru": "Окончание"
+},
+{
+"id": 4129,
+"label": "FTP:StatusIdle",
+"ru": "Пусто"
+},
+{
+"id": 4130,
+"label": "FTP:StatusLoggingIn",
+"ru": "Вход В Процессе"
+},
+{
+"id": 4131,
+"label": "FTP:StatusQueryingResume",
+"ru": "Запрашивается Восстановление Загрузки"
+},
+{
+"id": 4132,
+"label": "FTP:TCPError",
+"ru": "Ошибка ТСР"
+},
+{
+"id": 4133,
+"label": "FTP:UnknownError",
+"ru": "Неизвестная Ошибка"
+},
+{
+"id": 4134,
+"label": "GC_CHINABOSS:Hint",
+"ru": "ВНИМАНИЕ:\nУничтожение Ядерных Бункеров и Лабораторий обнулит таймер вражеского Супер-Оружия"
+},
+{
+"id": 4135,
+"label": "GC_CHINABOSS:Loc",
+"ru": "Где-то у границы Китая и Тибета...\n«Логово Тигра»"
+},
+{
+"id": 4136,
+"label": "GC_CHINABOSS:Reset",
+"ru": "\nТаймер Супер-Оружия обнулён"
+},
+{
+"id": 4137,
+"label": "GC_CHINABOSS:Resources",
+"ru": "ВНИМАНИЕ:\nРесурсы рано или поздно кончатся — вам нужно быстро найти дополнительное снабжение"
+},
+{
+"id": 4138,
+"label": "GC_CHINABOSS:Strike",
+"ru": "\nЗапуск Супер-Оружия неизбежен."
+},
+{
+"id": 4139,
+"label": "GENERIC:MissionObjectiveCompleted-01",
+"ru": "ЗАДАНИЕ МИССИИ ¹1: \n Выполнено"
+},
+{
+"id": 4140,
+"label": "GENERIC:MissionObjectiveCompleted-02",
+"ru": "ЗАДАНИЕ МИССИИ ¹2: \n Выполнено"
+},
+{
+"id": 4141,
+"label": "GENERIC:MissionObjectiveCompleted-03",
+"ru": "ЗАДАНИЕ МИССИИ ¹3: \n Выполнено"
+},
+{
+"id": 4142,
+"label": "GENERIC:MissionObjectiveCompleted-04",
+"ru": "ЗАДАНИЕ МИССИИ ¹4: \n Выполнено"
+},
+{
+"id": 4143,
+"label": "GENERIC:MissionObjectiveCompleted-05",
+"ru": "ЗАДАНИЕ МИССИИ ¹5: \n Выполнено"
+},
+{
+"id": 4144,
+"label": "INI:FactionAmericaAirForceGeneral",
+"ru": "США — ВВС"
+},
+{
+"id": 4145,
+"label": "INI:FactionAmericaCommanderInChief",
+"ru": "Главнокомандующий США"
+},
+{
+"id": 4146,
+"label": "INI:FactionAmericaCyberGeneral",
+"ru": "США — Кибер"
+},
+{
+"id": 4147,
+"label": "INI:FactionAmericaLaserGeneral",
+"ru": "США — Лазер"
+},
+{
+"id": 4148,
+"label": "INI:FactionAmericaSuperWeaponGeneral",
+"ru": "США — Супер"
+},
+{
+"id": 4149,
+"label": "INI:FactionChinaBossGeneral",
+"ru": "Главнокомандующий Китая"
+},
+{
+"id": 4150,
+"label": "INI:FactionChinaFlameGeneral",
+"ru": "Китай — Огонь"
+},
+{
+"id": 4151,
+"label": "INI:FactionChinaHacker",
+"ru": "Китайский Хакер"
+},
+{
+"id": 4152,
+"label": "INI:FactionChinaInfantryGeneral",
+"ru": "Китай — Пех"
+},
+{
+"id": 4153,
+"label": "INI:FactionChinaNukeGeneral",
+"ru": "Китай — Ядер"
+},
+{
+"id": 4154,
+"label": "INI:FactionChinaTankGeneral",
+"ru": "Китай — Танк"
+},
+{
+"id": 4155,
+"label": "INI:FactionDefault",
+"ru": "Стандартная Армия"
+},
+{
+"id": 4156,
+"label": "INI:FactionGLAAssaultGeneral",
+"ru": "ГЛА — Штурм"
+},
+{
+"id": 4157,
+"label": "INI:FactionGLABossGeneral",
+"ru": "Главнокомандующий ГЛА"
+},
+{
+"id": 4158,
+"label": "INI:FactionGLADemolitionGeneral",
+"ru": "ГЛА — Подрыв"
+},
+{
+"id": 4159,
+"label": "INI:FactionGLAStealthGeneral",
+"ru": "ГЛА — Стелс"
+},
+{
+"id": 4160,
+"label": "INI:FactionGLAToxinGeneral",
+"ru": "ГЛА — Химик"
+},
+{
+"id": 4161,
+"label": "INI:MissingDisplayName",
+"ru": "Отсутствует DisplayName для Объекта `%S`"
+},
+{
+"id": 4162,
+"label": "INI:RankLevel1",
+"ru": "Текущий ранг: 1"
+},
+{
+"id": 4163,
+"label": "INI:RankLevel2",
+"ru": "Текущий ранг: 2"
+},
+{
+"id": 4164,
+"label": "INI:RankLevel3",
+"ru": "Текущий ранг: 3"
+},
+{
+"id": 4165,
+"label": "INI:RankLevel4",
+"ru": "Текущий ранг: 4"
+},
+{
+"id": 4166,
+"label": "INI:RankLevel5",
+"ru": "Текущий ранг: 5"
+},
+{
+"id": 4167,
+"label": "INI:RankLevel6",
+"ru": "Текущий ранг: 6"
+},
+{
+"id": 4168,
+"label": "INI:RankLevel7",
+"ru": "Текущий ранг: 7"
+},
+{
+"id": 4169,
+"label": "INI:RankLevel8",
+"ru": "Текущий ранг: 8"
+},
+{
+"id": 4170,
+"label": "LOAD:China01_1",
+"ru": "- Китай демонстрирует свое могущество"
+},
+{
+"id": 4171,
+"label": "LOAD:China01_2",
+"ru": "- Охраняйте китайский военный парад"
+},
+{
+"id": 4172,
+"label": "LOAD:China01_3",
+"ru": "- Устранить угрозу в зоне Пекина"
+},
+{
+"id": 4173,
+"label": "LOAD:China02_1",
+"ru": "- ГЛА обнаружена в Гонконге"
+},
+{
+"id": 4174,
+"label": "LOAD:China02_2",
+"ru": "- Враги используют конвенционный центр как базу"
+},
+{
+"id": 4175,
+"label": "LOAD:China02_3",
+"ru": "- Камеру нужно уничтожить"
+},
+{
+"id": 4176,
+"label": "LOAD:China03_1",
+"ru": "- ГЛА заразила территорию плотины"
+},
+{
+"id": 4177,
+"label": "LOAD:China03_2",
+"ru": "- Вражеские подкрепления представляют угрозу нашим войскам"
+},
+{
+"id": 4178,
+"label": "LOAD:China03_3",
+"ru": "- Потопить ГЛА с помощью китайских войск"
+},
+{
+"id": 4179,
+"label": "LOAD:China04_1",
+"ru": "- ГЛА соорудила биотоксический завод"
+},
+{
+"id": 4180,
+"label": "LOAD:China04_2",
+"ru": "- Найдите этот завод с агентом Черный Лотос"
+},
+{
+"id": 4181,
+"label": "LOAD:China04_3",
+"ru": "- Авиация поможет уничтожить ее"
+},
+{
+"id": 4182,
+"label": "LOAD:China05_1",
+"ru": "- ГЛА захватила Баликчи"
+},
+{
+"id": 4183,
+"label": "LOAD:China05_2",
+"ru": "- Войска США предоставят воздушное прикрытие"
+},
+{
+"id": 4184,
+"label": "LOAD:China05_3",
+"ru": "- Вызовите бомбардировщиков и уничтожьте ГЛА"
+},
+{
+"id": 4185,
+"label": "LOAD:China06_1",
+"ru": "- ГЛА захватила одну из китайских железных дорог"
+},
+{
+"id": 4186,
+"label": "LOAD:China06_2",
+"ru": "- ГЛА собирается в Бишкеке"
+},
+{
+"id": 4187,
+"label": "LOAD:China06_3",
+"ru": "- С помощью Черного Лотоса уничтожьте железнодорожный мост"
+},
+{
+"id": 4188,
+"label": "LOAD:China07_1",
+"ru": "- Враги обнаружены в Таджикистане"
+},
+{
+"id": 4189,
+"label": "LOAD:China07_2",
+"ru": "- Можете воспользоваться своим ядерным оружием"
+},
+{
+"id": 4190,
+"label": "LOAD:GLA01_1",
+"ru": "- Многие наши братья погибли"
+},
+{
+"id": 4191,
+"label": "LOAD:GLA01_2",
+"ru": "- Линия обороны Китая слишком тонка"
+},
+{
+"id": 4192,
+"label": "LOAD:GLA01_3",
+"ru": "- Уничтожьте войска США"
+},
+{
+"id": 4193,
+"label": "LOAD:GLA02_1",
+"ru": "- Ведется поставка ресурсов в Алма-Ату"
+},
+{
+"id": 4194,
+"label": "LOAD:GLA02_2",
+"ru": "- Перехватите эти ресурсы"
+},
+{
+"id": 4195,
+"label": "LOAD:GLA02_3",
+"ru": "- Соберите боеприпасы"
+},
+{
+"id": 4196,
+"label": "LOAD:GLA03_1",
+"ru": "- Опрессоры угнетают жителей Замбула"
+},
+{
+"id": 4197,
+"label": "LOAD:GLA03_2",
+"ru": "- Их истинная свобода заключается в смерти"
+},
+{
+"id": 4198,
+"label": "LOAD:GLA03_3",
+"ru": "- Воспользуйтесь токсичными тракторами для их уничтожения"
+},
+{
+"id": 4199,
+"label": "LOAD:GLA04_1",
+"ru": "- Мы нашли новых союзников в Астане"
+},
+{
+"id": 4200,
+"label": "LOAD:GLA04_2",
+"ru": "- Мы можем использовать их, чтобы помешать противнику"
+},
+{
+"id": 4201,
+"label": "LOAD:GLA04_3",
+"ru": "- Пока Астана горит, поищите в ней боеприпасы"
+},
+{
+"id": 4202,
+"label": "LOAD:GLA05_1",
+"ru": "- Высокомерие США нельзя оставлять безнаказанным"
+},
+{
+"id": 4203,
+"label": "LOAD:GLA05_2",
+"ru": "- Не дайте им заграбастать этот район"
+},
+{
+"id": 4204,
+"label": "LOAD:GLA05_3",
+"ru": "- Уничтожьте их авиацию"
+},
+{
+"id": 4205,
+"label": "LOAD:GLA06_1",
+"ru": "- Вести с Аральского моря недобрые"
+},
+{
+"id": 4206,
+"label": "LOAD:GLA06_2",
+"ru": "- Войска США захватили наш склад для хранения токсических веществ"
+},
+{
+"id": 4207,
+"label": "LOAD:GLA06_3",
+"ru": "- Перехватите бункеры"
+},
+{
+"id": 4208,
+"label": "LOAD:GLA07_1",
+"ru": "- Перебезчики из ГЛА присоединились к Китаю"
+},
+{
+"id": 4209,
+"label": "LOAD:GLA07_2",
+"ru": "- Нападите на конвои и перекройте их линии снабжения"
+},
+{
+"id": 4210,
+"label": "LOAD:GLA07_3",
+"ru": "- Убейте предателей и их китайских союзников"
+},
+{
+"id": 4211,
+"label": "LOAD:GLA08_1",
+"ru": "- Захватите космодром"
+},
+{
+"id": 4212,
+"label": "LOAD:GLA08_2",
+"ru": "- Ракеты доставят смертельные токсины к нашим врагам"
+},
+{
+"id": 4213,
+"label": "LOAD:GLA08_3",
+"ru": "- Наша судьба - в наших руках"
+},
+{
+"id": 4214,
+"label": "LOAD:TRAINING_1",
+"ru": "- ГЛА контролирует завод химического оружия"
+},
+{
+"id": 4215,
+"label": "LOAD:TRAINING_2",
+"ru": "- Уничтожьте завод химического оружия"
+},
+{
+"id": 4216,
+"label": "LOAD:TRAINING_3",
+"ru": "- Устранить угрозу"
+},
+{
+"id": 4217,
+"label": "LOAD:USA01_1",
+"ru": "- ГЛА владеет СКАДом"
+},
+{
+"id": 4218,
+"label": "LOAD:USA01_2",
+"ru": "- Они размещены в Багдаде"
+},
+{
+"id": 4219,
+"label": "LOAD:USA02_1",
+"ru": "- Лидеры ГЛА прослежены до Йемена"
+},
+{
+"id": 4220,
+"label": "LOAD:USA02_2",
+"ru": "- Команчи разыскивают преступников"
+},
+{
+"id": 4221,
+"label": "LOAD:USA02_3",
+"ru": "- Спасите схваченных пилотов"
+},
+{
+"id": 4222,
+"label": "LOAD:USA03_1",
+"ru": "- Войска США отступают"
+},
+{
+"id": 4223,
+"label": "LOAD:USA03_2",
+"ru": "- ГЛА преследует"
+},
+{
+"id": 4224,
+"label": "LOAD:USA03_3",
+"ru": "- Обеспечить прикрытие отступающим войскам"
+},
+{
+"id": 4225,
+"label": "LOAD:USA04_1",
+"ru": "- Тренировочный лагерь ГЛА найден"
+},
+{
+"id": 4226,
+"label": "LOAD:USA06_1",
+"ru": "- Мирная конференция в Кабара Сити"
+},
+{
+"id": 4227,
+"label": "LOAD:USA06_2",
+"ru": "- ГЛА доверять нельзя"
+},
+{
+"id": 4228,
+"label": "LOAD:USA06_3",
+"ru": "- Будьте настороже"
+},
+{
+"id": 4229,
+"label": "LOAD:USA07_1",
+"ru": "- Китайский генерал присоединился к ГЛА"
+},
+{
+"id": 4230,
+"label": "LOAD:USA07_2",
+"ru": "- Враг рассчитывает на тоннельную сеть"
+},
+{
+"id": 4231,
+"label": "LOAD:USA07_3",
+"ru": "- Нужно немедленно начинать атаку"
+},
+{
+"id": 4232,
+"label": "LOAD:USA08_1",
+"ru": "- Войска США окружили столицу ГЛА"
+},
+{
+"id": 4233,
+"label": "LOAD:USA08_2",
+"ru": "- У ГЛА есть биологическое оружие"
+},
+{
+"id": 4234,
+"label": "LOAD:USA08_3",
+"ru": "- Китайцы пообещали оказать помощь США"
+},
+{
+"id": 4235,
+"label": "LOAD:USA08_4",
+"ru": "- ГЛА нужно нейтрализовать"
+},
+{
+"id": 4236,
+"label": "LOSE:AllBuildings",
+"ru": "ПОЛУЧЕНО СООБЩЕНИЕ: \n Все наши постройки были уничтожены \n В этот раз, Генерал, мы потерпели поражение"
+},
+{
+"id": 4237,
+"label": "LOSE:AllUnits",
+"ru": "ПОЛУЧЕНО СООБЩЕНИЕ: \n Все ваши подразделения были уничтожены \n В этот раз, Генерал, мы потерпели поражение"
+},
+{
+"id": 4238,
+"label": "LOSE:AllUnitsAndBuildings",
+"ru": "ПОЛУЧЕНО СООБЩЕНИЕ: \n Все наши подразделения и постройки были уничтожены \n В этот раз, Генерал, мы потерпели поражение"
+},
+{
+"id": 4239,
+"label": "MapTransfer:CurrentFile",
+"ru": "Текущий файл: %ls"
+},
+{
+"id": 4240,
+"label": "MapTransfer:Preparing",
+"ru": "Подготовка..."
+},
+{
+"id": 4241,
+"label": "MapTransfer:Recieving",
+"ru": "Получение..."
+},
+{
+"id": 4242,
+"label": "MapTransfer:Sending",
+"ru": "Передача..."
+},
+{
+"id": 4243,
+"label": "MapTransfer:Timeout",
+"ru": "Прерывание через %d:%2.2d"
+},
+{
+"id": 4244,
+"label": "MOTD:NumPlayersHeading",
+"ru": "Добро пожаловать!\n В настоящий момент в игре %d игроков"
+},
+{
+"id": 4245,
+"label": "Network:PacketRouterTimeout",
+"ru": "Время ожидания"
+},
+{
+"id": 4246,
+"label": "Network:PlayerDisconnected",
+"ru": "%s отключен"
+},
+{
+"id": 4247,
+"label": "Network:PlayerLeft",
+"ru": "%ls покинул игру"
+},
+{
+"id": 4248,
+"label": "Network:PlayerLeftGame",
+"ru": "%s вышел из игры"
+},
+{
+"id": 4249,
+"label": "Network:QuitGame",
+"ru": "ВЫЙТИ ИЗ ИГРЫ"
+},
+{
+"id": 4250,
+"label": "Network:Vote",
+"ru": "Голосовать"
+},
+{
+"id": 4251,
+"label": "QM:COULDNOTFINDBOT",
+"ru": "Не удалось найти Создатель Матчей"
+},
+{
+"id": 4252,
+"label": "QM:COULDNOTFINDCHANNEL",
+"ru": "Не удалось найти канал Быстрых Матчей"
+},
+{
+"id": 4253,
+"label": "QM:COULDNOTNEGOTIATEFIREWALLS",
+"ru": "Не удалось договориться с брандмауэрами"
+},
+{
+"id": 4254,
+"label": "QM:FindingGameChannel",
+"ru": "Поиск игры оппонента"
+},
+{
+"id": 4255,
+"label": "QM:GameNotFound",
+"ru": "Быстрый Матч не смог найти игру вашего оппонента, игра не найдена"
+},
+{
+"id": 4256,
+"label": "QM:INCHANNEL",
+"ru": "В канале..."
+},
+{
+"id": 4257,
+"label": "QM:JoinedGameChannel",
+"ru": "Присоединен к игре оппонента"
+},
+{
+"id": 4258,
+"label": "QM:JoinedMatchChannel",
+"ru": "Присоединились к каналу Быстрого Матча"
+},
+{
+"id": 4259,
+"label": "QM:JOININGQMCHANNEL",
+"ru": "Присоединение к Быстрому матчу..."
+},
+{
+"id": 4260,
+"label": "QM:LOOKINGFORBOT",
+"ru": "Поиск виртуального Мэтчмейкера в игре C&C Generals..."
+},
+{
+"id": 4261,
+"label": "QM:LookingForMatchChannel",
+"ru": "Поиск канала Быстрого Матча"
+},
+{
+"id": 4262,
+"label": "QM:MATCHED",
+"ru": "Великолепно, матч был найден..."
+},
+{
+"id": 4263,
+"label": "QM:NEGOTIATINGFIREWALLS",
+"ru": "Процесс договора с брандмауэрами..."
+},
+{
+"id": 4264,
+"label": "QM:NoMatchChannel",
+"ru": "Не найдено матчей в канале Быстрых Матчей"
+},
+{
+"id": 4265,
+"label": "QM:NoMatchingBot",
+"ru": "Создатель Матчей не найден"
+},
+{
+"id": 4266,
+"label": "QM:PlayerJoined",
+"ru": "Оппонент присоединился"
+},
+{
+"id": 4267,
+"label": "QM:POOLSIZE",
+"ru": "Сейчас пытается играть %d игроков..."
+},
+{
+"id": 4268,
+"label": "QM:SENTINFO",
+"ru": "Информация Об Игре Была Выслана..."
+},
+{
+"id": 4269,
+"label": "QM:STARTINGGAME",
+"ru": "Начинаем игру..."
+},
+{
+"id": 4270,
+"label": "QM:STOPPED",
+"ru": "Быстрый Матч отменен"
+},
+{
+"id": 4271,
+"label": "QM:TimeoutOtherPlayer",
+"ru": "Время ожидания Быстрым Матчем подключения вашего оппонента вышло"
+},
+{
+"id": 4272,
+"label": "QM:WaitingForPlayerToJoin",
+"ru": "Ожидание присоединения оппонента"
+},
+{
+"id": 4273,
+"label": "QM:WIDENINGSEARCH",
+"ru": "Расширение поиска оппонентов, наиболее близких к вашим установкам..."
+},
+{
+"id": 4274,
+"label": "RADAR:HarvesterUnderAttack",
+"ru": "!! НАШИ РЕСУРСЫ АТАКУЮТ !!"
+},
+{
+"id": 4275,
+"label": "RADAR:Infiltration",
+"ru": "!! ЗАМЕЧЕН ВРАГ !!"
+},
+{
+"id": 4276,
+"label": "RADAR:StructureUnderAttack",
+"ru": "!! НАШЕ ЗДАНИЕ АТАКУЮТ !!"
+},
+{
+"id": 4277,
+"label": "RADAR:UnderAttack",
+"ru": "!! НАС АТАКУЮТ !!"
+},
+{
+"id": 4278,
+"label": "RADAR:UnitUnderAttack",
+"ru": "!! НАШ ЮНИТ АТАКОВАН !!"
+},
+{
+"id": 4279,
+"label": "SCRIPT:AI_Players",
+"ru": "Боты:"
+},
+{
+"id": 4280,
+"label": "SCRIPT:AirFRank2",
+"ru": "Летчик: Набрал ранг 2"
+},
+{
+"id": 4281,
+"label": "SCRIPT:AirFRank3",
+"ru": "Летчик: Набрал ранг 3"
+},
+{
+"id": 4282,
+"label": "SCRIPT:AirFRank4",
+"ru": "Летчик: Набрал ранг 4"
+},
+{
+"id": 4283,
+"label": "SCRIPT:AirFRank5",
+"ru": "Летчик: Набрал ранг 5"
+},
+{
+"id": 4284,
+"label": "SCRIPT:AsltRank2",
+"ru": "Полевик: Набрал ранг 2"
+},
+{
+"id": 4285,
+"label": "SCRIPT:AsltRank3",
+"ru": "Полевик: Набрал ранг 3"
+},
+{
+"id": 4286,
+"label": "SCRIPT:AsltRank4",
+"ru": "Полевик: Набрал ранг 4"
+},
+{
+"id": 4287,
+"label": "SCRIPT:AsltRank5",
+"ru": "Полевик: Набрал ранг 5"
+},
+{
+"id": 4288,
+"label": "SCRIPT:BlackoutActivated",
+"ru": "ВНИМАНИЕ:  Генератор ЕМП-шторма активировался."
+},
+{
+"id": 4289,
+"label": "SCRIPT:ChemRank2",
+"ru": "Химик: Набрал ранг 2"
+},
+{
+"id": 4290,
+"label": "SCRIPT:ChemRank3",
+"ru": "Химик: Набрал ранг 3"
+},
+{
+"id": 4291,
+"label": "SCRIPT:ChemRank4",
+"ru": "Химик: Набрал ранг 4"
+},
+{
+"id": 4292,
+"label": "SCRIPT:ChemRank5",
+"ru": "Химик: Набрал ранг 5"
+},
+{
+"id": 4293,
+"label": "SCRIPT:CTF_OBJ",
+"ru": "ЦЕЛЬ:\nЗахватить и удерживать флаги.\nДля победы наберите 4000 очков."
+},
+{
+"id": 4294,
+"label": "SCRIPT:CybrRank2",
+"ru": "Кибернетик: Набрал ранг 2"
+},
+{
+"id": 4295,
+"label": "SCRIPT:CybrRank3",
+"ru": "Кибернетик: Набрал ранг 3"
+},
+{
+"id": 4296,
+"label": "SCRIPT:CybrRank4",
+"ru": "Кибернетик: Набрал ранг 4"
+},
+{
+"id": 4297,
+"label": "SCRIPT:CybrRank5",
+"ru": "Кибернетик: Набрал ранг 5"
+},
+{
+"id": 4298,
+"label": "SCRIPT:DefilerActivated",
+"ru": "ВНИМАНИЕ: Осквернитель активировался."
+},
+{
+"id": 4299,
+"label": "SCRIPT:DemoRank2",
+"ru": "Подрывник: Набрал ранг 2"
+},
+{
+"id": 4300,
+"label": "SCRIPT:DemoRank3",
+"ru": "Подрывник: Набрал ранг 3"
+},
+{
+"id": 4301,
+"label": "SCRIPT:DemoRank4",
+"ru": "Подрывник: Набрал ранг 4"
+},
+{
+"id": 4302,
+"label": "SCRIPT:DemoRank5",
+"ru": "Подрывник: Набрал ранг 5"
+},
+{
+"id": 4303,
+"label": "SCRIPT:DestroyValveStation",
+"ru": "Совет: Захватите брошенную ракетную установку и уничтожьте с помощью нее насосную станцию."
+},
+{
+"id": 4304,
+"label": "SCRIPT:DRAW",
+"ru": "НИЧЬЯ"
+},
+{
+"id": 4305,
+"label": "SCRIPT:FlagCapt",
+"ru": "Мы захватили флаг"
+},
+{
+"id": 4306,
+"label": "SCRIPT:FlagEnem",
+"ru": "Враг захватил флаг"
+},
+{
+"id": 4307,
+"label": "SCRIPT:FlagLost",
+"ru": "Флаг утерян"
+},
+{
+"id": 4308,
+"label": "SCRIPT:FlamRank2",
+"ru": "Огневик: Набрал ранг 2"
+},
+{
+"id": 4309,
+"label": "SCRIPT:FlamRank3",
+"ru": "Огневик: Набрал ранг 3"
+},
+{
+"id": 4310,
+"label": "SCRIPT:FlamRank4",
+"ru": "Огневик: Набрал ранг 4"
+},
+{
+"id": 4311,
+"label": "SCRIPT:FlamRank5",
+"ru": "Огневик: Набрал ранг 5"
+},
+{
+"id": 4312,
+"label": "SCRIPT:GC_GLABoss_CargoTrainArrival",
+"ru": "Следующий грузовой поезд ГЛА прибывает в:"
+},
+{
+"id": 4313,
+"label": "SCRIPT:GC_Hint_BossDozer",
+"ru": "ПОДСКАЗКА: На карте спрятан нейтральный бульдозер. Захватите его, чтобы получить доступ к технологиям Босса."
+},
+{
+"id": 4314,
+"label": "SCRIPT:GLA03Objective01a",
+"ru": "ЗАДАЧИ МИССИИ: \n Потребуйте Центр Командования на Востоке, чтобы начать производство \n Убейте 200 предателей"
+},
+{
+"id": 4315,
+"label": "SCRIPT:GLA03Objective02a",
+"ru": "ЗАДАЧА МИССИИ: \n Используйте Токсотрактора для уничтожения 200 предателей"
+},
+{
+"id": 4316,
+"label": "SCRIPT:GLAMap1BringTrucks",
+"ru": "Теперь доставьте все 5 грузовиков в зону эвакуации."
+},
+{
+"id": 4317,
+"label": "SCRIPT:GLAMap1BringVIP",
+"ru": "Отлично сработано! Доставьте Ахмада в зону эвакуации."
+},
+{
+"id": 4318,
+"label": "SCRIPT:GLAMap1FactoryWarning",
+"ru": "Осторожно, командир! Охрана завода предупредит базу и запросит подкрепление."
+},
+{
+"id": 4319,
+"label": "SCRIPT:GLAMap1Intro1",
+"ru": "Генерал, ваша задача здесь - освободить нашего химика Ахмада и захватить химикаты."
+},
+{
+"id": 4320,
+"label": "SCRIPT:GLAMap1Intro2",
+"ru": "Вам даны все доступные нам ресурсы. Используйте их с умом."
+},
+{
+"id": 4321,
+"label": "SCRIPT:GLAMap1Reinforce",
+"ru": "Много храбрых воинов были захвачены неверными. Освободите их."
+},
+{
+"id": 4322,
+"label": "SCRIPT:GLAMap6Counter",
+"ru": "Вражеских единиц уничтожено:"
+},
+{
+"id": 4323,
+"label": "SCRIPT:GLAMap6Detection",
+"ru": "Осталось времени:"
+},
+{
+"id": 4324,
+"label": "SCRIPT:GLAMap6Factory",
+"ru": "Задание - разрушить все вражеские фабрике на холме."
+},
+{
+"id": 4325,
+"label": "SCRIPT:GLAMap6Kill100",
+"ru": "Уничтожь 100 единиц противника, чтобы отвлечь охрану фабрик."
+},
+{
+"id": 4326,
+"label": "SCRIPT:GLAMap6Warning",
+"ru": "У тебя есть 20 секунд, чтобы спрятяться."
+},
+{
+"id": 4327,
+"label": "SCRIPT:ICBM_Activated",
+"ru": "ПРЕДУПРЕЖДЕНИЕ: МБР активировалась"
+},
+{
+"id": 4328,
+"label": "SCRIPT:InfaRank2",
+"ru": "Пехотник: Набрал ранг 2"
+},
+{
+"id": 4329,
+"label": "SCRIPT:InfaRank3",
+"ru": "Пехотник: Набрал ранг 3"
+},
+{
+"id": 4330,
+"label": "SCRIPT:InfaRank4",
+"ru": "Пехотник: Набрал ранг 4"
+},
+{
+"id": 4331,
+"label": "SCRIPT:InfaRank5",
+"ru": "Пехотник: Набрал ранг 5"
+},
+{
+"id": 4332,
+"label": "SCRIPT:LazrRank2",
+"ru": "Лазерник: Набрал ранг 2"
+},
+{
+"id": 4333,
+"label": "SCRIPT:LazrRank3",
+"ru": "Лазерник: Набрал ранг 3"
+},
+{
+"id": 4334,
+"label": "SCRIPT:LazrRank4",
+"ru": "Лазерник: Набрал ранг 4"
+},
+{
+"id": 4335,
+"label": "SCRIPT:LazrRank5",
+"ru": "Лазерник: Набрал ранг 5"
+},
+{
+"id": 4336,
+"label": "SCRIPT:LongTestString",
+"ru": "Это настоящая длинная полоса препятствий, парень. Действует переход на новую строку и интервал"
+},
+{
+"id": 4337,
+"label": "SCRIPT:MapNotSetForAI",
+"ru": "Предупреждение: на этой карте не определены области ИИ и/или путевые точки.\nИИ (боты) не будут работать должным образом."
+},
+{
+"id": 4338,
+"label": "SCRIPT:MP_Teams",
+"ru": "Всего команд:"
+},
+{
+"id": 4339,
+"label": "SCRIPT:NukeCannon1Activated",
+"ru": "ВНИМАНИЕ: Первая ядерная пушка активировалась."
+},
+{
+"id": 4340,
+"label": "SCRIPT:NukeCannon2Activated",
+"ru": "ВНИМАНИЕ: Вторая ядерная пушка активировалась."
+},
+{
+"id": 4341,
+"label": "SCRIPT:NukeMissileActivated",
+"ru": "ВНИМАНИЕ: Ядерная шахта активировалась."
+},
+{
+"id": 4342,
+"label": "SCRIPT:NukeRank2",
+"ru": "Ядерщик: Набрал ранг 2"
+},
+{
+"id": 4343,
+"label": "SCRIPT:NukeRank3",
+"ru": "Ядерщик: Набрал ранг 3"
+},
+{
+"id": 4344,
+"label": "SCRIPT:NukeRank4",
+"ru": "Ядерщик: Набрал ранг 4"
+},
+{
+"id": 4345,
+"label": "SCRIPT:NukeRank5",
+"ru": "Ядерщик: Набрал ранг 5"
+},
+{
+"id": 4346,
+"label": "SCRIPT:NukeStormActivated",
+"ru": "ВНИМАНИЕ: Ядерный шторм активировался."
+},
+{
+"id": 4347,
+"label": "SCRIPT:Particle1Activated",
+"ru": "ВНИМАНИЕ: Первая лучевая пушка активировалась."
+},
+{
+"id": 4348,
+"label": "SCRIPT:Particle2Activated",
+"ru": "ВНИМАНИЕ: Вторая лучевая пушка активировалась."
+},
+{
+"id": 4349,
+"label": "SCRIPT:Particle3Activated",
+"ru": "ВНИМАНИЕ: Третья лучевая пушка активировалась."
+},
+{
+"id": 4350,
+"label": "SCRIPT:POWCOUNTDOWN",
+"ru": "Военнопленные Перевезены В:"
+},
+{
+"id": 4351,
+"label": "SCRIPT:RescueBrf01",
+"ru": "Авиа-база \"Чарли\".\nНа северо-западе Казахстана, на границе с Китаем.\nВнимание, враг глушит наши спутники, мы не можем вам помочь с разведкой."
+},
+{
+"id": 4352,
+"label": "SCRIPT:RescueBrf02",
+"ru": "Генерал, враг создал на окраине города концлагерь.\nДоктор Тракс намерен испытывать на людях новые токсины. Время работает против нас. \nТракс также угнал у китайцев танковый полк."
+},
+{
+"id": 4353,
+"label": "SCRIPT:RescueCurrent",
+"ru": "Штатских спасено:"
+},
+{
+"id": 4354,
+"label": "SCRIPT:RescueDng01",
+"ru": "Внимание, китайская техника захвачена врагом!"
+},
+{
+"id": 4355,
+"label": "SCRIPT:RescueMissionOperation",
+"ru": "Операция: Ангел-хранитель."
+},
+{
+"id": 4356,
+"label": "SCRIPT:RescueObj",
+"ru": "Цель: Отконвоировать гражданских из концлагеря к точке эвакуации."
+},
+{
+"id": 4357,
+"label": "SCRIPT:RescueToDown",
+"ru": "До рассвета:"
+},
+{
+"id": 4358,
+"label": "SCRIPT:RescueTut01E",
+"ru": "Cпасти не меньше 175 человек."
+},
+{
+"id": 4359,
+"label": "SCRIPT:RescueTut01H",
+"ru": "Спасти не менее 190 человек."
+},
+{
+"id": 4360,
+"label": "SCRIPT:RescueTut01N",
+"ru": "Спасти не менее 180 человек."
+},
+{
+"id": 4361,
+"label": "SCRIPT:RescueTut02",
+"ru": "Подсказка: если ваши наземные юниты вступят на территорию лагеря, \nштатские побегут к точке эвакуации.\nВраг использует захваченые им китайские аванпосты и танки. \nЭто может помешать вашим юнитам."
+},
+{
+"id": 4362,
+"label": "SCRIPT:RescueTut03",
+"ru": "Подсказка: где-то в городе присутствуют два китайских минера, они перейдут на вашу сторону, \nесли вы подойдете к ним. Учтите, за ними ведется наблюдение. Используйте их с умом.\nПять китайских танков стоят без пилотов. Доберитесь до них раньше врага."
+},
+{
+"id": 4363,
+"label": "SCRIPT:ROUND",
+"ru": "Оставшееся время:"
+},
+{
+"id": 4364,
+"label": "SCRIPT:ScudStormActivated",
+"ru": "ВНИМАНИЕ: Эльбрус-шторм активировался."
+},
+{
+"id": 4365,
+"label": "SCRIPT:SlthRank2",
+"ru": "Невидимка: Набрал ранг 2"
+},
+{
+"id": 4366,
+"label": "SCRIPT:SlthRank3",
+"ru": "Невидимка: Набрал ранг 3"
+},
+{
+"id": 4367,
+"label": "SCRIPT:SlthRank4",
+"ru": "Невидимка: Набрал ранг 4"
+},
+{
+"id": 4368,
+"label": "SCRIPT:SlthRank5",
+"ru": "Невидимка: Набрал ранг 5"
+},
+{
+"id": 4369,
+"label": "SCRIPT:Speed1",
+"ru": "Скорость игры: нормальная"
+},
+{
+"id": 4370,
+"label": "SCRIPT:Speed2",
+"ru": "Скорость игры: быстрая"
+},
+{
+"id": 4371,
+"label": "SCRIPT:Speed3",
+"ru": "Скорость игры: медленная"
+},
+{
+"id": 4372,
+"label": "SCRIPT:SupWRank2",
+"ru": "Генеральша: Набрала ранг 2"
+},
+{
+"id": 4373,
+"label": "SCRIPT:SupWRank3",
+"ru": "Генеральша: Набрала ранг 3"
+},
+{
+"id": 4374,
+"label": "SCRIPT:SupWRank4",
+"ru": "Генеральша: Набрала ранг 4"
+},
+{
+"id": 4375,
+"label": "SCRIPT:SupWRank5",
+"ru": "Генеральша: Набрала ранг 5"
+},
+{
+"id": 4376,
+"label": "SCRIPT:TankRank2",
+"ru": "Танкист: Набрал ранг 2"
+},
+{
+"id": 4377,
+"label": "SCRIPT:TankRank3",
+"ru": "Танкист: Набрал ранг 3"
+},
+{
+"id": 4378,
+"label": "SCRIPT:TankRank4",
+"ru": "Танкист: Набрал ранг 4"
+},
+{
+"id": 4379,
+"label": "SCRIPT:TankRank5",
+"ru": "Танкист: Набрал ранг 5"
+},
+{
+"id": 4380,
+"label": "SCRIPT:TeamStat01",
+"ru": "Команда A:"
+},
+{
+"id": 4381,
+"label": "SCRIPT:TeamStat02",
+"ru": "Команда B:"
+},
+{
+"id": 4382,
+"label": "SCRIPT:TeamStat03",
+"ru": "Команда C:"
+},
+{
+"id": 4383,
+"label": "SCRIPT:TeamStat04",
+"ru": "Команда D:"
+},
+{
+"id": 4384,
+"label": "SCRIPT:TeamStat05",
+"ru": "Команда E:"
+},
+{
+"id": 4385,
+"label": "SCRIPT:TeamStat06",
+"ru": "Команда F:"
+},
+{
+"id": 4386,
+"label": "SCRIPT:TeamStat07",
+"ru": "Команда G:"
+},
+{
+"id": 4387,
+"label": "SCRIPT:TeamStat08",
+"ru": "Команда H:"
+},
+{
+"id": 4388,
+"label": "SCRIPT:TeamUser01",
+"ru": "Нужно очков для победы:"
+},
+{
+"id": 4389,
+"label": "SCRIPT:TestString",
+"ru": "Это похоже на полосу препятствий, парень"
+},
+{
+"id": 4390,
+"label": "SCRIPT:THStormActivated",
+"ru": "ПРЕДУПРЕЖДЕНИЕ: Томагавк-шторм активирован"
+},
+{
+"id": 4391,
+"label": "SCRIPT:TieBreak",
+"ru": "Срочно перехватите инициативу!"
+},
+{
+"id": 4392,
+"label": "SCRIPT:Total_Players",
+"ru": "Всего игроков:"
+},
+{
+"id": 4393,
+"label": "SCRIPT:TrainingAbilities",
+"ru": "У некоторых подразделений есть специальные возможности. Выберите подразделение чтобы увидеть какими возможностями он обладает. Щелкнув левой кнопкой мыши на энергии, вы можете ее активировать. В случае с американским танком Крестоносец, каждый из них может иметь по одному управляемому роботу. Эти небольшие помощники автоматически открывают огонь по противнику и ремонтируют свои танки если возникают повреждения"
+},
+{
+"id": 4394,
+"label": "SCRIPT:TrainingBarracks",
+"ru": "Вы освободили казарму американцев. Такие строения позволяют вам готовить новые подразделения. В казармах солдаты тренируются. Щелкнув левой кнопкой мыши на своей новой казарме вы сможете увидеть то, чему вы можете научить своих солдат. Левый щелчок на подразделении в казарме и вы сможете потратить припасы на создание этого подразделения"
+},
+{
+"id": 4395,
+"label": "SCRIPT:TrainingCommand",
+"ru": "Вы освободили штаб сухопутных войск США. Здесь у вас появляется много специальных возможностей. Чтобы выбрать технику и оружие щелкните на мигающей кнопке Генерал"
+},
+{
+"id": 4396,
+"label": "SCRIPT:TrainingCrate",
+"ru": "Дает преимущества вашим солдатам, что повысит их способности. Дополнительные боеприпасы, броня и прочие вещи можно найти в корзинах. Прикажите своим солдатам или технике подойти к корзине и открыть ее, забрав ее содержимое"
+}
+]
