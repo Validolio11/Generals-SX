@@ -316,7 +316,9 @@ namespace ContraSXModern
 		string[] options = new string[0];
 		int selected;
 		int hoverIndex = -1;
+		int fitWidth;
 		public event EventHandler Changed;
+		public int FitWidth { get { return fitWidth; } set { fitWidth = value; if (options.Length > 0) Relayout(); } }
 		public string[] Options { get { return options; } set { options = value; Relayout(); } }
 		public int Selected { get { return selected; } set { selected = value; Invalidate(); } }
 		readonly List<Rectangle> cells = new List<Rectangle>();
@@ -327,14 +329,43 @@ namespace ContraSXModern
 			int h = Theme.S(32);
 			int pad = Theme.S(26);
 			int gap = Theme.S(6);
-			int x = 0;
+			if (fitWidth > 0 && options.Length > 0)
+			{
+				int[] baseW = new int[options.Length];
+				int minPad = Theme.S(14);
+				int sum = 0;
+				for (int i = 0; i < options.Length; ++i)
+				{
+					baseW[i] = TextRenderer.MeasureText(options[i], Theme.Body).Width + minPad;
+					sum += baseW[i];
+				}
+				int avail = fitWidth - gap * (options.Length - 1);
+				int extra = avail - sum;
+				int x = 0;
+				for (int i = 0; i < options.Length; ++i)
+				{
+					int w;
+					if (i == options.Length - 1)
+						w = Math.Max(Theme.S(40), fitWidth - x);
+					else if (extra >= 0)
+						w = baseW[i] + extra / options.Length;
+					else
+						w = Math.Max(Theme.S(40), (int)Math.Round((double)baseW[i] * avail / Math.Max(1, sum)));
+					cells.Add(new Rectangle(x, 0, w, h));
+					x += w + gap;
+				}
+				Size = new Size(fitWidth, h);
+				Invalidate();
+				return;
+			}
+			int cx = 0;
 			foreach (string o in options)
 			{
 				int w = Math.Max(Theme.S(62), TextRenderer.MeasureText(o, Theme.Body).Width + pad);
-				cells.Add(new Rectangle(x, 0, w, h));
-				x += w + gap;
+				cells.Add(new Rectangle(cx, 0, w, h));
+				cx += w + gap;
 			}
-			Size = new Size(Math.Max(1, x - gap), h);
+			Size = new Size(Math.Max(1, cx - gap), h);
 			Invalidate();
 		}
 
@@ -1748,50 +1779,138 @@ namespace ContraSXModern
 			y += Theme.S(14);
 			AddGroup(2, ref y, "ЯКІСТЬ ЗОБРАЖЕННЯ");
 
+			// 5 quick graphics quality presets right under "ЯКІСТЬ ЗОБРАЖЕННЯ"
+			int padPreset = Theme.S(10);
+			int presetW = pages[2].ContentWidth - padPreset * 2;
+			Segmented presetBar = new Segmented
+			{
+				FitWidth = presetW,
+				Options = new[] { "Дуже низька", "Низька", "Середня", "Висока", "Дуже висока" },
+				Selected = -1,
+				Enabled = options.Exists,
+				BackColor = Theme.Panel,
+				Location = new Point(padPreset, y + Theme.S(4))
+			};
+			pages[2].Inner.Controls.Add(presetBar);
+			y += presetBar.Height + Theme.S(14);
+
+			string[] particles = Enumerable.Range(0, 9).Select(i => (1000 + i * 500).ToString()).ToArray();
+			Segmented ctrlTex = null, ctrlShadow = null, ctrlAA = null, ctrlFilter = null, ctrlHeat = null, ctrlAnim = null, ctrlCloud = null, ctrlOcc = null;
+			Stepper ctrlParticles = null;
+
+			// { TextureReduction, ShadowIdx, Particles, AAIdx, FilterIdx, AnisoLevel, Heat, ExtraAnim, CloudLight, Occlusion }
+			int[][] presetDefs = {
+				new[] { 2, 2, 0, 0, 0, 0, 0, 0, 0, 0 }, // Дуже низька (1000)
+				new[] { 2, 1, 1, 0, 0, 0, 0, 0, 0, 1 }, // Низька      (1500)
+				new[] { 1, 1, 3, 0, 1, 0, 0, 1, 1, 1 }, // Середня     (2500)
+				new[] { 0, 0, 6, 1, 2, 4, 1, 1, 1, 1 }, // Висока      (4000, AA 2x, AF 4)
+				new[] { 0, 0, 8, 3, 2, 8, 1, 1, 1, 1 }, // Дуже висока (5000, AA 8x, AF 8)
+			};
+
+			Action syncPresetBar = delegate ()
+			{
+				int matched = -1;
+				for (int p = 0; p < presetDefs.Length; ++p)
+				{
+					int[] d = presetDefs[p];
+					if (ctrlTex.Selected == d[0] &&
+						ctrlShadow.Selected == d[1] &&
+						ctrlParticles.Index == d[2] &&
+						ctrlAA.Selected == d[3] &&
+						ctrlFilter.Selected == d[4] &&
+						(ctrlHeat.Selected == 0) == (d[6] == 1) &&
+						(ctrlAnim.Selected == 0) == (d[7] == 1) &&
+						(ctrlCloud.Selected == 0) == (d[8] == 1) &&
+						(ctrlOcc.Selected == 0) == (d[9] == 1))
+					{
+						matched = p;
+						break;
+					}
+				}
+				presetBar.Selected = matched;
+			};
+
 			string tr = options.Get("TextureReduction") ?? "0";
-			OptChoice(2, ref y, "Якість текстур", null, new[] { "Висока", "Середня", "Низька" },
-				tr == "2" ? 2 : tr == "1" ? 1 : 0, i => options.SetCustomGraphics("TextureReduction", i.ToString()));
+			ctrlTex = OptChoice(2, ref y, "Якість текстур", null, new[] { "Висока", "Середня", "Низька" },
+				tr == "2" ? 2 : tr == "1" ? 1 : 0, i => { options.SetCustomGraphics("TextureReduction", i.ToString()); syncPresetBar(); });
 
 			bool sh3d = options.GetBool("UseShadowVolumes", true);
 			bool sh2d = options.GetBool("UseShadowDecals", true);
 			int shIdx = sh3d ? 0 : sh2d ? 1 : 2;
-			OptChoice(2, ref y, "Тіні", "Прості або вимкнені тіні піднімають FPS у боях", new[] { "Об'ємні", "Прості", "Вимк." },
+			ctrlShadow = OptChoice(2, ref y, "Тіні", "Прості або вимкнені тіні піднімають FPS у боях", new[] { "Об'ємні", "Прості", "Вимк." },
 				shIdx, i => {
 					options.SetCustomGraphics("UseShadowVolumes", i == 0 ? "yes" : "no");
 					options.SetCustomGraphics("UseShadowDecals", i <= 1 ? "yes" : "no");
+					syncPresetBar();
 				});
 
-			string[] particles = Enumerable.Range(0, 9).Select(i => (1000 + i * 500).ToString()).ToArray();
-			Step(2, ref y, "Частинок не більше", null, particles, Nearest(particles, options.Get("MaxParticleCount") ?? "4000"),
-				v => options.SetCustomGraphics("MaxParticleCount", v), true);
+			ctrlParticles = Step(2, ref y, "Частинок не більше", null, particles, Nearest(particles, options.Get("MaxParticleCount") ?? "4000"),
+				v => { options.SetCustomGraphics("MaxParticleCount", v); syncPresetBar(); }, true);
 
 			string aa = options.Get("AntiAliasing") ?? "0";
 			int aaIdx = aa == "8" ? 3 : aa == "4" ? 2 : aa == "2" ? 1 : 0;
-			OptChoice(2, ref y, "Згладжування (AA)", null, new[] { "Вимк.", "2×", "4×", "8×" },
-				aaIdx, i => options.Set("AntiAliasing", i == 0 ? "0" : (1 << i).ToString()));
+			ctrlAA = OptChoice(2, ref y, "Згладжування (AA)", null, new[] { "Вимк.", "2×", "4×", "8×" },
+				aaIdx, i => { options.Set("AntiAliasing", i == 0 ? "0" : (1 << i).ToString()); syncPresetBar(); });
 
 			string tf = options.Get("TextureFilter") ?? "Bilinear";
 			int tfIdx = tf.Equals("Anisotropic", StringComparison.OrdinalIgnoreCase) ? 2 : tf.Equals("Trilinear", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
-			OptChoice(2, ref y, "Фільтрація текстур", null, new[] { "Білінійна", "Трилінійна", "Анізотропна" },
+			ctrlFilter = OptChoice(2, ref y, "Фільтрація текстур", null, new[] { "Білінійна", "Трилінійна", "Анізотропна" },
 				tfIdx, i => {
 					options.Set("TextureFilter", i == 2 ? "Anisotropic" : i == 1 ? "Trilinear" : "Bilinear");
 					if (i == 2 && string.IsNullOrEmpty(options.Get("AnisotropyLevel"))) options.Set("AnisotropyLevel", "4");
+					syncPresetBar();
 				});
 
-			OptChoice(2, ref y, "Ефекти тепла", null, new[] { "Увімкнено", "Вимкнено" },
-				options.GetBool("HeatEffects", true) ? 0 : 1, i => options.SetCustomGraphics("HeatEffects", i == 0 ? "yes" : "no"));
+			ctrlHeat = OptChoice(2, ref y, "Ефекти тепла", null, new[] { "Увімкнено", "Вимкнено" },
+				options.GetBool("HeatEffects", true) ? 0 : 1, i => { options.SetCustomGraphics("HeatEffects", i == 0 ? "yes" : "no"); syncPresetBar(); });
 
-			OptChoice(2, ref y, "Додаткові анімації", null, new[] { "Увімкнено", "Вимкнено" },
-				options.GetBool("ExtraAnimations", true) ? 0 : 1, i => options.SetCustomGraphics("ExtraAnimations", i == 0 ? "yes" : "no"));
+			ctrlAnim = OptChoice(2, ref y, "Додаткові анімації", null, new[] { "Увімкнено", "Вимкнено" },
+				options.GetBool("ExtraAnimations", true) ? 0 : 1, i => { options.SetCustomGraphics("ExtraAnimations", i == 0 ? "yes" : "no"); syncPresetBar(); });
 
-			OptChoice(2, ref y, "Хмари та освітлення", null, new[] { "Увімкнено", "Вимкнено" },
+			ctrlCloud = OptChoice(2, ref y, "Хмари та освітлення", null, new[] { "Увімкнено", "Вимкнено" },
 				options.GetBool("UseCloudMap", true) ? 0 : 1, i => {
 					options.SetCustomGraphics("UseCloudMap", i == 0 ? "yes" : "no");
 					options.SetCustomGraphics("UseLightMap", i == 0 ? "yes" : "no");
+					syncPresetBar();
 				});
 
-			OptChoice(2, ref y, "Прозорість за будівлями", null, new[] { "Увімкнено", "Вимкнено" },
-				options.GetBool("BuildingOcclusion", true) ? 0 : 1, i => options.SetCustomGraphics("BuildingOcclusion", i == 0 ? "yes" : "no"), false);
+			ctrlOcc = OptChoice(2, ref y, "Прозорість за будівлями", null, new[] { "Увімкнено", "Вимкнено" },
+				options.GetBool("BuildingOcclusion", true) ? 0 : 1, i => { options.SetCustomGraphics("BuildingOcclusion", i == 0 ? "yes" : "no"); syncPresetBar(); }, false);
+
+			presetBar.Changed += delegate
+			{
+				int p = presetBar.Selected;
+				if (p < 0 || p >= presetDefs.Length) return;
+				try
+				{
+					int[] d = presetDefs[p];
+					options.SetCustomGraphics("TextureReduction", d[0].ToString());
+					options.SetCustomGraphics("UseShadowVolumes", d[1] == 0 ? "yes" : "no");
+					options.SetCustomGraphics("UseShadowDecals", d[1] <= 1 ? "yes" : "no");
+					options.SetCustomGraphics("MaxParticleCount", particles[d[2]]);
+					options.Set("AntiAliasing", d[3] == 0 ? "0" : (1 << d[3]).ToString());
+					options.Set("TextureFilter", d[4] == 2 ? "Anisotropic" : d[4] == 1 ? "Trilinear" : "Bilinear");
+					if (d[5] > 0) options.Set("AnisotropyLevel", d[5].ToString());
+					options.SetCustomGraphics("HeatEffects", d[6] == 1 ? "yes" : "no");
+					options.SetCustomGraphics("ExtraAnimations", d[7] == 1 ? "yes" : "no");
+					options.SetCustomGraphics("UseCloudMap", d[8] == 1 ? "yes" : "no");
+					options.SetCustomGraphics("UseLightMap", d[8] == 1 ? "yes" : "no");
+					options.SetCustomGraphics("BuildingOcclusion", d[9] == 1 ? "yes" : "no");
+
+					ctrlTex.Selected = d[0];
+					ctrlShadow.Selected = d[1];
+					ctrlParticles.Index = d[2];
+					ctrlAA.Selected = d[3];
+					ctrlFilter.Selected = d[4];
+					ctrlHeat.Selected = d[6] == 1 ? 0 : 1;
+					ctrlAnim.Selected = d[7] == 1 ? 0 : 1;
+					ctrlCloud.Selected = d[8] == 1 ? 0 : 1;
+					ctrlOcc.Selected = d[9] == 1 ? 0 : 1;
+					Note("Пресет «" + presetBar.Options[p] + "» збережено в Options.ini.");
+				}
+				catch (Exception ex) { Note("Не вдалося записати Options.ini: " + ex.Message, true); }
+			};
+			syncPresetBar();
 
 			pages[2].SetContentHeight(y + Theme.S(12));
 			ShowPage(0);
@@ -1826,7 +1945,7 @@ namespace ContraSXModern
 			AddRow(page, ref y, title, hint, s, divider);
 		}
 
-		void OptChoice(int page, ref int y, string title, string hint, string[] opts, int sel, Action<int> apply, bool divider = true)
+		Segmented OptChoice(int page, ref int y, string title, string hint, string[] opts, int sel, Action<int> apply, bool divider = true)
 		{
 			Segmented s = new Segmented { Options = opts, Selected = sel, Enabled = options.Exists };
 			s.Changed += delegate
@@ -1835,9 +1954,10 @@ namespace ContraSXModern
 				catch (Exception ex) { Note("Не вдалося записати Options.ini: " + ex.Message, true); }
 			};
 			AddRow(page, ref y, title, hint, s, divider);
+			return s;
 		}
 
-		void Step(int page, ref int y, string title, string hint, string[] values, int index, Action<string> apply, bool enabled, bool divider = true)
+		Stepper Step(int page, ref int y, string title, string hint, string[] values, int index, Action<string> apply, bool enabled, bool divider = true)
 		{
 			Stepper s = new Stepper { Values = values, Index = index < 0 ? Math.Max(0, values.Length - 1) : index };
 			s.Enabled = enabled && options.Exists && values.Length > 0;
@@ -1847,6 +1967,7 @@ namespace ContraSXModern
 				catch (Exception ex) { Note("Не вдалося записати Options.ini: " + ex.Message, true); }
 			};
 			AddRow(page, ref y, title, hint, s, divider);
+			return s;
 		}
 
 		static int Nearest(string[] values, string current)
