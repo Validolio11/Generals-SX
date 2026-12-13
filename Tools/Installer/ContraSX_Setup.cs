@@ -352,12 +352,12 @@ class Installer
     {
         try
         {
-            string lnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Contra SX.lnk");
+            string lnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Generals SX.lnk");
             dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
             dynamic sc = shell.CreateShortcut(lnk);
-            sc.TargetPath = Full("Contra_Launcher.exe");
-            sc.WorkingDirectory = game;
-            sc.IconLocation = Full("Contra_Launcher.exe") + ",0";
+            sc.TargetPath = Full(@"Contra_S\Launcher\Generals SX.exe");
+            sc.WorkingDirectory = Full(@"Contra_S\Launcher");
+            sc.IconLocation = Full(@"Contra_S\Launcher\Generals SX.exe") + ",0";
             sc.Save();
             Log("ярлик на робочому столі: Contra SX");
         }
