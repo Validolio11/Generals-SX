@@ -2,7 +2,7 @@
 
 Модифікація **Generals SX** поверх **Command & Conquer: Generals Zero Hour — Contra X Beta 2 (Patch 1)** на спільнотному рушії **TheSuperHackers** із власним лаунчером та автооновленням через GitHub Releases.
 
-Поточна версія: **v1.2.2**
+Поточна версія: **v1.2.3-test** — тестове оновлення, можливі баги
 
 ## Основні можливості
 

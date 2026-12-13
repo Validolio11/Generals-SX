@@ -575,7 +575,7 @@ index 05fea25..bc1a206 100644
  }
  
 diff --git a/Core/GameEngine/Source/Common/CommandLine.cpp b/Core/GameEngine/Source/Common/CommandLine.cpp
-index cd266aa..e963d12 100644
+index cd266aa..1a4d90e 100644
 --- a/Core/GameEngine/Source/Common/CommandLine.cpp
 +++ b/Core/GameEngine/Source/Common/CommandLine.cpp
 @@ -123,6 +123,16 @@ Int parseWin(char *args[], int)
@@ -605,7 +605,15 @@ index cd266aa..e963d12 100644
  
  	return 1;
  }
-@@ -1172,6 +1184,7 @@ Int parseClearDebugLevel(char *args[], int num)
+@@ -763,7 +775,6 @@ Int parseLoadReplay(char *args[], int num)
+ Int parseIgnoreReplaySyncErrors(char *args[], int)
+ {
+ 	TheDebugIgnoreReplaySyncErrors = true;
+-
+ 	return 1;
+ }
+ 
+@@ -1172,6 +1183,7 @@ Int parseClearDebugLevel(char *args[], int num)
  static CommandLineParam paramsForStartup[] =
  {
  	{ "-win", parseWin },
@@ -613,7 +621,7 @@ index cd266aa..e963d12 100644
  	{ "-fullscreen", parseNoWin },
  
  	// TheSuperHackers @feature helmutbuhler 11/04/2025
-@@ -1225,9 +1238,9 @@ static CommandLineParam paramsForEngineInit[] =
+@@ -1225,9 +1237,9 @@ static CommandLineParam paramsForEngineInit[] =
  
  	// TheSuperHackers @feature xezon 03/08/2025 Force full viewport for 'Control Bar Pro' Addons like GenTool did it.
  	{ "-forcefullviewport", parseFullViewport },
@@ -625,7 +633,7 @@ index cd266aa..e963d12 100644
  	{ "-nomusic", parseNoMusic },
  	{ "-novideo", parseNoVideo },
 diff --git a/Core/GameEngine/Source/Common/FramePacer.cpp b/Core/GameEngine/Source/Common/FramePacer.cpp
-index 992cd45..41d6084 100644
+index 992cd45..f76065e 100644
 --- a/Core/GameEngine/Source/Common/FramePacer.cpp
 +++ b/Core/GameEngine/Source/Common/FramePacer.cpp
 @@ -30,6 +30,21 @@
@@ -650,7 +658,19 @@ index 992cd45..41d6084 100644
  FramePacer::FramePacer()
  {
  	// Set the time slice size to 1 ms.
-@@ -129,7 +144,18 @@ Bool FramePacer::isActualFramesPerSecondLimitEnabled() const
+@@ -121,7 +136,10 @@ Bool FramePacer::isActualFramesPerSecondLimitEnabled() const
+ #endif
+ 	}
+ 
+-	allowFpsLimit &= TheGlobalData->m_useFpsLimit;
++	// TheSuperHackers @bugfix Contra_S 13/12/2026 LAN render FPS is independent from network logic speed.
++	// The legacy LAN callback used to clear m_useFpsLimit, but that made the render loop uncapped or
++	// accidentally tied to the logic packet frame rate. Keep the chosen render limit in network matches.
++	allowFpsLimit &= (TheNetwork != nullptr) || TheGlobalData->m_useFpsLimit;
+ 	allowFpsLimit &= isFramesPerSecondLimitEnabled();
+ 
+ 	return allowFpsLimit;
+@@ -129,7 +147,18 @@ Bool FramePacer::isActualFramesPerSecondLimitEnabled() const
  
  Int FramePacer::getActualFramesPerSecondLimit() const
  {
@@ -670,7 +690,7 @@ index 992cd45..41d6084 100644
  }
  
  Real FramePacer::getUpdateTime()  const
-@@ -201,11 +227,23 @@ Int FramePacer::getActualLogicTimeScaleFps(LogicTimeQueryFlags flags) const
+@@ -201,11 +230,23 @@ Int FramePacer::getActualLogicTimeScaleFps(LogicTimeQueryFlags flags) const
  		return 0;
  	}
  
@@ -4042,7 +4062,7 @@ index bd2f949..5dd6e7a 100644
 +	}
 +}
 diff --git a/Core/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp b/Core/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp
-index 978c2dd..29b31b8 100644
+index 978c2dd..e97dfe5 100644
 --- a/Core/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp
 +++ b/Core/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp
 @@ -42,6 +42,7 @@
@@ -4067,6 +4087,16 @@ index 978c2dd..29b31b8 100644
  	//DEBUG_LOG(("Map is '%s', preview is '%s'", m_currentGame->getMap().str(), GetPreviewFromMap(m_currentGame->getMap()).str()));
  	//DEBUG_LOG(("Map is '%s', INI is '%s'", m_currentGame->getMap().str(), GetINIFromMap(m_currentGame->getMap()).str()));
  
+@@ -267,7 +275,8 @@ void LANAPI::OnGameStart()
+ 		GameMessage *msg = TheMessageStream->appendMessage( GameMessage::MSG_NEW_GAME );
+ 		msg->appendIntegerArgument(GAME_LAN);
+ 
+-		TheWritableGlobalData->m_useFpsLimit = false;
++		// TheSuperHackers @bugfix Contra_S 13/12/2026 Keep network render FPS independent from game-speed tics.
++		// GameLogicDispatch applies the player's MaxRenderFps setting after the network is created.
+ 
+ 		// Set the seeds
+ 		InitRandom( m_currentGame->getSeed() );
 diff --git a/Core/GameEngine/Source/GameNetwork/LANAPIhandlers.cpp b/Core/GameEngine/Source/GameNetwork/LANAPIhandlers.cpp
 index 3e0ea19..d221c6c 100644
 --- a/Core/GameEngine/Source/GameNetwork/LANAPIhandlers.cpp
@@ -6032,6 +6062,21 @@ index 5e3f284..1266b28 100644
  protected:
  
  	static bool	Create_Device();
+diff --git a/Core/Libraries/Source/WWVegas/WW3D2/pointgr.cpp b/Core/Libraries/Source/WWVegas/WW3D2/pointgr.cpp
+index 6850fd2..8b2b397 100644
+--- a/Core/Libraries/Source/WWVegas/WW3D2/pointgr.cpp
++++ b/Core/Libraries/Source/WWVegas/WW3D2/pointgr.cpp
+@@ -1414,7 +1414,9 @@ void PointGroupClass::RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int
+ 		// Enable sorting if the primitives are translucent and alpha testing is not enabled.
+ 		// TheSuperHackers @info Volumetric particles, both billboarded and ground-aligned, must have sorting enabled to
+ 		// ensure accurate alpha-blending because these particles have stacked layers that don't face the camera straight on.
+-		const bool sort = (Shader.Get_Dst_Blend_Func() != ShaderClass::DSTBLEND_ZERO) && (Shader.Get_Alpha_Test() == ShaderClass::ALPHATEST_DISABLE) && (WW3D::Is_Sorting_Enabled());
++		const bool sort = (Shader.Get_Dst_Blend_Func() != ShaderClass::DSTBLEND_ZERO) &&
++		                  (Shader.Get_Alpha_Test() == ShaderClass::ALPHATEST_DISABLE) &&
++		                  (WW3D::Is_Sorting_Enabled());
+ 
+ 		IndexBufferClass *indexbuffer;
+ 		int	verticesperprimitive;/// lorenzen fixed
 diff --git a/Core/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp b/Core/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp
 index 2c35707..9ad78c8 100644
 --- a/Core/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp
@@ -6047,18 +6092,28 @@ index 2c35707..9ad78c8 100644
  
  		//
 diff --git a/Core/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp b/Core/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp
-index 22d460b..2dd280d 100644
+index 22d460b..5e77324 100644
 --- a/Core/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp
 +++ b/Core/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp
-@@ -46,6 +46,7 @@
+@@ -45,7 +45,9 @@
+ #include "texture.h"
  #include "d3d8.h"
  #include "statistics.h"
++#include "contrasx_dx11device.h"
  #include <WWDebug/wwprofile.h>
 +#include "../../../../GameEngine/Include/Common/ContraSXJobs.h" // Contra SX: client job pool (header only, no link dependency)
  #include <Utility/cmath_adapter.h>
  #include <algorithm>
  #include <list>
-@@ -318,6 +319,276 @@ static unsigned overlapping_vertex_count;
+@@ -72,6 +74,7 @@ struct TempIndexStruct
+ {
+ 	ShortVectorIStruct tri;
+ 	unsigned short idx;
++	unsigned short start_index;
+ 	float z;
+ };
+ 
+@@ -318,6 +321,276 @@ static unsigned overlapping_vertex_count;
  static const unsigned MAX_OVERLAPPING_NODES=4096;
  static SortingNodeStruct* overlapping_nodes[MAX_OVERLAPPING_NODES];
  
@@ -6335,19 +6390,19 @@ index 22d460b..2dd280d 100644
  // ----------------------------------------------------------------------------
  
  void SortingRendererClass::Insert_To_Sorted_List(SortingNodeStruct *state)
-@@ -404,174 +675,243 @@ static void Apply_Render_State(RenderStateStruct& render_state)
+@@ -404,174 +677,275 @@ static void Apply_Render_State(RenderStateStruct& render_state)
  
  // ----------------------------------------------------------------------------
  
 -void SortingRendererClass::Flush_Sorting_Pool()
 -{
 -	if (!overlapping_node_count) return;
--
--	SNAPSHOT_SAY(("SortingSystem - Flush"));
 +// Contra SX job pool: smallest batch worth a fork (about 300 KB of vertices / 16384 triangles)
 +static const unsigned CONTRASX_JOBS_MIN_BATCH_VERTICES=8192;
 +static const unsigned CONTRASX_JOBS_MIN_BATCH_ENTRIES=16384;
  
+-	SNAPSHOT_SAY(("SortingSystem - Flush"));
+-
 -	// Fill dynamic index buffer with sorting index buffer vertices
 -	TempIndexStruct* tis=Get_Temp_Index_Array(overlapping_polygon_count);
 -
@@ -6626,6 +6681,7 @@ index 22d460b..2dd280d 100644
 +				tis_ptr->tri.j = idx2;
 +				tis_ptr->tri.k = idx3;
 +				tis_ptr->idx = node_id;
++				tis_ptr->start_index = (unsigned short)(state->start_index + i*3);
 +				tis_ptr->z = (v1->z + v2->z + v3->z)/3.0f;
 +				DEBUG_ASSERTCRASH((! std::isnan(tis_ptr->z) && std::isfinite(tis_ptr->z)), ("Triangle has invalid center"));
 +			}
@@ -6647,6 +6703,7 @@ index 22d460b..2dd280d 100644
 +				tis_ptr->tri.j = idx2;
 +				tis_ptr->tri.k = idx3;
 +				tis_ptr->idx = node_id;
++				tis_ptr->start_index = (unsigned short)(state->start_index + i*3);
 +				tis_ptr->z = (mtx[2][0]*(v1->x + v2->x + v3->x) +
 +											mtx[2][1]*(v1->y + v2->y + v3->y) +
 +											mtx[2][2]*(v1->z + v2->z + v3->z))/3.0f + mtx[2][3];
@@ -6657,9 +6714,41 @@ index 22d460b..2dd280d 100644
  
 -		// Render any remaining polygons...
 -		if (count_to_render) {
--			SortingNodeStruct* state=overlapping_nodes[node_id];
--			Apply_Render_State(state->sorting_state);
 +		polygon_array_offset+=state->polygon_count;
++	}
++
++	const unsigned entry_count=overlapping_polygon_count;
++	Sort(tis, tis + entry_count);
++
++	// TheSuperHackers @bugfix Contra_S 13/12/2026 Preserve the back-to-front triangle order on DX11,
++	// while applying each particle node's own render state instead of flattening nodes into one batch.
++	if (ContraSX_DX11_Active()) {
++		unsigned first=0;
++		while (first<entry_count) {
++			const unsigned node_id=tis[first].idx;
++			unsigned end=first+1;
++			while (end<entry_count && tis[end].idx==node_id
++				&& tis[end].start_index==(unsigned short)(tis[end-1].start_index+3)) {
++				++end;
++			}
+ 			SortingNodeStruct* state=overlapping_nodes[node_id];
+-			Apply_Render_State(state->sorting_state);
++			DX8Wrapper::Set_Render_State(state->sorting_state);
++			Renderer::Draw_Triangles(tis[first].start_index,(unsigned short)(end-first),
++				state->min_vertex_index,state->vertex_count);
++			DX8Wrapper::Release_Render_State();
++			first=end;
++		}
++		for (unsigned node_id=0;node_id<overlapping_node_count;++node_id) {
++			SortingNodeStruct* state=overlapping_nodes[node_id];
++			Release_Refs(state);
++			clean_list.push_front(state);
++		}
++		overlapping_node_count=0;
++		overlapping_polygon_count=0;
++		overlapping_vertex_count=0;
++		SNAPSHOT_SAY(("SortingSystem - DX11 depth-sorted node runs"));
++		return;
 +	}
  
 -			Renderer::Draw_Triangles(
@@ -6667,9 +6756,6 @@ index 22d460b..2dd280d 100644
 -				count_to_render,
 -				state->min_vertex_index,
 -				state->vertex_count);
-+	const unsigned entry_count=overlapping_polygon_count;
-+	Sort(tis, tis + entry_count);
-+
 +	// Contra SX: B1 - group the sorted entries into runs of one draw state. With a single class the sorted order is
 +	// already one run per batch.
 +	const TempIndexStruct* grouped=tis;
@@ -6681,11 +6767,11 @@ index 22d460b..2dd280d 100644
 +			const VertexFormatXYZNDUV2* corners[3]={ src_verts+entry.tri.i, src_verts+entry.tri.j, src_verts+entry.tri.k };
 +			entry_tiles[e]=ContraSX_Entry_Tiles(corners,overlapping_node_clip[entry.idx]);
 +			entry_states[e]=overlapping_node_state[entry.idx];
- 		}
++		}
 +		ContraSX_Group_Runs(entry_states,entry_tiles,entry_count,entry_order);
 +		for (unsigned e=0;e<entry_count;++e) {
 +			grouped_index_array[e]=tis[entry_order[e]];
-+		}
+ 		}
 +		grouped=grouped_index_array;
 +	}
  
@@ -6722,7 +6808,7 @@ index 22d460b..2dd280d 100644
  	}
  
  	// Release all references and return nodes back to the clean list for the frame...
-@@ -672,4 +1012,6 @@ void SortingRendererClass::Deinit()
+@@ -672,4 +1046,6 @@ void SortingRendererClass::Deinit()
  	delete[] temp_index_array;
  	temp_index_array=nullptr;
  	temp_index_array_count=0;
@@ -6886,10 +6972,18 @@ index bcc48e5..9aebbc0 100644
  	void resetRenderedObjectCount() { m_renderedObjectCount = 0; }
  	UnsignedInt getRenderedObjectCount() const { return m_renderedObjectCount; }
 diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
-index 4e9b69f..41ae6d0 100644
+index 4e9b69f..6ef89e1 100644
 --- a/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
 +++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
-@@ -251,6 +251,7 @@ protected:
+@@ -244,6 +244,7 @@ protected:
+ 	Object *buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildListInfo *info );		///< Build a base buiding.
+ 	void clearTeamsInQueue();			///< Delete all teams in the build queue.
+ 	void computeCenterAndRadiusOfBase(Coord3D *center, Real *radius);
++	void requestImmediateBaseCheck(); ///< TheSuperHackers @performance Contra_S 11/12/2026 Wake base-building immediately after a meaningful state change.
+ 	Object *findFactory(const ThingTemplate *thing, Bool busyOK); ///< Find a factory to build a unit.  If force is true, may return a busy factory.
+ 	void queueUnits();						///< Check the team build list, & queue up units at any idle factories.
+ 	void checkForSupplyCenter( BuildListInfo *info, Object *bldg);
+@@ -251,6 +252,7 @@ protected:
  	void updateBridgeRepair();
  	Bool dozerInQueue();
  	Object *findSupplyCenter(Int minSupplies);
@@ -6897,7 +6991,7 @@ index 4e9b69f..41ae6d0 100644
  	static void getPlayerStructureBounds(Region2D *bounds, Int playerNdx, Bool conservative = FALSE );
  
  protected:
-@@ -267,6 +268,13 @@ protected:
+@@ -267,6 +269,13 @@ protected:
  	Int			m_teamDelay;							///< Delay for teams in case we are resource or factory prereq. limited.
  
  	Int			m_frameLastBuildingBuilt;	///< When we built the last building.
@@ -6912,19 +7006,24 @@ index 4e9b69f..41ae6d0 100644
  	GameDifficulty m_difficulty;
  
 diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h
-index a89b6f7..d718b68 100644
+index a89b6f7..7f379d6 100644
 --- a/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h
 +++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h
-@@ -100,6 +100,8 @@ protected:
+@@ -100,6 +100,13 @@ protected:
  	void adjustBuildList(BuildListInfo *list);
  	Int getMyEnemyPlayerIndex();
  	void acquireEnemy();
 +	void updateBuildingSurvival(); // Contra SX: human-like cancel/sell doomed buildings & repair under fire
 +	void updateArmyAndCoop();      // Contra SX: base army dispersion, surplus push, ally defense, last-builder escape
++	void updateSupplyExpansion();  // Contra SX: gradually grab nearest-first supply sources so the bot doesn't sit on one pile
++	void computeMapFeatures();     // Contra SX (Етап 3.1): find contested supply sources worth fortifying, once per map
++	void updateForposts();         // Contra SX (Етап 3.2/3.3): send a guard squad + defense to contested sources over time
++	void loadExperience();         // Contra SX (Етап 5): read Contra_S\AI_Experience.dat and nudge strategy from it
++	void saveExperience(Int won);  // Contra SX (Етап 5): write this match's outcome to Contra_S\AI_Experience.dat
  
  protected:
  	Int m_curFrontBaseDefense; // First is 0.
-@@ -114,4 +116,18 @@ protected:
+@@ -114,4 +121,43 @@ protected:
  	UnsignedInt m_frameToCheckEnemy;
  	Player			*m_currentEnemy;
  
@@ -6933,6 +7032,7 @@ index a89b6f7..d718b68 100644
 +	{
 +		ObjectID id;
 +		UnsignedInt reactFrame;
++		UnsignedInt decideFrame; // Contra SX (Етап 3.5): extra 1-3 s before actually cancel/sell (human indecision)
 +	};
 +	enum { MAX_THREATENED_BUILDINGS = 8 };
 +	ThreatenedBuilding m_threatenedBuildings[MAX_THREATENED_BUILDINGS];
@@ -6941,6 +7041,30 @@ index a89b6f7..d718b68 100644
 +	UnsignedInt m_frameNextAllyHelp;
 +	UnsignedInt m_frameNextBuilderEscape;
 +	UnsignedInt m_frameNextAllyCash;
++	UnsignedInt m_frameNextSupplyExpansion; // Contra SX: next frame to expand to another free supply source
++	Int m_loadedEnemyIndex; // Contra SX: player index restored by loadPostProcess; pointer itself is not snapshotted
++
++	// Contra SX (Етап 3): contested supply sources worth fortifying (closer to the enemy than to us).
++	enum { MAX_FORPOST_CANDIDATES = 6 };
++	Coord3D m_forpostCandidates[MAX_FORPOST_CANDIDATES];
++	Int m_forpostCandidateCount;
++	Int m_forpostLostCount[MAX_FORPOST_CANDIDATES]; // Contra SX: how many times each forpost point was lost
++	UnsignedInt m_frameNextForpost;   // Contra SX: next frame to place/defend another forpost
++	// Contra SX (Етап 3.6): bot strategic style, picked once deterministically at map load.
++	enum ForpostStyle { STYLE_BALANCED = 0, STYLE_DEFENSIVE = 1, STYLE_EXPANSIVE = 2 };
++	ForpostStyle m_forpostStyle;
++	// Contra SX (Етап 4): bot personality, picked once deterministically at map load (independent of style).
++	// CAUTIOUS gives up a lost forpost sooner and attacks in smaller waves; AGGRESSIVE holds longer & waves bigger.
++	enum Personality { PERSONA_BALANCED = 0, PERSONA_CAUTIOUS = 1, PERSONA_AGGRESSIVE = 2 };
++	Personality m_personality;
++	// Contra SX (Етап 4 прод.): fatigue/anger/erratic — persisted here so they are stable and CRC-friendly.
++	UnsignedInt m_unitsLostTotal;   // rolling total of lost combat units this match (for anger)
++	UnsignedInt m_matchSecondsSeen; // approximate match length seen (for fatigue)
++	// Contra SX (Етап 4 прод.): kindness (help allies more) and fairness (spread forces evenly).
++	Bool m_kind;      // добрий: охочіше ділиться грошима й допомагає союзнику
++	Bool m_fair;      // справедливий: рівномірніше розподіляє загони/ресурси
++	Bool m_cunning;   // хитрий: час від часу робить фальшиві/відволікаючі атаки (П.19)
++	Bool m_experienceSaved; // Contra SX (Етап 5): write experience only once at match end
 +
  };
 diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
@@ -11606,7 +11730,7 @@ index 0c352c2..7ae9d6c 100644
  	{
  		setNemesisID(target->getID());
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
-index 04a9b31..f979cca 100644
+index 04a9b31..0f93de3 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
 +++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
 @@ -61,6 +61,7 @@
@@ -11668,7 +11792,48 @@ index 04a9b31..f979cca 100644
  }
  
  // ------------------------------------------------------------------------------------------------
-@@ -451,6 +489,7 @@ void AIPlayer::clearTeamsInQueue()
+@@ -109,11 +147,21 @@ AIPlayer::~AIPlayer()
+ 
+ // ------------------------------------------------------------------------------------------------
+ /** Invoked when a structure I am building is finished building. */
++// ------------------------------------------------------------------------------------------------
++void AIPlayer::requestImmediateBaseCheck()
++{
++	// TheSuperHackers @performance Contra_S 11/12/2026 Remove the polling wait after object completion
++	// without bypassing the structure cooldown or changing build priority.
++	if (m_player && m_player->getCanBuildBase()) {
++		m_buildDelay = 1;
++	}
++}
++
+ // ------------------------------------------------------------------------------------------------
+ void AIPlayer::onStructureProduced( Object *factory, Object *bldg )
+ {
+ 	m_teamDelay = 0; // Cause the update queues & selection to happen immediately.
+-	m_buildDelay = 0; // Cause
++	requestImmediateBaseCheck();
+ 	/* Find the info building this. */
+ 	BuildListInfo *info;
+ 	for( info = m_player->getBuildList(); info; info = info->getNext() )
+@@ -378,8 +426,15 @@ void AIPlayer::queueSupplyTruck()
+ 					}
+ 				}
+ 			}
+-			if (totalHarvesters >= desiredGatherers*3) {
+-				continue; // we got lotsa gatherers.
++			// Contra SX (П.31): instead of a hard `desiredGatherers*3` cap (which made bots mass-produce
++			// workers that barely added income because each supply center can only service so many at once,
++			// and each dead gatherer is free rank points for the enemy), weigh benefit vs risk.
++			// - A second+ gatherer on the same source gives diminishing returns (queue at the dock).
++			// - Every extra gatherer is a bigger target that feeds the enemy's rank when killed.
++			// So allow a modest surplus over the desired count (to survive losses), not a 3x flood.
++			const Int maxGatherers = desiredGatherers * 2 + 2;
++			if (totalHarvesters >= maxGatherers) {
++				continue; // we have plenty of gatherers; don't feed the enemy rank with more.
+ 			}
+ 			Bool canBuildUnits = m_player->getCanBuildUnits();
+ 			// If we need a supply truck thingy, turn on unit building for a moment.
+@@ -451,6 +506,7 @@ void AIPlayer::clearTeamsInQueue()
  // ------------------------------------------------------------------------------------------------
  Object *AIPlayer::buildStructureNow(const ThingTemplate *bldgPlan, BuildListInfo *info)
  {
@@ -11676,7 +11841,7 @@ index 04a9b31..f979cca 100644
  
  	// inst-construct the building
  	Object *bldg = TheBuildAssistant->buildObjectNow( nullptr,
-@@ -511,10 +550,35 @@ Object *AIPlayer::buildStructureNow(const ThingTemplate *bldgPlan, BuildListInfo
+@@ -511,10 +567,35 @@ Object *AIPlayer::buildStructureNow(const ThingTemplate *bldgPlan, BuildListInfo
  	return bldg;
  }
  
@@ -11712,7 +11877,7 @@ index 04a9b31..f979cca 100644
  	// Find a dozer.
  	Object *dozer = findDozer(info->getLocation());
  	if (dozer==nullptr) {
-@@ -560,7 +624,19 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
+@@ -560,7 +641,19 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
  				limit = 120*PATHFIND_CELL_SIZE_F;
  			}
  			Coord3D newPos = pos;
@@ -11733,7 +11898,7 @@ index 04a9b31..f979cca 100644
  				if (isSkirmishAI()) {
  					posOffset += 2*PATHFIND_CELL_SIZE_F;
  				}
-@@ -571,18 +647,10 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
+@@ -571,18 +664,10 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
  					if (isSkirmishAI()) xPos += PATHFIND_CELL_SIZE_F;
  					newPos.x = xPos;
  					newPos.y = yPos;
@@ -11754,7 +11919,7 @@ index 04a9b31..f979cca 100644
  				}
  				if (valid) break;
  				xPos = pos.x-offset;
-@@ -590,21 +658,27 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
+@@ -590,21 +675,27 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
  					if (isSkirmishAI()) yPos += PATHFIND_CELL_SIZE_F;
  					newPos.x = xPos;
  					newPos.y = yPos;
@@ -11792,7 +11957,7 @@ index 04a9b31..f979cca 100644
  			if (valid) pos = newPos;
  			if (!valid) {
  				valid = TheBuildAssistant->isLocationLegalToBuild( &pos, bldgPlan, angle,
-@@ -620,10 +694,8 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
+@@ -620,10 +711,8 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
  	TheTerrainVisual->removeAllBibs();	// isLocationLegalToBuild adds bib feedback, turn it off.  jba.
  	if (!TheAI->pathfinder()->clientSafeQuickDoesPathExist(dozer->getAI()->getLocomotorSet(),
  		dozer->getPosition(), &pos)) {
@@ -11805,7 +11970,7 @@ index 04a9b31..f979cca 100644
  	}
  
  	Object *bldg = TheBuildAssistant->buildObjectNow( dozer,
-@@ -706,6 +778,7 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
+@@ -706,6 +795,7 @@ Object *AIPlayer::buildStructureWithDozer(const ThingTemplate *bldgPlan, BuildLi
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::processBaseBuilding()
  {
@@ -11813,7 +11978,7 @@ index 04a9b31..f979cca 100644
  	//
  	// Refresh base buildings. Scan through list, if a building is missing,
  	// rebuild it, unless it's rebuild count is zero.
-@@ -811,6 +884,11 @@ void AIPlayer::processBaseBuilding()
+@@ -811,6 +901,11 @@ void AIPlayer::processBaseBuilding()
  						// only build one building per delay loop
  						break;
  					}
@@ -11825,7 +11990,7 @@ index 04a9b31..f979cca 100644
  
  #else
  					// force delay between rebuilds
-@@ -892,6 +970,7 @@ void AIPlayer::aiPreTeamDestroy( const Team *deletedTeam )
+@@ -892,6 +987,7 @@ void AIPlayer::aiPreTeamDestroy( const Team *deletedTeam )
  //-------------------------------------------------------------------------------------------------
  void AIPlayer::guardSupplyCenter( Team *team, Int minSupplies )
  {
@@ -11833,7 +11998,7 @@ index 04a9b31..f979cca 100644
  	m_supplySourceAttackCheckFrame = 0; // force check.
  	Object *warehouse = nullptr;
  	if (isSupplySourceAttacked()) {
-@@ -935,6 +1014,7 @@ void AIPlayer::guardSupplyCenter( Team *team, Int minSupplies )
+@@ -935,6 +1031,7 @@ void AIPlayer::guardSupplyCenter( Team *team, Int minSupplies )
  //-------------------------------------------------------------------------------------------------
  Bool AIPlayer::isSupplySourceAttacked()
  {
@@ -11841,7 +12006,7 @@ index 04a9b31..f979cca 100644
  	// TheSuperHackers @bugfix WebbontheWeb 27/09/2026 No longer scans for supply source attacks for just the last 10 frames.
  	// A prior EA comment indicated that the intent was to look for 10 seconds into the attack history.
  	const Int RefreshRate = 10;
-@@ -1011,6 +1091,7 @@ Bool AIPlayer::isSupplySourceSafe( Int minSupplies )
+@@ -1011,6 +1108,7 @@ Bool AIPlayer::isSupplySourceSafe( Int minSupplies )
  //-------------------------------------------------------------------------------------------------
  Bool AIPlayer::isLocationSafe(const Coord3D *pos, const ThingTemplate *tthing )
  {
@@ -11849,7 +12014,15 @@ index 04a9b31..f979cca 100644
  	if (tthing == nullptr) return 0;
  
  	// See if we have enemies.
-@@ -1173,6 +1254,7 @@ void AIPlayer::onUnitProduced( Object *factory, Object *unit )
+@@ -1062,6 +1160,7 @@ Bool AIPlayer::isLocationSafe(const Coord3D *pos, const ThingTemplate *tthing )
+ void AIPlayer::onUnitProduced( Object *factory, Object *unit )
+ {
+ 	Bool found = false;
++	requestImmediateBaseCheck();
+ 	// TheSuperHackers @fix Mauller 26/04/2025 Fixes uninitialized variable.
+ 	// To keep retail compatibility it needs to be set true in VS6 builds.
+ #if defined(_MSC_VER) && _MSC_VER < 1300
+@@ -1173,6 +1272,7 @@ void AIPlayer::onUnitProduced( Object *factory, Object *unit )
   */
  Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
  {
@@ -11857,7 +12030,7 @@ index 04a9b31..f979cca 100644
  
    Bool success = FALSE;
  
-@@ -1326,6 +1408,7 @@ Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord
+@@ -1326,6 +1426,7 @@ Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord
   */
  Int AIPlayer::getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real radius, Bool includeMilitaryUnits )
  {
@@ -11865,7 +12038,7 @@ index 04a9b31..f979cca 100644
  	if (radius < 4*PATHFIND_CELL_SIZE_F)
  	{
  		radius = 4*PATHFIND_CELL_SIZE_F;
-@@ -1417,6 +1500,7 @@ Int AIPlayer::getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real rad
+@@ -1417,6 +1518,7 @@ Int AIPlayer::getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real rad
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamName)
  {
@@ -11873,7 +12046,7 @@ index 04a9b31..f979cca 100644
  	Object *factory = findFactory(order->m_thing, busyOK);
  	if( factory )
  	{
-@@ -1445,6 +1529,7 @@ Bool AIPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamNam
+@@ -1445,6 +1547,7 @@ Bool AIPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamNam
  // ------------------------------------------------------------------------------------------------
  Object *AIPlayer::findFactory(const ThingTemplate *thing, Bool busyOK)
  {
@@ -11881,7 +12054,7 @@ index 04a9b31..f979cca 100644
  	Object *busyFactory = nullptr; // We prefer a factory that isn't busy.
  	for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
  	{
-@@ -1494,13 +1579,17 @@ Bool AIPlayer::isPossibleToBuildTeam( TeamPrototype *proto, Bool requireIdleFact
+@@ -1494,13 +1597,17 @@ Bool AIPlayer::isPossibleToBuildTeam( TeamPrototype *proto, Bool requireIdleFact
  		const ThingTemplate *thing = TheThingFactory->findTemplate( unitInfo[i].unitThingName );
  		if (thing) {
  			Int thingCost = thing->calcCostToBuild(m_player);
@@ -11903,7 +12076,7 @@ index 04a9b31..f979cca 100644
  			}
  			cost += thingCost * ((unitInfo[i].maxUnits+unitInfo[i].minUnits)/2.0f);
  		}
-@@ -1570,6 +1659,7 @@ Bool AIPlayer::isAGoodIdeaToBuildTeam( TeamPrototype *proto )
+@@ -1570,6 +1677,7 @@ Bool AIPlayer::isAGoodIdeaToBuildTeam( TeamPrototype *proto )
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::selectTeamToReinforce( Int minPriority )
  {
@@ -11911,7 +12084,7 @@ index 04a9b31..f979cca 100644
  	// Find a high production priority team that needs reinforcements.
  	Player::PlayerTeamList::const_iterator t;
  	Team *curTeam = nullptr;
-@@ -1687,6 +1777,7 @@ Bool AIPlayer::selectTeamToReinforce( Int minPriority )
+@@ -1687,6 +1795,7 @@ Bool AIPlayer::selectTeamToReinforce( Int minPriority )
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::selectTeamToBuild()
  {
@@ -11919,7 +12092,7 @@ index 04a9b31..f979cca 100644
  
  	// find the highest priority of all teams
  	Player::PlayerTeamList::const_iterator t;
-@@ -1785,6 +1876,7 @@ void AIPlayer::buildSpecificAIBuilding(const AsciiString &thingName)
+@@ -1785,6 +1894,7 @@ void AIPlayer::buildSpecificAIBuilding(const AsciiString &thingName)
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildUpgrade(const AsciiString &upgrade)
  {
@@ -11927,7 +12100,7 @@ index 04a9b31..f979cca 100644
  	const UpgradeTemplate *curUpgrade = TheUpgradeCenter->findUpgrade(upgrade);
  	if (curUpgrade==nullptr) {
  		AsciiString msg = "Upgrade ";
-@@ -1882,6 +1974,7 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
+@@ -1882,6 +1992,7 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
  {
@@ -11935,7 +12108,25 @@ index 04a9b31..f979cca 100644
  	const ThingTemplate* tTemplate = TheThingFactory->findTemplate(thingName);
  	if (!tTemplate)
  	{
-@@ -2012,6 +2105,7 @@ void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
+@@ -1889,6 +2000,9 @@ void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
+ 		return;
+ 	}
+ 
++	// Contra SX: one supply center per scripted call (the nearest free source), but the SKIRMISH bot
++	// drives gradual expansion itself in AISkirmishPlayer::updateSupplyExpansion (nearest sources first,
++	// farther ones later), so it does not dump 20 centers at once nor stay glued to a single pile.
+ 	Object *bestSupplyWarehouse = findSupplyCenter(minimumCash);
+ 
+ 	if (!tTemplate->isKindOf(KINDOF_CASH_GENERATOR)) {
+@@ -1899,7 +2013,6 @@ void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
+ 		}
+ 	}
+ 
+-
+ 	if (bestSupplyWarehouse) {
+ 		Coord3D location;
+ 		location = *bestSupplyWarehouse->getPosition();
+@@ -2012,6 +2125,7 @@ void AIPlayer::buildBySupplies(Int minimumCash, const AsciiString& thingName)
  // ------------------------------------------------------------------------------------------------
  Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constructTemplate, Coord3D *location )
  {
@@ -11943,7 +12134,7 @@ index 04a9b31..f979cca 100644
  	if( !constructTemplate || !location )
  	{
  		return FALSE;
-@@ -2116,6 +2210,7 @@ Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constru
+@@ -2116,6 +2230,7 @@ Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constru
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildSpecificBuildingNearestTeam( const AsciiString &thingName, const Team *team )
  {
@@ -11951,7 +12142,7 @@ index 04a9b31..f979cca 100644
  	const ThingTemplate *tTemplate = TheThingFactory->findTemplate( thingName );
  
  	if( !tTemplate || !team )
-@@ -2219,6 +2314,7 @@ void AIPlayer::buildSpecificBuildingNearestTeam( const AsciiString &thingName, c
+@@ -2219,6 +2334,7 @@ void AIPlayer::buildSpecificBuildingNearestTeam( const AsciiString &thingName, c
  // ------------------------------------------------------------------------------------------------
  Object *AIPlayer::findSupplyCenter(Int minimumCash)
  {
@@ -11959,7 +12150,7 @@ index 04a9b31..f979cca 100644
  	Object *bestSupplyWarehouse = nullptr;
  	Real bestDistSqr = 0;
  	Object *obj;
-@@ -2359,6 +2455,7 @@ void AIPlayer::selectSkillset(Int skillset)
+@@ -2359,6 +2475,7 @@ void AIPlayer::selectSkillset(Int skillset)
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::updateBridgeRepair()
  {
@@ -11967,7 +12158,7 @@ index 04a9b31..f979cca 100644
  	if (m_structuresInQueue == 0) return;
  	// Check once a second.
  	m_bridgeTimer--;
-@@ -2452,6 +2549,7 @@ void AIPlayer::updateBridgeRepair()
+@@ -2452,6 +2569,7 @@ void AIPlayer::updateBridgeRepair()
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild)
  {
@@ -11975,7 +12166,7 @@ index 04a9b31..f979cca 100644
  	//
  	// Create "Team in queue" based on team population
  	//
-@@ -2579,6 +2677,7 @@ void AIPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild
+@@ -2579,6 +2697,7 @@ void AIPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::recruitSpecificAITeam(TeamPrototype *teamProto, Real recruitRadius)
  {
@@ -11983,7 +12174,7 @@ index 04a9b31..f979cca 100644
  	if (recruitRadius < 1) recruitRadius = 99999.0f;
  	//
  	// Create "Team in queue" based on team population
-@@ -2693,6 +2792,7 @@ void AIPlayer::processTeamBuilding()
+@@ -2693,6 +2812,7 @@ void AIPlayer::processTeamBuilding()
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::queueUnits()
  {
@@ -11991,7 +12182,7 @@ index 04a9b31..f979cca 100644
  
  	queueSupplyTruck();
  
-@@ -2762,6 +2862,7 @@ void AIPlayer::queueUnits()
+@@ -2762,6 +2882,7 @@ void AIPlayer::queueUnits()
   */
  void AIPlayer::doBaseBuilding()
  {
@@ -11999,7 +12190,18 @@ index 04a9b31..f979cca 100644
  	if (m_player->getCanBuildBase()) {
  		// See if we are ready to start trying a structure.
  		if (!m_readyToBuildStructure) {
-@@ -2793,6 +2894,7 @@ void AIPlayer::doBaseBuilding()
+@@ -2780,7 +2901,9 @@ void AIPlayer::doBaseBuilding()
+ 			}
+ 			if (m_buildDelay<1) {
+ 				// processBaseBuilding may reset m_buildDelay.
+-				m_buildDelay = 2*LOGICFRAMES_PER_SECOND; // check again in 2 seconds.
++				// TheSuperHackers @performance Contra_S 13/12/2026 Spread one-second base-building retries across bots.
++				const Int phase = computeUpdatePhase( m_player->getPlayerIndex(), LOGICFRAMES_PER_SECOND );
++				m_buildDelay = LOGICFRAMES_PER_SECOND + phase;
+ 			}
+ 			// Note that this timer gets shortcut when a building is completed.
+ 		}
+@@ -2793,6 +2916,7 @@ void AIPlayer::doBaseBuilding()
   */
  void AIPlayer::checkReadyTeams()
  {
@@ -12007,7 +12209,7 @@ index 04a9b31..f979cca 100644
  	// See if any ready teams are gathered at their rally point
  	{
  		// needed to scope iter.  silly ms c++.
-@@ -2875,6 +2977,7 @@ void AIPlayer::checkReadyTeams()
+@@ -2875,6 +2999,7 @@ void AIPlayer::checkReadyTeams()
   */
  void AIPlayer::checkQueuedTeams()
  {
@@ -12015,7 +12217,7 @@ index 04a9b31..f979cca 100644
  	// See if any teams are expired.
  	{
  		// needed to scope iter.  silly ms c++.
-@@ -2944,6 +3047,7 @@ void AIPlayer::checkQueuedTeams()
+@@ -2944,6 +3069,7 @@ void AIPlayer::checkQueuedTeams()
   */
  void AIPlayer::doTeamBuilding()
  {
@@ -12023,7 +12225,18 @@ index 04a9b31..f979cca 100644
  	// See if any teams are expired.
  	if (m_player->getCanBuildUnits()) {
  		// See if we are ready to start trying a team.
-@@ -2975,6 +3079,7 @@ void AIPlayer::doTeamBuilding()
+@@ -2963,7 +3089,9 @@ void AIPlayer::doTeamBuilding()
+ 			if (m_readyToBuildTeam) {
+ 				processTeamBuilding();
+ 			}
+-			m_teamDelay = 5*LOGICFRAMES_PER_SECOND; // check again in 5 seconds.
++			// TheSuperHackers @performance Contra_S 13/12/2026 Spread repeated team-building checks across bots.
++			const Int phase = computeUpdatePhase( m_player->getPlayerIndex(), 5*LOGICFRAMES_PER_SECOND );
++			m_teamDelay = 5*LOGICFRAMES_PER_SECOND + phase;
+ 			// Note that this timer gets shortcut when a unit or building is completed.
+ 		}
+ 	}
+@@ -2975,6 +3103,7 @@ void AIPlayer::doTeamBuilding()
   */
  void AIPlayer::doUpgradesAndSkills()
  {
@@ -12031,7 +12244,7 @@ index 04a9b31..f979cca 100644
  	if (TheGameLogic->getFrame() < 2) {
  		// can't do updates on the first few frames
  		return;
-@@ -3118,6 +3223,7 @@ void AIPlayer::newMap()
+@@ -3118,6 +3247,7 @@ void AIPlayer::newMap()
  // ------------------------------------------------------------------------------------------------
  void AIPlayer::computeCenterAndRadiusOfBase(Coord3D *center, Real *radius)
  {
@@ -12039,7 +12252,7 @@ index 04a9b31..f979cca 100644
  	//
  	BuildListInfo *info;
  	Coord2D totalPos;
-@@ -3198,6 +3304,10 @@ void AIPlayer::queueDozer()
+@@ -3198,6 +3328,10 @@ void AIPlayer::queueDozer()
  {
  
  	if (dozerInQueue()) return;
@@ -12050,7 +12263,7 @@ index 04a9b31..f979cca 100644
  	// Find a factory that can build a dozer.
  
  	Bool canBuildUnits = m_player->getCanBuildUnits();
-@@ -3228,6 +3338,7 @@ void AIPlayer::queueDozer()
+@@ -3228,6 +3362,7 @@ void AIPlayer::queueDozer()
  				AsciiString teamName = "DOZER - building one at the ";
  				teamName.concat(factory->getTemplate()->getName());
  				TheScriptEngine->AppendDebugMessage(teamName, false);
@@ -12058,7 +12271,7 @@ index 04a9b31..f979cca 100644
  				m_teamDelay = 0;
  				startTraining( order, team->m_priorityBuild, team->m_team->getName());
  				break;
-@@ -3255,6 +3366,7 @@ enum GameDifficulty AIPlayer::getAIDifficulty() const
+@@ -3255,6 +3390,7 @@ enum GameDifficulty AIPlayer::getAIDifficulty() const
   */
  Object * AIPlayer::findDozer( const Coord3D *pos )
  {
@@ -12067,1460 +12280,92 @@ index 04a9b31..f979cca 100644
  	Object *obj;
  	Object *dozer = nullptr;
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp
-index b68b1df..65fcf23 100644
+index b68b1df..6148b18 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp
 +++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp
-@@ -1,1237 +1,2181 @@
--/*
--**	Command & Conquer Generals Zero Hour(tm)
--**	Copyright 2025 Electronic Arts Inc.
--**
--**	This program is free software: you can redistribute it and/or modify
--**	it under the terms of the GNU General Public License as published by
--**	the Free Software Foundation, either version 3 of the License, or
--**	(at your option) any later version.
--**
--**	This program is distributed in the hope that it will be useful,
--**	but WITHOUT ANY WARRANTY; without even the implied warranty of
--**	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
--**	GNU General Public License for more details.
--**
--**	You should have received a copy of the GNU General Public License
--**	along with this program.  If not, see <http://www.gnu.org/licenses/>.
--*/
--
--////////////////////////////////////////////////////////////////////////////////
--//																																						//
--//  (c) 2001-2003 Electronic Arts Inc.																				//
--//																																						//
--////////////////////////////////////////////////////////////////////////////////
--
--// AISkirmishPlayer.cpp
--// Computerized opponent
--// Author: Michael S. Booth, January 2002
--
--#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
--
--
--#include "Common/GameMemory.h"
--#include "Common/GlobalData.h"
--#include "Common/Player.h"
--#include "Common/PlayerList.h"
--#include "Common/Team.h"
--#include "Common/ThingFactory.h"
--#include "Common/BuildAssistant.h"
--#include "Common/SpecialPower.h"
--#include "Common/ThingTemplate.h"
--#include "Common/WellKnownKeys.h"
--#include "Common/Xfer.h"
--#include "GameLogic/GameLogic.h"
--#include "GameLogic/Object.h"
--#include "GameLogic/AISkirmishPlayer.h"
--#include "GameLogic/SidesList.h"
--#include "GameLogic/AI.h"
--#include "GameLogic/AIPathfind.h"
--#include "GameLogic/TerrainLogic.h"
--#include "GameLogic/Module/AIUpdate.h"
--#include "GameLogic/Module/DozerAIUpdate.h"
--#include "GameLogic/Module/RebuildHoleBehavior.h"
--#include "GameLogic/Module/UpdateModule.h"
--#include "GameLogic/PartitionManager.h"
--#include "GameLogic/ScriptEngine.h"
--#include "GameLogic/Module/ProductionUpdate.h"
--#include "GameClient/TerrainVisual.h"
--
--
--#define USE_DOZER 1
--
--
--
--///////////////////////////////////////////////////////////////////////////////////////////////////
--// PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
--///////////////////////////////////////////////////////////////////////////////////////////////////
--
--AISkirmishPlayer::AISkirmishPlayer( Player *p ) :	AIPlayer(p),
--m_curFlankBaseDefense(0),
--m_curFrontBaseDefense(0),
--m_curFrontLeftDefenseAngle(0),
--m_curFrontRightDefenseAngle(0),
--m_curLeftFlankLeftDefenseAngle(0),
--m_curLeftFlankRightDefenseAngle(0),
--m_curRightFlankLeftDefenseAngle(0),
--m_curRightFlankRightDefenseAngle(0),
--m_frameToCheckEnemy(0),
--m_currentEnemy(nullptr)
--
--{
--	m_frameLastBuildingBuilt = TheGameLogic->getFrame();
--	p->setCanBuildUnits(true); // turn on ai production by default.
--}
--
--AISkirmishPlayer::~AISkirmishPlayer()
--{
--	clearTeamsInQueue();
--}
--
--
--/**
-- * Build our base.
-- */
--void AISkirmishPlayer::processBaseBuilding()
--{
--	//
--	// Refresh base buildings. Scan through list, if a building is missing,
--	// rebuild it, unless it's rebuild count is zero.
--	//
--	if (m_readyToBuildStructure)
--	{
--		const ThingTemplate *bldgPlan=nullptr;
--		BuildListInfo	*bldgInfo = nullptr;
--		Bool isPriority = false;
--		Object *bldg = nullptr;
--		const ThingTemplate *powerPlan=nullptr;
--		BuildListInfo	*powerInfo = nullptr;
--		Bool isUnderPowered = !m_player->getEnergy()->hasSufficientPower();
--		Bool powerUnderConstruction = false;
--		for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
--		{
--			AsciiString name = info->getTemplateName();
--			if (name.isEmpty()) continue;
--			const ThingTemplate *curPlan = TheThingFactory->findTemplate( name );
--			if (!curPlan) {
--				DEBUG_LOG(("*** ERROR - Build list building '%s' doesn't exist.", name.str()));
--				continue;
--			}
--			bldg = TheGameLogic->findObjectByID( info->getObjectID() );
--			// check for hole.
--			if (info->getObjectID() != INVALID_ID) {
--				// used to have a building.
--				Object *bldg = TheGameLogic->findObjectByID( info->getObjectID() );
--				if (bldg==nullptr) {
--					// got destroyed.
--					ObjectID priorID;
--					priorID = info->getObjectID();
--					info->setObjectID(INVALID_ID);
--					info->setObjectTimestamp(TheGameLogic->getFrame()+1);
--					// Scan for a GLA hole.	KINDOF_REBUILD_HOLE
--					Object *obj;
--					for( obj = TheGameLogic->getFirstObject(); obj; obj = obj->getNextObject() ) {
--						if (!obj->isKindOf(KINDOF_REBUILD_HOLE)) continue;
--						RebuildHoleBehaviorInterface *rhbi = RebuildHoleBehavior::getRebuildHoleBehaviorInterfaceFromObject( obj );
--						if( rhbi ) {
--							ObjectID spawnerID = rhbi->getSpawnerID();
--							if (priorID == spawnerID) {
--								DEBUG_LOG(("AI Found hole to rebuild %s", curPlan->getName().str()));
--								info->setObjectID(obj->getID());
--							}
--						}
-- 					}
--				}	else {
--					if (bldg->getControllingPlayer() == m_player) {
--						// Check for built or dozer missing.
--						if( bldg->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
--						{
--							if (bldg->isKindOf(KINDOF_FS_POWER) && !bldg->isKindOf(KINDOF_CASH_GENERATOR))
--							{
--								powerUnderConstruction = true;
--							}
--							// make sure dozer is working on him.
--							ObjectID builder = bldg->getBuilderID();
--							Object* myDozer = TheGameLogic->findObjectByID(builder);
--
--              if (myDozer && ( myDozer->getControllingPlayer() != m_player || myDozer->isDisabledByType( DISABLED_UNMANNED ) ) )
--              {
--                //I don't expect this dozer to work well with me.
--                myDozer = nullptr;
--                bldg->setBuilder( nullptr );
--              }
--
--							if (myDozer==nullptr) {
--								DEBUG_LOG(("AI's Dozer got killed (or captured).  Find another dozer."));
--								queueDozer();
-- 								myDozer = findDozer(bldg->getPosition());
--								if (myDozer==nullptr || myDozer->getAI()==nullptr) {
--									continue;
--								}
--								myDozer->getAI()->aiResumeConstruction(bldg, CMD_FROM_AI);
--							}	else {
--								// make sure he is building.
--								myDozer->getAI()->aiResumeConstruction(bldg, CMD_FROM_AI);
--							}
--						}
--					} else {
--						// oops, got captured.
--						info->setObjectID(INVALID_ID);
--						info->setObjectTimestamp(TheGameLogic->getFrame()+1);
--					}
--				}
--			}
--			if (info->getObjectID()==INVALID_ID && info->getObjectTimestamp()>0) {
--				// this object was built at some time, and got destroyed at or near objectTimestamp.
--				// Wait a few seconds before initiating a rebuild.
--				if (info->getObjectTimestamp()+TheAI->getAiData()->m_rebuildDelaySeconds*LOGICFRAMES_PER_SECOND > TheGameLogic->getFrame()) {
--					continue;
--				}	else {
--					DEBUG_LOG(("Enabling rebuild for %s", info->getTemplateName().str()));
--					info->setObjectTimestamp(0); // ready to build.
--				}
--			}
--			if (bldg) {
--				continue; // already built.
--			}
--			// Make sure it is safe to build here.
--			if (!isLocationSafe(info->getLocation(), curPlan)) {
--				continue;
--			}
--			if (info->isPriorityBuild()) {
--				// Always take priority build, unless we already have priority build.
--				if (!isPriority) {
--					bldgPlan = curPlan;
--					bldgInfo = info;
--					isPriority = true;
--				}
--			}
--			if (curPlan->isKindOf(KINDOF_FS_POWER)) {
--				if (powerPlan==nullptr && !curPlan->isKindOf(KINDOF_CASH_GENERATOR)) {
--					if (isUnderPowered || info->isAutomaticBuild()) {
--						powerPlan = curPlan;
--						powerInfo = info;
--					}
--				}
--			}
--			if (!info->isAutomaticBuild()) {
--				continue; // marked to not build automatically.
--			}
--			Object *dozer = findDozer(info->getLocation());
--			if (dozer==nullptr) {
--				if (isUnderPowered) {
--					queueDozer();
--				}
--				continue;
--			}
--			if (TheBuildAssistant->canMakeUnit(dozer, bldgPlan)!=CANMAKE_OK) {
--				if (info->isBuildable()) {
--					AsciiString bldgName = info->getTemplateName();
--					bldgName.concat(" - Dozer unable to build - money or technology missing.");
--					TheScriptEngine->AppendDebugMessage(bldgName, false);
--				}
--				continue;
--			}
--			// check if this building has any "rebuilds" left
--			if (info->isBuildable())
--			{
--				if (bldgPlan == nullptr) {
--					bldgPlan = curPlan;
--					bldgInfo = info;
--				}
--			}
--		}
--		if (powerInfo && powerPlan && !powerPlan->isEquivalentTo(bldgPlan)) {
--			if (!powerUnderConstruction) {
--				bldgPlan = powerPlan;
--				bldgInfo = powerInfo;
--				DEBUG_LOG(("Forcing build of power plant."));
--			}
--		}
--		if (bldgPlan && bldgInfo) {
--#ifdef USE_DOZER
--			// dozer-construct the building
--			bldg = buildStructureWithDozer(bldgPlan, bldgInfo);
--			// store the object with the build order
--			if (bldg)
--			{
--				bldgInfo->setObjectID( bldg->getID() );
--				bldgInfo->decrementNumRebuilds();
--
--				m_readyToBuildStructure = false;
--				m_structureTimer = TheAI->getAiData()->m_structureSeconds*LOGICFRAMES_PER_SECOND;
--				if (m_player->getMoney()->countMoney() < TheAI->getAiData()->m_resourcesPoor) {
--					m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresPoorMod;
--				}	else if (m_player->getMoney()->countMoney() > TheAI->getAiData()->m_resourcesWealthy) {
--					m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresWealthyMod;
--				}
--				m_frameLastBuildingBuilt = TheGameLogic->getFrame();
--				// only build one building per delay loop
--			}
--
--#else
--			// force delay between rebuilds
--			Int framesToBuild = bldgPlan->calcTimeToBuild(m_player);
--			if (TheGameLogic->getFrame() - m_frameLastBuildingBuilt < framesToBuild)
--			{
--				m_buildDelay = framesToBuild - (TheGameLogic->getFrame() - m_frameLastBuildingBuilt);
--				return;
--			}	else {
--				// building is missing, (re)build it
--				// deduct money to build, if we have it
--				Int cost = bldgPlan->calcCostToBuild( m_player );
--				if (m_player->getMoney()->countMoney() >= cost)
--				{
--					// we have the money, deduct it
--					m_player->getMoney()->withdraw( cost );
--
--					// inst-construct the building
--					bldg = buildStructureNow(bldgPlan, bldgInfo);
--					// store the object with the build order
--					if (bldg)
--					{
--						bldgInfo->setObjectID( bldg->getID() );
--						bldgInfo->decrementNumRebuilds();
--
--						m_readyToBuildStructure = false;
--						m_structureTimer = TheAI->getAiData()->m_structureSeconds*LOGICFRAMES_PER_SECOND;
--						if (m_player->getMoney()->countMoney() < TheAI->getAiData()->m_resourcesPoor) {
--							m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresPoorMod;
--						}	else if (m_player->getMoney()->countMoney() > TheAI->getAiData()->m_resourcesWealthy) {
--							m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresWealthyMod;
--						}
--						m_frameLastBuildingBuilt = TheGameLogic->getFrame();
--					}
--				}
--			}
--#endif
--		}
--	}
--}
--
--/**
-- * Invoked when a unit I am training comes into existence
-- */
--void AISkirmishPlayer::onUnitProduced( Object *factory, Object *unit )
--{
--	AIPlayer::onUnitProduced(factory, unit);
--}
--
--/**
-- * Search the computer player's buildings for one that can build the given request
-- * and start training the unit.
-- * If busyOK is true, it will queue a unit even if one is building.  This lets
-- * script invoked teams "push" to the front of the queue.
-- */
--Bool AISkirmishPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamName)
--{
--	Object *factory = findFactory(order->m_thing, busyOK);
--	if( factory )
--	{
--		ProductionUpdateInterface *pu = factory->getProductionUpdateInterface();
--		if (pu && pu->queueCreateUnit( order->m_thing, pu->requestUniqueUnitID() )) {
--			order->m_factoryID = factory->getID();
--			if (TheGlobalData->m_debugAI) {
--				AsciiString teamStr = "Queuing ";
--				teamStr.concat(order->m_thing->getName());
--				teamStr.concat(" for ");
--				teamStr.concat(teamName);
--				TheScriptEngine->AppendDebugMessage(teamStr, false);
--			}
--			return true;
--		}
--	}
--
--	return FALSE;
--
--}
--
--
--/**
-- * Check if this team is buildable, doesn't exceed maximum limits, meets conditions, and isn't under construction.
-- */
--Bool AISkirmishPlayer::isAGoodIdeaToBuildTeam( TeamPrototype *proto )
--{
--	// Check condition.
--	if (!proto->evaluateProductionCondition()) {
--		return false;
--	}
--	// check build limit
--	if (proto->countTeamInstances() >= proto->getTemplateInfo()->m_maxInstances){
--		if (TheGlobalData->m_debugAI) {
--			AsciiString str;
--			str.format("Team %s not chosen - %d already exist.", proto->getName().str(), proto->countTeamInstances());
--			TheScriptEngine->AppendDebugMessage(str, false);
--		}
--		return false;	// Max already built.
--	}
--
--	for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
--	{
--		TeamInQueue *team = iter.cur();
--		if (team->m_team->getPrototype() == proto) {
--			return false; // currently building one of these.
--		}
--	}
--	Bool needMoney;
--	if (!isPossibleToBuildTeam( proto, true, needMoney)) {
--		if (TheGlobalData->m_debugAI) {
--			AsciiString str;
--			if (needMoney) {
--				str.format("Team %s not chosen - Not enough money.", proto->getName().str());
--			} else {
--				str.format("Team %s not chosen - Factory/tech missing or busy.", proto->getName().str());
--			}
--			TheScriptEngine->AppendDebugMessage(str, false);
--		}
--		return false;
--	}
--	return true;
--}
--
--/**
-- * See if any existing teams need reinforcements, and have higher priority.
-- */
--Bool AISkirmishPlayer::selectTeamToReinforce( Int minPriority )
--{
--	return AIPlayer::selectTeamToReinforce(minPriority);
--}
--
--/**
-- * Determine the next team to build.  Return true if one was selected.
-- */
--Bool AISkirmishPlayer::selectTeamToBuild()
--{
--	return AIPlayer::selectTeamToBuild();
--}
--
--/**
--	Build a specific building.
--	*/
--void AISkirmishPlayer::buildSpecificAIBuilding(const AsciiString &thingName)
--{
--	//
--	Bool found = false;
--	Bool foundUnbuilt = false;
--	for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
--	{
--		if (info->getTemplateName()==thingName)
--		{
--			AsciiString name = info->getTemplateName();
--			if (name.isEmpty()) continue;
--			const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( name );
--			if (!bldgPlan) {
--				DEBUG_LOG(("*** ERROR - Build list building '%s' doesn't exist.", name.str()));
--				continue;
--			}
--			Object *bldg = TheGameLogic->findObjectByID( info->getObjectID() );
--			found = true;
--			if (bldg) {
--				continue; // already built.
--			}
--			if (info->isPriorityBuild()) {
--				continue; // already marked for priority build.
--			}
--			foundUnbuilt = true;
--			info->markPriorityBuild();
--			break;
--		}
--	}
--	if (foundUnbuilt) {
--		m_buildDelay = 0;
--		AsciiString buildingStr = "Queueing building '";
--		buildingStr.concat(thingName);
--		buildingStr.concat("' for construction.");
--		TheScriptEngine->AppendDebugMessage(buildingStr, false);
--	}	else if (found) {
--		AsciiString buildingStr = "Warning - all instances of building '";
--		buildingStr.concat(thingName);
--		buildingStr.concat("' are already built or queued for build, not queueing.");
--		TheScriptEngine->AppendDebugMessage(buildingStr, false);
--	}	else {
--		AsciiString buildingStr = "Error - could not find building '";
--		buildingStr.concat(thingName);
--		buildingStr.concat("' in the building template list.");
--		TheScriptEngine->AppendDebugMessage(buildingStr, false);
--	}
--}
--
--
--
--/**
--	Gets the player index of my enemy.
--	*/
--Int AISkirmishPlayer::getMyEnemyPlayerIndex() {
--	Int playerNdx;
--	if (m_currentEnemy) {
--		return m_currentEnemy->getPlayerIndex();
--	}
--	// For now, return first human player, as there should only be one. jba
--	for (playerNdx=0; playerNdx<ThePlayerList->getPlayerCount(); playerNdx++) {
--		if (ThePlayerList->getNthPlayer(playerNdx)->getPlayerType() == PLAYER_HUMAN) {
--			break;
--		}
--	}
--	return playerNdx;
--}
--
--/**
--	Get the AI's enemy.  Recalc if it has been a while (5 seconds.)
--*/
--void AISkirmishPlayer::acquireEnemy()
--{
--	Player *bestEnemy = nullptr;
--	Real bestDistanceSqr = HUGE_DIST*HUGE_DIST;
--
--	if (m_currentEnemy) {
--		Bool inBadShape = !m_currentEnemy->hasAnyUnits() || !m_currentEnemy->hasAnyBuildFacility();
--		if (!inBadShape) return;
--	}
--
--	// look for the closest enemy.
--	Int i;
--	for (i=0; i<ThePlayerList->getPlayerCount(); i++) {
--		Player *curPlayer = ThePlayerList->getNthPlayer(i);
--		if (m_player->getRelationship(curPlayer->getDefaultTeam()) == ENEMIES) {
--			if (curPlayer->hasAnyObjects()==false) continue; // not much of an enemy.
--			// ok, we got an enemy;
--			// If a player is out of units, or out of build facilities, we can lower his priority.
--			Bool inBadShape = !curPlayer->hasAnyUnits() || !curPlayer->hasAnyBuildFacility();
--
--			Coord3D enemyPos = m_baseCenter;
--			Region2D bounds;
--			getPlayerStructureBounds(&bounds, i);
--			enemyPos.x = bounds.lo.x + bounds.width()/2;
--			enemyPos.y = bounds.lo.y + bounds.height()/2;
--			Real curDistSqr = sqr(enemyPos.x-m_baseCenter.x) + sqr(enemyPos.y-m_baseCenter.y);
--
--			//Fudge for in bad shape.	 If an enemy is crippled, concentrate on the other ones.
--			if (inBadShape) {
--				curDistSqr = HUGE_DIST*HUGE_DIST*0.5f;
--			}
--			// See if other ai's are attacking this target.
--			// We don't want the ai's to gang up on one enemy.
--			Int k;
--			for (k=0; k<ThePlayerList->getPlayerCount(); k++) {
--				if (k==i) continue;  // don't count self.
--				Player *somePlayer = ThePlayerList->getNthPlayer(k);
--				if (somePlayer->isSkirmishAIPlayer() && (somePlayer->getCurrentEnemy()==curPlayer)) {
--					// Some ai is already targeting this guy.  Add a distance penalty.
--					curDistSqr += (500*500);
--				}
--				if (somePlayer->isSkirmishAIPlayer() && (somePlayer->getCurrentEnemy()==m_player)) {
--					// he is attacking me.  So I will (gently) prefer to attack him.
--					curDistSqr -= (25*25);
--					if (curDistSqr<0) curDistSqr = 0;
--				}
--			}
--
--			// Ai enemy - will take if we don't get a better offer.
--			if (curDistSqr<bestDistanceSqr) {
--				bestEnemy = curPlayer;
--				bestDistanceSqr = curDistSqr;
--			}
--		}
--	}
--	if (bestEnemy!=nullptr && (bestEnemy!=m_currentEnemy)) {
--		m_currentEnemy = bestEnemy;
--		AsciiString msg = TheNameKeyGenerator->keyToName(m_player->getPlayerNameKey());
--		msg.concat(" acquiring target enemy player: ");
--		msg.concat(TheNameKeyGenerator->keyToName(m_currentEnemy->getPlayerNameKey()));
--		TheScriptEngine->AppendDebugMessage( msg, false);
--	}
--}
--
--
--
--/**
--	Get the AI's enemy.  Recalc if it has been a while (20 seconds.)
--*/
--Player *AISkirmishPlayer::getAiEnemy()
--{
--	if (TheGameLogic->getFrame()>=m_frameToCheckEnemy) {
--		m_frameToCheckEnemy = TheGameLogic->getFrame() + 5*LOGICFRAMES_PER_SECOND;
--		acquireEnemy();
--	}
--	return m_currentEnemy;
--}
--
--/**
--	Build base defense structures on the front or flank of the base.
--*/
--void AISkirmishPlayer::buildAIBaseDefense(Bool flank)
--{
--	const AISideInfo *resInfo = TheAI->getAiData()->m_sideInfo;
--	AsciiString defenseTemplateName;
--	while (resInfo) {
--		if (resInfo->m_side == m_player->getSide()) {
--			defenseTemplateName = resInfo->m_baseDefenseStructure1;
--			break;
--		}
--		resInfo = resInfo->m_next;
--	}
--	if (resInfo) {
--		buildAIBaseDefenseStructure(resInfo->m_baseDefenseStructure1, flank);
--	}
--}
--
--/**
--	Build base defense structures on the front or flank of the base.
--	Base defenses are placed as follows:
--	m_baseCenter and m_baseRadius are calculated on map load.
--	Defenses are placed along the this circle.
--	Front defenses (!flank) are placed starting at the "Center" approach path.
--	The first front defense is placed towards th Center path.  Number 2 is placed
--	to the left of #1, #3 is placed to the right of #1, #4 is placed to the left of
--	#2 and so on.  So it looks like:
--
--												#1
--									 #2 			#3
--					#6  #4								 #5	  #7
--		  #8																	#9
--
--	The flank base defenses cover the "Flank" approach, and the "Backdoor" approach.
--	They alternate between these two, so the first flank defense covers flank, and the second
--	covers backdoor, and continue to alternate.  They cover the approach using the same
--	pattern as front above.
--	John A.
--
--	*/
--void AISkirmishPlayer::buildAIBaseDefenseStructure(const AsciiString &thingName, Bool flank)
--{
--	const ThingTemplate *tTemplate = TheThingFactory->findTemplate(thingName);
--	if (tTemplate==nullptr) {
--		DEBUG_CRASH(("Couldn't find base defense structure '%s' for side %s", thingName.str(), m_player->getSide().str()));
--		return;
--	}
--	do {
--		AsciiString pathLabel;
--		if (flank) {
--			if (m_curFlankBaseDefense&1) {
--				pathLabel.format("%s%d", SKIRMISH_FLANK, m_player->getMpStartIndex()+1);
--			}	else {
--				pathLabel.format("%s%d", SKIRMISH_BACKDOOR, m_player->getMpStartIndex()+1);
--			}
--		}	else {
--			pathLabel.format("%s%d", SKIRMISH_CENTER, m_player->getMpStartIndex()+1);
--		}
--
--		Coord3D goalPos = m_baseCenter;
--		Waypoint *way = TheTerrainLogic->getClosestWaypointOnPath( &goalPos, pathLabel );
--		if (way) {
--			goalPos = *way->getLocation();
--		} else {
--			if (flank) return;
--			Region2D bounds;
--			getPlayerStructureBounds(&bounds, getMyEnemyPlayerIndex());
--			goalPos.x = bounds.lo.x + bounds.width()/2;
--			goalPos.y = bounds.lo.y + bounds.height()/2;
--		}
--		Coord2D offset;
--		offset.x = goalPos.x-m_baseCenter.x;
--		offset.y = goalPos.y-m_baseCenter.y;
--		offset.normalize();
--		Real defenseDistance = m_baseRadius;
--		defenseDistance += TheAI->getAiData()->m_skirmishBaseDefenseExtraDistance;
--		offset.x *= defenseDistance;
--		offset.y *= defenseDistance;
--
--		Real structureRadius = tTemplate->getTemplateGeometryInfo().getBoundingCircleRadius();
--		Real baseCircumference = 2*PI*defenseDistance;
--		Real angleOffset = 2*PI*WWMath::Div_Safe(structureRadius*4, baseCircumference);
--
--		Int selector;
--		Real angle;
--		if (flank) {
--			selector = m_curFlankBaseDefense>>1;
--			if (m_curFlankBaseDefense&1) {
--				if (selector&1) {
--					m_curLeftFlankRightDefenseAngle -= angleOffset;
--					angle = m_curLeftFlankRightDefenseAngle;
--				}	else {
--					angle = m_curLeftFlankLeftDefenseAngle;
--					m_curLeftFlankLeftDefenseAngle += angleOffset;
--				}
--			}	else {
--				if (selector&1) {
--					m_curRightFlankRightDefenseAngle -= angleOffset;
--					angle = m_curRightFlankRightDefenseAngle;
--				}	else {
--					angle = m_curRightFlankLeftDefenseAngle;
--					m_curRightFlankLeftDefenseAngle += angleOffset;
--				}
--			}
--
--		} else {
--			selector = m_curFrontBaseDefense;
--			if (selector&1) {
--				m_curFrontRightDefenseAngle -= angleOffset;
--				angle = m_curFrontRightDefenseAngle;
--			}	else {
--				angle = m_curFrontLeftDefenseAngle;
--				m_curFrontLeftDefenseAngle += angleOffset;
--			}
--		}
--
--		if (angle > PI/3) break;
--		Real s = WWMath::Sin(angle);
--		Real c = WWMath::Cos(angle);
--
--// TheSuperHackers @info helmutbuhler 21/04/2025 This debug mutates the code to become CRC incompatible
--#if defined(RTS_DEBUG) || !RETAIL_COMPATIBLE_CRC
--		DEBUG_LOG(("buildAIBaseDefenseStructure -- Angle is %f sin %f, cos %f", 180*angle/PI, s, c));
--		DEBUG_LOG(("buildAIBaseDefenseStructure -- Offset is %f  %f, Final Position is %f, %f",
--			offset.x, offset.y,
--			offset.x*c - offset.y*s,
--			offset.y*c + offset.x*s
--			));
--#endif
--		Coord3D buildPos = m_baseCenter;
--		buildPos.x += offset.x*c - offset.y*s;
--		buildPos.y += offset.y*c + offset.x*s;
--
--		/* See if we can build there. */
--		Bool canBuild;
--		Real placeAngle = tTemplate->getPlacementViewAngle();
--		canBuild = LBC_OK == TheBuildAssistant->isLocationLegalToBuild(&buildPos, tTemplate, placeAngle,
--			BuildAssistant::TERRAIN_RESTRICTIONS|BuildAssistant::NO_OBJECT_OVERLAP, nullptr, m_player);
--		TheTerrainVisual->removeAllBibs();	// isLocationLegalToBuild adds bib feedback, turn it off.  jba.
--		if (flank) {
--			m_curFlankBaseDefense++;
--		} else {
--			m_curFrontBaseDefense++;
--		}
--		if (canBuild) {
--			m_player->addToPriorityBuildList(thingName, &buildPos, placeAngle);
--			break;
--		}
--	}	while (true);
--
--}
--
--
--/**
--	Checks bridges along a waypoint path.  If any are destroyed, sends a dozer to fix, and returns true.
--	If there is no bridge problem, returns false.
--	*/
--Bool AISkirmishPlayer::checkBridges(Object *unit, Waypoint *way)
--{
--	Coord3D unitPos = *unit->getPosition();
--	AIUpdateInterface *ai = unit->getAI();
--	if (!ai) return false; // no ai
--	const LocomotorSet& locoSet = ai->getLocomotorSet();
--	Waypoint *curWay;
--	for (curWay = way; curWay; curWay = curWay->getNext()) {
--		if (TheAI->pathfinder()->clientSafeQuickDoesPathExist(locoSet, &unitPos, curWay->getLocation())) {
--			continue;
--		}
--		ObjectID brokenBridge = INVALID_ID;
--		if (TheAI->pathfinder()->findBrokenBridge(locoSet, &unitPos, curWay->getLocation(), &brokenBridge)) {
--			repairStructure(brokenBridge);
--			return true;
--		}
--	}
--	return false;
--
--}
--
--
--/**
--	Build a specific team.  If priorityBuild, put at front of queue with priority set.
--	*/
--void AISkirmishPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild)
--{
--	AIPlayer::buildSpecificAITeam(teamProto, priorityBuild);
--}
--
--
--/**
--	Recruit a specific team, within the specific radius of the home position.
--	*/
--void AISkirmishPlayer::recruitSpecificAITeam(TeamPrototype *teamProto, Real recruitRadius)
--{
--	if (recruitRadius < 1) recruitRadius = 99999.0f;
--	//
--	// Create "Team in queue" based on team population
--	//
--	if (teamProto)
--	{
--		if (teamProto->getIsSingleton()) {
--			Team *singletonTeam = TheTeamFactory->findTeam( teamProto->getName() );
--			if (singletonTeam && singletonTeam->hasAnyObjects()) {
--				AsciiString teamStr = "Unable to recruit singleton team '";
--				teamStr.concat("' because team already exists.");
--				TheScriptEngine->AppendDebugMessage(teamStr, false);
--				return;
--			}
--		}
--		if (!teamProto->getTemplateInfo()->m_hasHomeLocation)
--		{
--			AsciiString teamStr = "Error : team '";
--			teamStr.concat(teamProto->getName());
--			teamStr.concat("' has no Home Position (or Origin).");
--			TheScriptEngine->AppendDebugMessage(teamStr, false);
--		}
--		// create inactive team to place members into as they are built
--		// when team is complete, the team is activated
--		Team *theTeam = TheTeamFactory->createInactiveTeam( teamProto->getName() );
--		AsciiString teamName = teamProto->getName();
--		teamName.concat(" - Recruiting.");
--		TheScriptEngine->AppendDebugMessage(teamName, false);
--		const TCreateUnitsInfo *unitInfo = &teamProto->getTemplateInfo()->m_unitsInfo[0];
--//		WorkOrder *orders = nullptr;
--		Int i;
--		Int unitsRecruited = 0;
--		// Recruit.
--		for( i=0; i<teamProto->getTemplateInfo()->m_numUnitsInfo; i++ )
--		{
--			const ThingTemplate *thing = TheThingFactory->findTemplate( unitInfo[i].unitThingName );
--			if (thing)
--			{
--				int count = unitInfo[i].maxUnits;
--				while (count>0) {
--					Object *unit = theTeam->tryToRecruit(thing, &teamProto->getTemplateInfo()->m_homeLocation, recruitRadius);
--					if (unit)
--					{
--						unitsRecruited++;
--
--						AsciiString teamStr = "Team '";
--						teamStr.concat(theTeam->getPrototype()->getName());
--						teamStr.concat("' recruits ");
--						teamStr.concat(thing->getName());
--						teamStr.concat(" from team '");
--						teamStr.concat(unit->getTeam()->getPrototype()->getName());
--						teamStr.concat("'");
--						TheScriptEngine->AppendDebugMessage(teamStr, false);
--
--						unit->setTeam(theTeam);
--
--						AIUpdateInterface *ai = unit->getAIUpdateInterface();
--						if (ai)
--						{
--#ifdef DEBUG_LOGGING
--							Coord3D pos = *unit->getPosition();
--							Coord3D to = teamProto->getTemplateInfo()->m_homeLocation;
--							DEBUG_LOG(("Moving unit from %f,%f to %f,%f", pos.x, pos.y , to.x, to.y ));
--#endif
--							ai->aiMoveToPosition( &teamProto->getTemplateInfo()->m_homeLocation, CMD_FROM_AI);
--						}
--					} else {
--						break;
--					}
--					count--;
--				}
--			}
--		}
--		if (unitsRecruited>0)
--		{
--			/* We have something to build. */
--			TeamInQueue *team = newInstance(TeamInQueue);
--			// Put in front of queue.
--			prependTo_TeamReadyQueue(team);
--			team->m_priorityBuild = false;
--			team->m_workOrders = nullptr;
--			team->m_frameStarted = TheGameLogic->getFrame();
--			team->m_team = theTeam;
--			AsciiString teamName = teamProto->getName();
--			teamName.concat(" - Finished recruiting.");
--			TheScriptEngine->AppendDebugMessage(teamName, false);
--		}	else {
--			//disband.
--			if (!theTeam->getPrototype()->getIsSingleton()) {
--				deleteInstance(theTeam);
--				theTeam = nullptr;
--			}
--			AsciiString teamName = teamProto->getName();
--			teamName.concat(" - Recruited 0 units, disbanding.");
--			TheScriptEngine->AppendDebugMessage(teamName, false);
--		}
--	}
--}
--
--
--
--
--/**
-- * Train our teams.
-- */
--void AISkirmishPlayer::processTeamBuilding()
--{
--	// select a new team
--	if (selectTeamToBuild()) {
--		queueUnits();
--	}
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * See if it's time to build another base building.
-- */
--void AISkirmishPlayer::doBaseBuilding()
--{
--	if (m_player->getCanBuildBase()) {
--		// See if we are ready to start trying a structure.
--		if (!m_readyToBuildStructure) {
--			m_structureTimer--;
--			if (m_structureTimer<=0) {
--				m_readyToBuildStructure = true;
--				m_buildDelay = 0;
--			}
--			if (m_structureTimer > 3*LOGICFRAMES_PER_SECOND) {
--				m_structureTimer = 3*LOGICFRAMES_PER_SECOND;
--			}
--		}
--		// This timer is to keep from banging on the logic each frame.  If something interesting
--		// happens, like a building is added or a unit finished, the timers are shortcut.
--		m_buildDelay--;
--		if (m_buildDelay<1) {
--			if (m_readyToBuildStructure) {
--				processBaseBuilding();
--			}
--			if (m_buildDelay<1) {
--				// processBaseBuilding may reset m_buildDelay.
--				m_buildDelay = 2*LOGICFRAMES_PER_SECOND; // check again in 2 seconds.
--			}
--			// Note that this timer gets shortcut when a building is completed.
--		}
--	}
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * See if any ready teams have finished moving to the rally point.
-- */
--void AISkirmishPlayer::checkReadyTeams()
--{
--	AIPlayer::checkReadyTeams();
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * See if any queued teams have finished building, or have run out of time.
-- */
--void AISkirmishPlayer::checkQueuedTeams()
--{
--	AIPlayer::checkQueuedTeams();
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * See if it is time to start another ai team building.
-- */
--void AISkirmishPlayer::doTeamBuilding()
--{
--	// See if any teams are expired.
--	if (m_player->getCanBuildUnits()) {
--		// See if we are ready to start trying a team.
--		if (!m_readyToBuildTeam) {
--			m_teamTimer--;
--			if (m_teamTimer<=0) {
--				m_readyToBuildTeam = true;
--				m_teamDelay = 0;
--			}
--			if (m_teamTimer > 3*LOGICFRAMES_PER_SECOND) {
--				m_teamTimer = 3*LOGICFRAMES_PER_SECOND;
--			}
--		}
--
--		// This timer is to keep from banging on the logic each frame.  If something interesting
--		// happens, like a building is added or a unit finished, the timers are shortcut.
--		m_teamDelay--;
--		if (m_teamDelay<1) {
--			queueUnits(); // update the queues.
--			if (m_readyToBuildTeam) {
--				processTeamBuilding();
--			}
--			m_teamDelay = 2*LOGICFRAMES_PER_SECOND; // check again in 5 seconds.
--			// Note that this timer gets shortcut when a unit or building is completed.
--		}
--	}
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * Perform computer-controlled player AI
-- */
--void AISkirmishPlayer::update()
--{
--	AIPlayer::update();
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * Adjusts the build list to match the starting position.
-- */
--void AISkirmishPlayer::adjustBuildList(BuildListInfo *list)
--{
--	Bool foundStart = false;
--	Coord3D startPos;
--
--	// Find our command center location.
--	Object *obj;
--	for( obj = TheGameLogic->getFirstObject(); obj; obj = obj->getNextObject() )
--	{
--
--		Player *owner = obj->getControllingPlayer();
--		if (owner==m_player) {
--			// See if it's a command center.
--			if (obj->isKindOf(KINDOF_COMMANDCENTER)) {
--				foundStart = true;
--				startPos = *obj->getPosition();
--				m_player->onStructureUndone(obj);
--				TheAI->pathfinder()->removeObjectFromPathfindMap(obj);
--				TheGameLogic->destroyObject(obj);
--				break;
--			}
--		}
--	}
--	if (!foundStart) {
--		DEBUG_LOG(("Couldn't find starting command center for ai player."));
--		return;
--	}
--	// Find the location of the command center in the build list.
--	Bool foundInBuildList = false;
--	Coord3D buildPos;
--	BuildListInfo *cur = list;
--	while (cur) {
--		const ThingTemplate *tTemplate = TheThingFactory->findTemplate(cur->getTemplateName());
--		if (tTemplate && tTemplate->isKindOf(KINDOF_COMMANDCENTER)) {
--			foundInBuildList = true;
--			buildPos = *cur->getLocation();
--			cur->setInitiallyBuilt(true);
--		}
--		cur = cur->getNext();
--	}
--	Region3D bounds;
--	TheTerrainLogic->getMaximumPathfindExtent(&bounds);
--	/* calculate section of 3x3 grid:
--		6 7 8
--		3 4 5
--		0 1 2 */
--
--	Int gridIndex = 0;
--	if (startPos.x > bounds.lo.x + bounds.width()/3) {
--		gridIndex++;
--	}
--	if (startPos.x > bounds.lo.x + 2*bounds.width()/3) {
--		gridIndex++;
--	}
--
--	if (startPos.y > bounds.lo.y + bounds.height()/3) {
--		gridIndex+=3;
--	}
--	if (startPos.y > bounds.lo.y + 2*bounds.height()/3) {
--		gridIndex+=3;
--	}
--
--	Real angle = 0;
--	if (TheAI->getAiData()->m_rotateSkirmishBases) {
--		switch (gridIndex) {
--			case 0 : angle = 0; break;
--			case 1 : angle = PI/4; break;// 45 degrees.
--			case 2 : angle = PI/2; break; // 90 degrees;
--			case 3 : angle = -PI/4; break; // -45 degrees.
--			case 4 : angle = 0; break;
--			case 5 : angle = 3*PI/4; break; // 135 degrees.
--			case 6 : angle = -PI/2; break; // -90 degrees;
--			case 7 : angle = -3*PI/4; break; // -135 degrees.
--			case 8 : angle = PI; break; // 180 degrees.
--		}
--	}
--
--	angle += 3*PI/4;
--
--	Real s = WWMath::Sin(angle);
--	Real c = WWMath::Cos(angle);
--
--	cur = list;
--	while (cur) {
--		const ThingTemplate *tTemplate = TheThingFactory->findTemplate(list->getTemplateName());
--		if (tTemplate && tTemplate->isKindOf(KINDOF_COMMANDCENTER)) {
--			foundInBuildList = true;
--			Coord3D curPos = *cur->getLocation();
--			// Transform to new coords.
--			curPos.x -= buildPos.x;
--			curPos.y -= buildPos.y;
--			Real newX = curPos.x*c - curPos.y*s;
--			Real newY = curPos.y*c + curPos.x*s;
--			curPos.x = newX + startPos.x;
--			curPos.y = newY + startPos.y;
--			cur->setLocation(curPos);
--			cur->setAngle(cur->getAngle());
--		}
--		cur = cur->getNext();
--	}
--
--}
--
--
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * Find any things that build stuff & add them to the build list.  Then build any initially built
-- * buildings.
-- */
--void AISkirmishPlayer::newMap()
--{
--
--	/* Get our proper build list. */
--	AsciiString mySide = m_player->getSide();
--	DEBUG_LOG(("AI Player side is %s", mySide.str()));
--	const AISideBuildList *build = TheAI->getAiData()->m_sideBuildLists;
--	while (build) {
--		if (build->m_side == mySide) {
--			BuildListInfo *buildList = build->m_buildList->duplicate();
--			adjustBuildList(buildList); // adjust to  our start position.
--			m_player->setBuildList(buildList);
--			computeCenterAndRadiusOfBase(&m_baseCenter, &m_baseRadius);
--			break;
--		}
--		build = build->m_next;
--	}
--	DEBUG_ASSERTLOG(build!=nullptr, ("Couldn't find build list for skirmish player."));
--
--	// Build any with the initially built flag.
--	for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
--	{
--		AsciiString name = info->getTemplateName();
--		if (name.isEmpty()) continue;
--		const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( name );
--		if (!bldgPlan) {
--			DEBUG_LOG(("*** ERROR - Build list building '%s' doesn't exist.", name.str()));
--			continue;
--		}
--		if (info->isInitiallyBuilt()) {
--			buildStructureNow(bldgPlan, info);
--		} else {
--			info->incrementNumRebuilds(); // the initial build in the normal build list consumes a rebuild, so add one.
--		}
--	}
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * Queues up a dozer.
-- */
--void AISkirmishPlayer::queueDozer()
--{
--	AIPlayer::queueDozer();
--}
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * Finds a dozer that isn't building or collecting resources.
-- */
--Object * AISkirmishPlayer::findDozer( const Coord3D *pos )
--{
--	return AIPlayer::findDozer(pos);
--}
--
--
--//----------------------------------------------------------------------------------------------------------
--/**
-- * Find a good spot to fire a superweapon.
-- */
--Bool AISkirmishPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
--{
--
--	Region2D bounds;
--	getPlayerStructureBounds(&bounds, playerNdx);
--
--	if( power->getSpecialPowerType() == SPECIAL_CLUSTER_MINES || power->getSpecialPowerType() == NUKE_SPECIAL_CLUSTER_MINES )
--	{
--		// hackus brutus - mine the entrances to our base.
--		AsciiString pathLabel;
--		Int mode = GameLogicRandomValue(0, 2);
--		if (mode==1) {
--				pathLabel.format("%s%d", SKIRMISH_FLANK, m_player->getMpStartIndex()+1);
--		}	else if (mode==2) {
--				pathLabel.format("%s%d", SKIRMISH_BACKDOOR, m_player->getMpStartIndex()+1);
--		}	else {
--			pathLabel.format("%s%d", SKIRMISH_CENTER, m_player->getMpStartIndex()+1);
--		}
--
--		Coord3D goalPos = m_baseCenter;
--		Waypoint *way = TheTerrainLogic->getClosestWaypointOnPath( &goalPos, pathLabel );
--		if (way) {
--			goalPos = *way->getLocation();
--		} else {
--			Region2D bounds;
--			getPlayerStructureBounds(&bounds, getMyEnemyPlayerIndex());
--			goalPos.x = bounds.lo.x + bounds.width()/2;
--			goalPos.y = bounds.lo.y + bounds.height()/2;
--		}
--		Coord2D offset;
--		offset.x = goalPos.x-m_baseCenter.x;
--		offset.y = goalPos.y-m_baseCenter.y;
--		offset.normalize();
--		offset.x *= m_baseRadius;
--		offset.y *= m_baseRadius;
--		*retPos = m_baseCenter;
--		retPos->x += offset.x;
--		retPos->y += offset.y;
--		retPos->z = TheTerrainLogic->getGroundHeight(retPos->x, retPos->y);
--		return TRUE;
--	}
--
--	return AIPlayer::computeSuperweaponTarget(power, retPos, playerNdx, weaponRadius);
--
--}
--
--// ------------------------------------------------------------------------------------------------
--/** CRC */
--// ------------------------------------------------------------------------------------------------
--void AISkirmishPlayer::crc( Xfer *xfer )
--{
--
--}
--
--// ------------------------------------------------------------------------------------------------
--/** Xfer method
--	* Version Info;
--	* 1: Initial version */
--// ------------------------------------------------------------------------------------------------
--void AISkirmishPlayer::xfer( Xfer *xfer )
--{
--
--	// version
--	XferVersion currentVersion = 1;
--	XferVersion version = currentVersion;
--	xfer->xferVersion( &version, currentVersion );
--
--	// xfer base class info
--	AIPlayer::xfer( xfer );
--
--	// front base defense
--	xfer->xferInt( &m_curFrontBaseDefense );
--
--	// flank base defense
--	xfer->xferInt( &m_curFlankBaseDefense );
--
--	// front left defense angle
--	xfer->xferReal( &m_curFrontLeftDefenseAngle );
--
--	// front right defense angle
--	xfer->xferReal( &m_curFrontRightDefenseAngle );
--
--	// left flank left defense angle
--	xfer->xferReal( &m_curLeftFlankLeftDefenseAngle );
--
--	// left flank right defense angle
--	xfer->xferReal( &m_curLeftFlankRightDefenseAngle );
--
--	// right flank left defense angle
--	xfer->xferReal( &m_curRightFlankLeftDefenseAngle );
--
--	// right flank right defense angle
--	xfer->xferReal( &m_curRightFlankRightDefenseAngle );
--
--}
--
--// ------------------------------------------------------------------------------------------------
--/** Load post process */
--// ------------------------------------------------------------------------------------------------
--void AISkirmishPlayer::loadPostProcess()
--{
--
--}
--
-+/*
-+**	Command & Conquer Generals Zero Hour(tm)
-+**	Copyright 2025 Electronic Arts Inc.
-+**
-+**	This program is free software: you can redistribute it and/or modify
-+**	it under the terms of the GNU General Public License as published by
-+**	the Free Software Foundation, either version 3 of the License, or
-+**	(at your option) any later version.
-+**
-+**	This program is distributed in the hope that it will be useful,
-+**	but WITHOUT ANY WARRANTY; without even the implied warranty of
-+**	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+**	GNU General Public License for more details.
-+**
-+**	You should have received a copy of the GNU General Public License
-+**	along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+////////////////////////////////////////////////////////////////////////////////
-+//																																						//
-+//  (c) 2001-2003 Electronic Arts Inc.																				//
-+//																																						//
-+////////////////////////////////////////////////////////////////////////////////
-+
-+// AISkirmishPlayer.cpp
-+// Computerized opponent
-+// Author: Michael S. Booth, January 2002
-+
-+#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
-+
-+
-+#include "Common/GameMemory.h"
-+#include "Common/GlobalData.h"
-+#include "Common/Player.h"
-+#include "Common/PlayerList.h"
-+#include "Common/Team.h"
+@@ -34,6 +34,7 @@
+ #include "Common/Player.h"
+ #include "Common/PlayerList.h"
+ #include "Common/Team.h"
 +#include "Common/ContraSXProfiler.h" // Contra SX
-+#include "Common/ThingFactory.h"
-+#include "Common/BuildAssistant.h"
-+#include "Common/SpecialPower.h"
-+#include "Common/ThingTemplate.h"
-+#include "Common/WellKnownKeys.h"
-+#include "Common/Xfer.h"
-+#include "GameLogic/GameLogic.h"
-+#include "GameLogic/Object.h"
-+#include "GameLogic/AISkirmishPlayer.h"
-+#include "GameLogic/SidesList.h"
-+#include "GameLogic/AI.h"
-+#include "GameLogic/AIPathfind.h"
-+#include "GameLogic/TerrainLogic.h"
+ #include "Common/ThingFactory.h"
+ #include "Common/BuildAssistant.h"
+ #include "Common/SpecialPower.h"
+@@ -47,13 +48,19 @@
+ #include "GameLogic/AI.h"
+ #include "GameLogic/AIPathfind.h"
+ #include "GameLogic/TerrainLogic.h"
 +#include "Common/RandomValue.h"
 +#include "Common/Energy.h"
 +#include "GameLogic/Weapon.h"
 +#include "GameLogic/Module/BodyModule.h"
-+#include "GameLogic/Module/AIUpdate.h"
-+#include "GameLogic/Module/DozerAIUpdate.h"
-+#include "GameLogic/Module/RebuildHoleBehavior.h"
-+#include "GameLogic/Module/UpdateModule.h"
-+#include "GameLogic/PartitionManager.h"
-+#include "GameLogic/ScriptEngine.h"
-+#include "GameLogic/Module/ProductionUpdate.h"
-+#include "GameClient/TerrainVisual.h"
-+
-+
-+#define USE_DOZER 1
-+
-+
-+
-+///////////////////////////////////////////////////////////////////////////////////////////////////
-+// PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
-+///////////////////////////////////////////////////////////////////////////////////////////////////
-+
-+AISkirmishPlayer::AISkirmishPlayer( Player *p ) :	AIPlayer(p),
-+m_curFlankBaseDefense(0),
-+m_curFrontBaseDefense(0),
-+m_curFrontLeftDefenseAngle(0),
-+m_curFrontRightDefenseAngle(0),
-+m_curLeftFlankLeftDefenseAngle(0),
-+m_curLeftFlankRightDefenseAngle(0),
-+m_curRightFlankLeftDefenseAngle(0),
-+m_curRightFlankRightDefenseAngle(0),
-+m_frameToCheckEnemy(0),
+ #include "GameLogic/Module/AIUpdate.h"
+ #include "GameLogic/Module/DozerAIUpdate.h"
+ #include "GameLogic/Module/RebuildHoleBehavior.h"
+ #include "GameLogic/Module/UpdateModule.h"
+ #include "GameLogic/PartitionManager.h"
+ #include "GameLogic/ScriptEngine.h"
++#include "GameLogic/VictoryConditions.h"
+ #include "GameLogic/Module/ProductionUpdate.h"
++#include "GameLogic/Module/SpecialPowerModule.h"
+ #include "GameClient/TerrainVisual.h"
+ 
+ 
+@@ -75,9 +82,34 @@ m_curLeftFlankRightDefenseAngle(0),
+ m_curRightFlankLeftDefenseAngle(0),
+ m_curRightFlankRightDefenseAngle(0),
+ m_frameToCheckEnemy(0),
+-m_currentEnemy(nullptr)
 +m_currentEnemy(nullptr),
 +m_frameToCheckBuildings(0),
 +m_frameToCheckArmy(0),
 +m_frameNextAllyHelp(0),
 +m_frameNextBuilderEscape(0),
-+m_frameNextAllyCash(0)
-+
-+{
++m_frameNextAllyCash(0),
++m_frameNextSupplyExpansion(0),
++m_loadedEnemyIndex(-1),
++m_forpostCandidateCount(0),
++m_frameNextForpost(0),
++m_forpostStyle(STYLE_BALANCED),
++m_personality(PERSONA_BALANCED),
++m_unitsLostTotal(0),
++m_matchSecondsSeen(0),
++m_kind(FALSE),
++m_fair(FALSE),
++m_cunning(FALSE),
++m_experienceSaved(FALSE)
+ 
+ {
++	for (Int i = 0; i < MAX_FORPOST_CANDIDATES; ++i) {
++		m_forpostLostCount[i] = 0;
++	}
 +	for (Int i = 0; i < MAX_THREATENED_BUILDINGS; ++i) {
 +		m_threatenedBuildings[i].id = INVALID_ID;
 +		m_threatenedBuildings[i].reactFrame = 0;
++		m_threatenedBuildings[i].decideFrame = 0;
 +	}
-+	m_frameLastBuildingBuilt = TheGameLogic->getFrame();
-+	p->setCanBuildUnits(true); // turn on ai production by default.
-+}
-+
-+AISkirmishPlayer::~AISkirmishPlayer()
-+{
-+	clearTeamsInQueue();
-+}
-+
-+
+ 	m_frameLastBuildingBuilt = TheGameLogic->getFrame();
+ 	p->setCanBuildUnits(true); // turn on ai production by default.
+ }
+@@ -88,11 +120,14 @@ AISkirmishPlayer::~AISkirmishPlayer()
+ }
+ 
+ 
 +static void contraSXProduceBuildListUnit( Player *player, const ThingTemplate *plan, BuildListInfo *info ); // Contra SX, defined at the end
 +
-+/**
-+ * Build our base.
-+ */
-+void AISkirmishPlayer::processBaseBuilding()
-+{
+ /**
+  * Build our base.
+  */
+ void AISkirmishPlayer::processBaseBuilding()
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::processBaseBuilding");
-+	//
-+	// Refresh base buildings. Scan through list, if a building is missing,
-+	// rebuild it, unless it's rebuild count is zero.
-+	//
-+	if (m_readyToBuildStructure)
-+	{
-+		const ThingTemplate *bldgPlan=nullptr;
-+		BuildListInfo	*bldgInfo = nullptr;
-+		Bool isPriority = false;
-+		Object *bldg = nullptr;
-+		const ThingTemplate *powerPlan=nullptr;
-+		BuildListInfo	*powerInfo = nullptr;
-+		Bool isUnderPowered = !m_player->getEnergy()->hasSufficientPower();
-+		Bool powerUnderConstruction = false;
-+		for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
-+		{
-+			AsciiString name = info->getTemplateName();
-+			if (name.isEmpty()) continue;
-+			const ThingTemplate *curPlan = TheThingFactory->findTemplate( name );
-+			if (!curPlan) {
-+				DEBUG_LOG(("*** ERROR - Build list building '%s' doesn't exist.", name.str()));
-+				continue;
-+			}
-+			bldg = TheGameLogic->findObjectByID( info->getObjectID() );
-+			// check for hole.
-+			if (info->getObjectID() != INVALID_ID) {
-+				// used to have a building.
-+				Object *bldg = TheGameLogic->findObjectByID( info->getObjectID() );
-+				if (bldg==nullptr) {
-+					// got destroyed.
-+					ObjectID priorID;
-+					priorID = info->getObjectID();
-+					info->setObjectID(INVALID_ID);
-+					info->setObjectTimestamp(TheGameLogic->getFrame()+1);
-+					// Scan for a GLA hole.	KINDOF_REBUILD_HOLE
-+					Object *obj;
-+					for( obj = TheGameLogic->getFirstObject(); obj; obj = obj->getNextObject() ) {
-+						if (!obj->isKindOf(KINDOF_REBUILD_HOLE)) continue;
-+						RebuildHoleBehaviorInterface *rhbi = RebuildHoleBehavior::getRebuildHoleBehaviorInterfaceFromObject( obj );
-+						if( rhbi ) {
-+							ObjectID spawnerID = rhbi->getSpawnerID();
-+							if (priorID == spawnerID) {
-+								DEBUG_LOG(("AI Found hole to rebuild %s", curPlan->getName().str()));
-+								info->setObjectID(obj->getID());
-+							}
-+						}
-+ 					}
-+				}	else {
-+					if (bldg->getControllingPlayer() == m_player) {
-+						// Check for built or dozer missing.
-+						if( bldg->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-+						{
-+							if (bldg->isKindOf(KINDOF_FS_POWER) && !bldg->isKindOf(KINDOF_CASH_GENERATOR))
-+							{
-+								powerUnderConstruction = true;
-+							}
-+							// make sure dozer is working on him.
-+							ObjectID builder = bldg->getBuilderID();
-+							Object* myDozer = TheGameLogic->findObjectByID(builder);
-+
-+              if (myDozer && ( myDozer->getControllingPlayer() != m_player || myDozer->isDisabledByType( DISABLED_UNMANNED ) ) )
-+              {
-+                //I don't expect this dozer to work well with me.
-+                myDozer = nullptr;
-+                bldg->setBuilder( nullptr );
-+              }
-+
-+							if (myDozer==nullptr) {
-+								DEBUG_LOG(("AI's Dozer got killed (or captured).  Find another dozer."));
-+								queueDozer();
-+ 								myDozer = findDozer(bldg->getPosition());
-+								if (myDozer==nullptr || myDozer->getAI()==nullptr) {
-+									continue;
-+								}
-+								myDozer->getAI()->aiResumeConstruction(bldg, CMD_FROM_AI);
-+							}	else {
-+								// make sure he is building.
-+								myDozer->getAI()->aiResumeConstruction(bldg, CMD_FROM_AI);
-+							}
-+						}
-+					} else {
-+						// oops, got captured.
-+						info->setObjectID(INVALID_ID);
-+						info->setObjectTimestamp(TheGameLogic->getFrame()+1);
-+					}
-+				}
-+			}
-+			if (info->getObjectID()==INVALID_ID && info->getObjectTimestamp()>0) {
-+				// this object was built at some time, and got destroyed at or near objectTimestamp.
-+				// Wait a few seconds before initiating a rebuild.
-+				if (info->getObjectTimestamp()+TheAI->getAiData()->m_rebuildDelaySeconds*LOGICFRAMES_PER_SECOND > TheGameLogic->getFrame()) {
-+					continue;
-+				}	else {
-+					DEBUG_LOG(("Enabling rebuild for %s", info->getTemplateName().str()));
-+					info->setObjectTimestamp(0); // ready to build.
-+				}
-+			}
-+			if (bldg) {
-+				continue; // already built.
-+			}
-+			// Make sure it is safe to build here.
+ 	//
+ 	// Refresh base buildings. Scan through list, if a building is missing,
+ 	// rebuild it, unless it's rebuild count is zero.
+@@ -194,9 +229,36 @@ void AISkirmishPlayer::processBaseBuilding()
+ 				continue; // already built.
+ 			}
+ 			// Make sure it is safe to build here.
 +			// Contra SX (A13): isLocationSafe is a pure (but expensive) partition query. It only decides whether the
 +			// rest of this iteration runs, so call it only for entries that could actually change something
 +			// below (priority pick, power pick, dozer request, normal pick, unit production). Same result as before.
@@ -13541,9 +12386,9 @@ index b68b1df..65fcf23 100644
 +					continue;
 +				}
 +			}
-+			if (!isLocationSafe(info->getLocation(), curPlan)) {
-+				continue;
-+			}
+ 			if (!isLocationSafe(info->getLocation(), curPlan)) {
+ 				continue;
+ 			}
 +			if (!curPlan->isKindOf(KINDOF_STRUCTURE)) {
 +				// Contra SX: a unit in the build list (GLA stash truck) is made at a factory, never by a dozer.
 +				if (info->isBuildable() && (info->isPriorityBuild() || info->isAutomaticBuild())) {
@@ -13551,78 +12396,24 @@ index b68b1df..65fcf23 100644
 +				}
 +				continue;
 +			}
-+			if (info->isPriorityBuild()) {
-+				// Always take priority build, unless we already have priority build.
-+				if (!isPriority) {
-+					bldgPlan = curPlan;
-+					bldgInfo = info;
-+					isPriority = true;
-+				}
-+			}
-+			if (curPlan->isKindOf(KINDOF_FS_POWER)) {
-+				if (powerPlan==nullptr && !curPlan->isKindOf(KINDOF_CASH_GENERATOR)) {
-+					if (isUnderPowered || info->isAutomaticBuild()) {
-+						powerPlan = curPlan;
-+						powerInfo = info;
-+					}
-+				}
-+			}
-+			if (!info->isAutomaticBuild()) {
-+				continue; // marked to not build automatically.
-+			}
-+			Object *dozer = findDozer(info->getLocation());
-+			if (dozer==nullptr) {
-+				if (isUnderPowered) {
-+					queueDozer();
-+				}
-+				continue;
-+			}
+ 			if (info->isPriorityBuild()) {
+ 				// Always take priority build, unless we already have priority build.
+ 				if (!isPriority) {
+@@ -223,7 +285,9 @@ void AISkirmishPlayer::processBaseBuilding()
+ 				}
+ 				continue;
+ 			}
+-			if (TheBuildAssistant->canMakeUnit(dozer, bldgPlan)!=CANMAKE_OK) {
 +			// Contra SX: EA checked bldgPlan (still null until a priority build was found) instead of curPlan,
 +			// so bots built only priority entries and power plants from their build list.
 +			if (TheBuildAssistant->canMakeUnit(dozer, curPlan)!=CANMAKE_OK) {
-+				if (info->isBuildable()) {
-+					AsciiString bldgName = info->getTemplateName();
-+					bldgName.concat(" - Dozer unable to build - money or technology missing.");
-+					TheScriptEngine->AppendDebugMessage(bldgName, false);
-+				}
-+				continue;
-+			}
-+			// check if this building has any "rebuilds" left
-+			if (info->isBuildable())
-+			{
-+				if (bldgPlan == nullptr) {
-+					bldgPlan = curPlan;
-+					bldgInfo = info;
-+				}
-+			}
-+		}
-+		if (powerInfo && powerPlan && !powerPlan->isEquivalentTo(bldgPlan)) {
-+			if (!powerUnderConstruction) {
-+				bldgPlan = powerPlan;
-+				bldgInfo = powerInfo;
-+				DEBUG_LOG(("Forcing build of power plant."));
-+			}
-+		}
-+		if (bldgPlan && bldgInfo) {
-+#ifdef USE_DOZER
-+			// dozer-construct the building
-+			bldg = buildStructureWithDozer(bldgPlan, bldgInfo);
-+			// store the object with the build order
-+			if (bldg)
-+			{
-+				bldgInfo->setObjectID( bldg->getID() );
-+				bldgInfo->decrementNumRebuilds();
-+
-+				m_readyToBuildStructure = false;
-+				m_structureTimer = TheAI->getAiData()->m_structureSeconds*LOGICFRAMES_PER_SECOND;
-+				if (m_player->getMoney()->countMoney() < TheAI->getAiData()->m_resourcesPoor) {
-+					m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresPoorMod;
-+				}	else if (m_player->getMoney()->countMoney() > TheAI->getAiData()->m_resourcesWealthy) {
-+					m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresWealthyMod;
-+				}
-+				m_frameLastBuildingBuilt = TheGameLogic->getFrame();
-+				// only build one building per delay loop
-+			}
+ 				if (info->isBuildable()) {
+ 					AsciiString bldgName = info->getTemplateName();
+ 					bldgName.concat(" - Dozer unable to build - money or technology missing.");
+@@ -267,6 +331,23 @@ void AISkirmishPlayer::processBaseBuilding()
+ 				m_frameLastBuildingBuilt = TheGameLogic->getFrame();
+ 				// only build one building per delay loop
+ 			}
 +			else if (m_csxDozerSearchPending)
 +			{
 +				// Contra SX (A10): placement search suspended (per-frame budget), continues next frame -
@@ -13640,53 +12431,13 @@ index b68b1df..65fcf23 100644
 +				msg.concat(" - could not be placed, postponed.");
 +				TheScriptEngine->AppendDebugMessage(msg, false);
 +			}
-+
-+#else
-+			// force delay between rebuilds
-+			Int framesToBuild = bldgPlan->calcTimeToBuild(m_player);
-+			if (TheGameLogic->getFrame() - m_frameLastBuildingBuilt < framesToBuild)
-+			{
-+				m_buildDelay = framesToBuild - (TheGameLogic->getFrame() - m_frameLastBuildingBuilt);
-+				return;
-+			}	else {
-+				// building is missing, (re)build it
-+				// deduct money to build, if we have it
-+				Int cost = bldgPlan->calcCostToBuild( m_player );
-+				if (m_player->getMoney()->countMoney() >= cost)
-+				{
-+					// we have the money, deduct it
-+					m_player->getMoney()->withdraw( cost );
-+
-+					// inst-construct the building
-+					bldg = buildStructureNow(bldgPlan, bldgInfo);
-+					// store the object with the build order
-+					if (bldg)
-+					{
-+						bldgInfo->setObjectID( bldg->getID() );
-+						bldgInfo->decrementNumRebuilds();
-+
-+						m_readyToBuildStructure = false;
-+						m_structureTimer = TheAI->getAiData()->m_structureSeconds*LOGICFRAMES_PER_SECOND;
-+						if (m_player->getMoney()->countMoney() < TheAI->getAiData()->m_resourcesPoor) {
-+							m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresPoorMod;
-+						}	else if (m_player->getMoney()->countMoney() > TheAI->getAiData()->m_resourcesWealthy) {
-+							m_structureTimer = m_structureTimer/TheAI->getAiData()->m_structuresWealthyMod;
-+						}
-+						m_frameLastBuildingBuilt = TheGameLogic->getFrame();
-+					}
-+				}
-+			}
-+#endif
-+		}
-+	}
-+}
-+
-+/**
-+ * Invoked when a unit I am training comes into existence
-+ */
-+void AISkirmishPlayer::onUnitProduced( Object *factory, Object *unit )
-+{
-+	AIPlayer::onUnitProduced(factory, unit);
+ 
+ #else
+ 			// force delay between rebuilds
+@@ -314,6 +395,37 @@ void AISkirmishPlayer::processBaseBuilding()
+ void AISkirmishPlayer::onUnitProduced( Object *factory, Object *unit )
+ {
+ 	AIPlayer::onUnitProduced(factory, unit);
 +	// Contra SX: a unit no team claimed may be a build-list entry (GLA stash truck): link it and send it there.
 +	if (factory == nullptr || unit == nullptr || unit->isKindOf(KINDOF_STRUCTURE))
 +		return;
@@ -13718,656 +12469,106 @@ index b68b1df..65fcf23 100644
 +		TheScriptEngine->AppendDebugMessage(msg, false);
 +		break;
 +	}
-+}
-+
-+/**
-+ * Search the computer player's buildings for one that can build the given request
-+ * and start training the unit.
-+ * If busyOK is true, it will queue a unit even if one is building.  This lets
-+ * script invoked teams "push" to the front of the queue.
-+ */
-+Bool AISkirmishPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamName)
-+{
+ }
+ 
+ /**
+@@ -324,6 +436,7 @@ void AISkirmishPlayer::onUnitProduced( Object *factory, Object *unit )
+  */
+ Bool AISkirmishPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamName)
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::startTraining");
-+	Object *factory = findFactory(order->m_thing, busyOK);
-+	if( factory )
-+	{
-+		ProductionUpdateInterface *pu = factory->getProductionUpdateInterface();
-+		if (pu && pu->queueCreateUnit( order->m_thing, pu->requestUniqueUnitID() )) {
-+			order->m_factoryID = factory->getID();
-+			if (TheGlobalData->m_debugAI) {
-+				AsciiString teamStr = "Queuing ";
-+				teamStr.concat(order->m_thing->getName());
-+				teamStr.concat(" for ");
-+				teamStr.concat(teamName);
-+				TheScriptEngine->AppendDebugMessage(teamStr, false);
-+			}
-+			return true;
-+		}
-+	}
-+
-+	return FALSE;
-+
-+}
-+
-+
-+/**
-+ * Check if this team is buildable, doesn't exceed maximum limits, meets conditions, and isn't under construction.
-+ */
-+Bool AISkirmishPlayer::isAGoodIdeaToBuildTeam( TeamPrototype *proto )
-+{
+ 	Object *factory = findFactory(order->m_thing, busyOK);
+ 	if( factory )
+ 	{
+@@ -351,6 +464,7 @@ Bool AISkirmishPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString
+  */
+ Bool AISkirmishPlayer::isAGoodIdeaToBuildTeam( TeamPrototype *proto )
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::isAGoodIdeaToBuildTeam");
-+	// Check condition.
-+	if (!proto->evaluateProductionCondition()) {
-+		return false;
-+	}
-+	// check build limit
-+	if (proto->countTeamInstances() >= proto->getTemplateInfo()->m_maxInstances){
-+		if (TheGlobalData->m_debugAI) {
-+			AsciiString str;
-+			str.format("Team %s not chosen - %d already exist.", proto->getName().str(), proto->countTeamInstances());
-+			TheScriptEngine->AppendDebugMessage(str, false);
-+		}
-+		return false;	// Max already built.
-+	}
-+
-+	for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
-+	{
-+		TeamInQueue *team = iter.cur();
-+		if (team->m_team->getPrototype() == proto) {
-+			return false; // currently building one of these.
-+		}
-+	}
-+	Bool needMoney;
-+	if (!isPossibleToBuildTeam( proto, true, needMoney)) {
-+		if (TheGlobalData->m_debugAI) {
-+			AsciiString str;
-+			if (needMoney) {
-+				str.format("Team %s not chosen - Not enough money.", proto->getName().str());
-+			} else {
-+				str.format("Team %s not chosen - Factory/tech missing or busy.", proto->getName().str());
-+			}
-+			TheScriptEngine->AppendDebugMessage(str, false);
-+		}
-+		return false;
-+	}
-+	return true;
-+}
-+
-+/**
-+ * See if any existing teams need reinforcements, and have higher priority.
-+ */
-+Bool AISkirmishPlayer::selectTeamToReinforce( Int minPriority )
-+{
-+	return AIPlayer::selectTeamToReinforce(minPriority);
-+}
-+
-+/**
-+ * Determine the next team to build.  Return true if one was selected.
-+ */
-+Bool AISkirmishPlayer::selectTeamToBuild()
-+{
-+	return AIPlayer::selectTeamToBuild();
-+}
-+
-+/**
-+	Build a specific building.
-+	*/
-+void AISkirmishPlayer::buildSpecificAIBuilding(const AsciiString &thingName)
-+{
+ 	// Check condition.
+ 	if (!proto->evaluateProductionCondition()) {
+ 		return false;
+@@ -409,6 +523,7 @@ Bool AISkirmishPlayer::selectTeamToBuild()
+ 	*/
+ void AISkirmishPlayer::buildSpecificAIBuilding(const AsciiString &thingName)
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::buildSpecificAIBuilding");
-+	//
-+	Bool found = false;
-+	Bool foundUnbuilt = false;
-+	for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
-+	{
-+		if (info->getTemplateName()==thingName)
-+		{
-+			AsciiString name = info->getTemplateName();
-+			if (name.isEmpty()) continue;
-+			const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( name );
-+			if (!bldgPlan) {
-+				DEBUG_LOG(("*** ERROR - Build list building '%s' doesn't exist.", name.str()));
-+				continue;
-+			}
-+			Object *bldg = TheGameLogic->findObjectByID( info->getObjectID() );
-+			found = true;
-+			if (bldg) {
-+				continue; // already built.
-+			}
-+			if (info->isPriorityBuild()) {
-+				continue; // already marked for priority build.
-+			}
-+			foundUnbuilt = true;
-+			info->markPriorityBuild();
-+			break;
-+		}
-+	}
-+	if (foundUnbuilt) {
-+		m_buildDelay = 0;
-+		AsciiString buildingStr = "Queueing building '";
-+		buildingStr.concat(thingName);
-+		buildingStr.concat("' for construction.");
-+		TheScriptEngine->AppendDebugMessage(buildingStr, false);
-+	}	else if (found) {
-+		AsciiString buildingStr = "Warning - all instances of building '";
-+		buildingStr.concat(thingName);
-+		buildingStr.concat("' are already built or queued for build, not queueing.");
-+		TheScriptEngine->AppendDebugMessage(buildingStr, false);
-+	}	else {
-+		AsciiString buildingStr = "Error - could not find building '";
-+		buildingStr.concat(thingName);
-+		buildingStr.concat("' in the building template list.");
-+		TheScriptEngine->AppendDebugMessage(buildingStr, false);
-+	}
-+}
-+
-+
-+
-+/**
-+	Gets the player index of my enemy.
-+	*/
-+Int AISkirmishPlayer::getMyEnemyPlayerIndex() {
-+	Int playerNdx;
-+	if (m_currentEnemy) {
-+		return m_currentEnemy->getPlayerIndex();
-+	}
-+	// For now, return first human player, as there should only be one. jba
-+	for (playerNdx=0; playerNdx<ThePlayerList->getPlayerCount(); playerNdx++) {
-+		if (ThePlayerList->getNthPlayer(playerNdx)->getPlayerType() == PLAYER_HUMAN) {
-+			break;
-+		}
-+	}
-+	return playerNdx;
-+}
-+
-+/**
-+	Get the AI's enemy.  Recalc if it has been a while (5 seconds.)
-+*/
-+void AISkirmishPlayer::acquireEnemy()
-+{
+ 	//
+ 	Bool found = false;
+ 	Bool foundUnbuilt = false;
+@@ -479,6 +594,7 @@ Int AISkirmishPlayer::getMyEnemyPlayerIndex() {
+ */
+ void AISkirmishPlayer::acquireEnemy()
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::acquireEnemy");
-+	Player *bestEnemy = nullptr;
-+	Real bestDistanceSqr = HUGE_DIST*HUGE_DIST;
-+
-+	if (m_currentEnemy) {
-+		Bool inBadShape = !m_currentEnemy->hasAnyUnits() || !m_currentEnemy->hasAnyBuildFacility();
-+		if (!inBadShape) return;
-+	}
-+
-+	// look for the closest enemy.
-+	Int i;
-+	for (i=0; i<ThePlayerList->getPlayerCount(); i++) {
-+		Player *curPlayer = ThePlayerList->getNthPlayer(i);
-+		if (m_player->getRelationship(curPlayer->getDefaultTeam()) == ENEMIES) {
-+			if (curPlayer->hasAnyObjects()==false) continue; // not much of an enemy.
-+			// ok, we got an enemy;
-+			// If a player is out of units, or out of build facilities, we can lower his priority.
-+			Bool inBadShape = !curPlayer->hasAnyUnits() || !curPlayer->hasAnyBuildFacility();
-+
-+			Coord3D enemyPos = m_baseCenter;
-+			Region2D bounds;
-+			getPlayerStructureBounds(&bounds, i);
-+			enemyPos.x = bounds.lo.x + bounds.width()/2;
-+			enemyPos.y = bounds.lo.y + bounds.height()/2;
-+			Real curDistSqr = sqr(enemyPos.x-m_baseCenter.x) + sqr(enemyPos.y-m_baseCenter.y);
-+
-+			//Fudge for in bad shape.	 If an enemy is crippled, concentrate on the other ones.
-+			if (inBadShape) {
-+				curDistSqr = HUGE_DIST*HUGE_DIST*0.5f;
-+			}
-+			// See if other ai's are attacking this target.
-+			// We don't want the ai's to gang up on one enemy.
-+			Int k;
-+			for (k=0; k<ThePlayerList->getPlayerCount(); k++) {
-+				if (k==i) continue;  // don't count self.
-+				Player *somePlayer = ThePlayerList->getNthPlayer(k);
-+				if (somePlayer->isSkirmishAIPlayer() && (somePlayer->getCurrentEnemy()==curPlayer)) {
-+					// Some ai is already targeting this guy.  Add a distance penalty.
-+					curDistSqr += (500*500);
-+				}
-+				if (somePlayer->isSkirmishAIPlayer() && (somePlayer->getCurrentEnemy()==m_player)) {
-+					// he is attacking me.  So I will (gently) prefer to attack him.
-+					curDistSqr -= (25*25);
-+					if (curDistSqr<0) curDistSqr = 0;
-+				}
-+			}
-+
-+			// Ai enemy - will take if we don't get a better offer.
-+			if (curDistSqr<bestDistanceSqr) {
-+				bestEnemy = curPlayer;
-+				bestDistanceSqr = curDistSqr;
-+			}
-+		}
-+	}
-+	if (bestEnemy!=nullptr && (bestEnemy!=m_currentEnemy)) {
-+		m_currentEnemy = bestEnemy;
-+		AsciiString msg = TheNameKeyGenerator->keyToName(m_player->getPlayerNameKey());
-+		msg.concat(" acquiring target enemy player: ");
-+		msg.concat(TheNameKeyGenerator->keyToName(m_currentEnemy->getPlayerNameKey()));
-+		TheScriptEngine->AppendDebugMessage( msg, false);
-+	}
-+}
-+
-+
-+
-+/**
-+	Get the AI's enemy.  Recalc if it has been a while (20 seconds.)
-+*/
-+Player *AISkirmishPlayer::getAiEnemy()
-+{
-+	if (TheGameLogic->getFrame()>=m_frameToCheckEnemy) {
-+		m_frameToCheckEnemy = TheGameLogic->getFrame() + 5*LOGICFRAMES_PER_SECOND;
-+		acquireEnemy();
-+	}
-+	return m_currentEnemy;
-+}
-+
-+/**
-+	Build base defense structures on the front or flank of the base.
-+*/
-+void AISkirmishPlayer::buildAIBaseDefense(Bool flank)
-+{
-+	const AISideInfo *resInfo = TheAI->getAiData()->m_sideInfo;
-+	AsciiString defenseTemplateName;
-+	while (resInfo) {
-+		if (resInfo->m_side == m_player->getSide()) {
-+			defenseTemplateName = resInfo->m_baseDefenseStructure1;
-+			break;
-+		}
-+		resInfo = resInfo->m_next;
-+	}
-+	if (resInfo) {
-+		buildAIBaseDefenseStructure(resInfo->m_baseDefenseStructure1, flank);
-+	}
-+}
-+
-+/**
-+	Build base defense structures on the front or flank of the base.
-+	Base defenses are placed as follows:
-+	m_baseCenter and m_baseRadius are calculated on map load.
-+	Defenses are placed along the this circle.
-+	Front defenses (!flank) are placed starting at the "Center" approach path.
-+	The first front defense is placed towards th Center path.  Number 2 is placed
-+	to the left of #1, #3 is placed to the right of #1, #4 is placed to the left of
-+	#2 and so on.  So it looks like:
-+
-+												#1
-+									 #2 			#3
-+					#6  #4								 #5	  #7
-+		  #8																	#9
-+
-+	The flank base defenses cover the "Flank" approach, and the "Backdoor" approach.
-+	They alternate between these two, so the first flank defense covers flank, and the second
-+	covers backdoor, and continue to alternate.  They cover the approach using the same
-+	pattern as front above.
-+	John A.
-+
-+	*/
-+void AISkirmishPlayer::buildAIBaseDefenseStructure(const AsciiString &thingName, Bool flank)
-+{
+ 	Player *bestEnemy = nullptr;
+ 	Real bestDistanceSqr = HUGE_DIST*HUGE_DIST;
+ 
+@@ -598,6 +714,7 @@ void AISkirmishPlayer::buildAIBaseDefense(Bool flank)
+ 	*/
+ void AISkirmishPlayer::buildAIBaseDefenseStructure(const AsciiString &thingName, Bool flank)
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::buildAIBaseDefenseStructure");
-+	const ThingTemplate *tTemplate = TheThingFactory->findTemplate(thingName);
-+	if (tTemplate==nullptr) {
-+		DEBUG_CRASH(("Couldn't find base defense structure '%s' for side %s", thingName.str(), m_player->getSide().str()));
-+		return;
-+	}
-+	do {
-+		AsciiString pathLabel;
-+		if (flank) {
-+			if (m_curFlankBaseDefense&1) {
-+				pathLabel.format("%s%d", SKIRMISH_FLANK, m_player->getMpStartIndex()+1);
-+			}	else {
-+				pathLabel.format("%s%d", SKIRMISH_BACKDOOR, m_player->getMpStartIndex()+1);
-+			}
-+		}	else {
-+			pathLabel.format("%s%d", SKIRMISH_CENTER, m_player->getMpStartIndex()+1);
-+		}
-+
-+		Coord3D goalPos = m_baseCenter;
-+		Waypoint *way = TheTerrainLogic->getClosestWaypointOnPath( &goalPos, pathLabel );
-+		if (way) {
-+			goalPos = *way->getLocation();
-+		} else {
-+			if (flank) return;
-+			Region2D bounds;
-+			getPlayerStructureBounds(&bounds, getMyEnemyPlayerIndex());
-+			goalPos.x = bounds.lo.x + bounds.width()/2;
-+			goalPos.y = bounds.lo.y + bounds.height()/2;
-+		}
-+		Coord2D offset;
-+		offset.x = goalPos.x-m_baseCenter.x;
-+		offset.y = goalPos.y-m_baseCenter.y;
-+		offset.normalize();
-+		Real defenseDistance = m_baseRadius;
-+		defenseDistance += TheAI->getAiData()->m_skirmishBaseDefenseExtraDistance;
-+		offset.x *= defenseDistance;
-+		offset.y *= defenseDistance;
-+
-+		Real structureRadius = tTemplate->getTemplateGeometryInfo().getBoundingCircleRadius();
-+		Real baseCircumference = 2*PI*defenseDistance;
-+		Real angleOffset = 2*PI*WWMath::Div_Safe(structureRadius*4, baseCircumference);
-+
-+		Int selector;
-+		Real angle;
-+		if (flank) {
-+			selector = m_curFlankBaseDefense>>1;
-+			if (m_curFlankBaseDefense&1) {
-+				if (selector&1) {
-+					m_curLeftFlankRightDefenseAngle -= angleOffset;
-+					angle = m_curLeftFlankRightDefenseAngle;
-+				}	else {
-+					angle = m_curLeftFlankLeftDefenseAngle;
-+					m_curLeftFlankLeftDefenseAngle += angleOffset;
-+				}
-+			}	else {
-+				if (selector&1) {
-+					m_curRightFlankRightDefenseAngle -= angleOffset;
-+					angle = m_curRightFlankRightDefenseAngle;
-+				}	else {
-+					angle = m_curRightFlankLeftDefenseAngle;
-+					m_curRightFlankLeftDefenseAngle += angleOffset;
-+				}
-+			}
-+
-+		} else {
-+			selector = m_curFrontBaseDefense;
-+			if (selector&1) {
-+				m_curFrontRightDefenseAngle -= angleOffset;
-+				angle = m_curFrontRightDefenseAngle;
-+			}	else {
-+				angle = m_curFrontLeftDefenseAngle;
-+				m_curFrontLeftDefenseAngle += angleOffset;
-+			}
-+		}
-+
-+		if (angle > PI/3) break;
-+		Real s = WWMath::Sin(angle);
-+		Real c = WWMath::Cos(angle);
-+
-+// TheSuperHackers @info helmutbuhler 21/04/2025 This debug mutates the code to become CRC incompatible
-+#if defined(RTS_DEBUG) || !RETAIL_COMPATIBLE_CRC
-+		DEBUG_LOG(("buildAIBaseDefenseStructure -- Angle is %f sin %f, cos %f", 180*angle/PI, s, c));
-+		DEBUG_LOG(("buildAIBaseDefenseStructure -- Offset is %f  %f, Final Position is %f, %f",
-+			offset.x, offset.y,
-+			offset.x*c - offset.y*s,
-+			offset.y*c + offset.x*s
-+			));
-+#endif
-+		Coord3D buildPos = m_baseCenter;
-+		buildPos.x += offset.x*c - offset.y*s;
-+		buildPos.y += offset.y*c + offset.x*s;
-+
-+		/* See if we can build there. */
-+		Bool canBuild;
-+		Real placeAngle = tTemplate->getPlacementViewAngle();
-+		canBuild = LBC_OK == TheBuildAssistant->isLocationLegalToBuild(&buildPos, tTemplate, placeAngle,
-+			BuildAssistant::TERRAIN_RESTRICTIONS|BuildAssistant::NO_OBJECT_OVERLAP, nullptr, m_player);
-+		TheTerrainVisual->removeAllBibs();	// isLocationLegalToBuild adds bib feedback, turn it off.  jba.
-+		if (flank) {
-+			m_curFlankBaseDefense++;
-+		} else {
-+			m_curFrontBaseDefense++;
-+		}
-+		if (canBuild) {
-+			m_player->addToPriorityBuildList(thingName, &buildPos, placeAngle);
-+			break;
-+		}
-+	}	while (true);
-+
-+}
-+
-+
-+/**
-+	Checks bridges along a waypoint path.  If any are destroyed, sends a dozer to fix, and returns true.
-+	If there is no bridge problem, returns false.
-+	*/
-+Bool AISkirmishPlayer::checkBridges(Object *unit, Waypoint *way)
-+{
+ 	const ThingTemplate *tTemplate = TheThingFactory->findTemplate(thingName);
+ 	if (tTemplate==nullptr) {
+ 		DEBUG_CRASH(("Couldn't find base defense structure '%s' for side %s", thingName.str(), m_player->getSide().str()));
+@@ -715,6 +832,7 @@ void AISkirmishPlayer::buildAIBaseDefenseStructure(const AsciiString &thingName,
+ 	*/
+ Bool AISkirmishPlayer::checkBridges(Object *unit, Waypoint *way)
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::checkBridges");
-+	Coord3D unitPos = *unit->getPosition();
-+	AIUpdateInterface *ai = unit->getAI();
-+	if (!ai) return false; // no ai
-+	const LocomotorSet& locoSet = ai->getLocomotorSet();
-+	Waypoint *curWay;
-+	for (curWay = way; curWay; curWay = curWay->getNext()) {
-+		if (TheAI->pathfinder()->clientSafeQuickDoesPathExist(locoSet, &unitPos, curWay->getLocation())) {
-+			continue;
-+		}
-+		ObjectID brokenBridge = INVALID_ID;
-+		if (TheAI->pathfinder()->findBrokenBridge(locoSet, &unitPos, curWay->getLocation(), &brokenBridge)) {
-+			repairStructure(brokenBridge);
-+			return true;
-+		}
-+	}
-+	return false;
-+
-+}
-+
-+
-+/**
-+	Build a specific team.  If priorityBuild, put at front of queue with priority set.
-+	*/
-+void AISkirmishPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool priorityBuild)
-+{
-+	AIPlayer::buildSpecificAITeam(teamProto, priorityBuild);
-+}
-+
-+
-+/**
-+	Recruit a specific team, within the specific radius of the home position.
-+	*/
-+void AISkirmishPlayer::recruitSpecificAITeam(TeamPrototype *teamProto, Real recruitRadius)
-+{
+ 	Coord3D unitPos = *unit->getPosition();
+ 	AIUpdateInterface *ai = unit->getAI();
+ 	if (!ai) return false; // no ai
+@@ -749,6 +867,7 @@ void AISkirmishPlayer::buildSpecificAITeam( TeamPrototype *teamProto, Bool prior
+ 	*/
+ void AISkirmishPlayer::recruitSpecificAITeam(TeamPrototype *teamProto, Real recruitRadius)
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::recruitSpecificAITeam");
-+	if (recruitRadius < 1) recruitRadius = 99999.0f;
-+	//
-+	// Create "Team in queue" based on team population
-+	//
-+	if (teamProto)
-+	{
-+		if (teamProto->getIsSingleton()) {
-+			Team *singletonTeam = TheTeamFactory->findTeam( teamProto->getName() );
-+			if (singletonTeam && singletonTeam->hasAnyObjects()) {
-+				AsciiString teamStr = "Unable to recruit singleton team '";
-+				teamStr.concat("' because team already exists.");
-+				TheScriptEngine->AppendDebugMessage(teamStr, false);
-+				return;
-+			}
-+		}
-+		if (!teamProto->getTemplateInfo()->m_hasHomeLocation)
-+		{
-+			AsciiString teamStr = "Error : team '";
-+			teamStr.concat(teamProto->getName());
-+			teamStr.concat("' has no Home Position (or Origin).");
-+			TheScriptEngine->AppendDebugMessage(teamStr, false);
-+		}
-+		// create inactive team to place members into as they are built
-+		// when team is complete, the team is activated
-+		Team *theTeam = TheTeamFactory->createInactiveTeam( teamProto->getName() );
-+		AsciiString teamName = teamProto->getName();
-+		teamName.concat(" - Recruiting.");
-+		TheScriptEngine->AppendDebugMessage(teamName, false);
-+		const TCreateUnitsInfo *unitInfo = &teamProto->getTemplateInfo()->m_unitsInfo[0];
-+//		WorkOrder *orders = nullptr;
-+		Int i;
-+		Int unitsRecruited = 0;
-+		// Recruit.
-+		for( i=0; i<teamProto->getTemplateInfo()->m_numUnitsInfo; i++ )
-+		{
-+			const ThingTemplate *thing = TheThingFactory->findTemplate( unitInfo[i].unitThingName );
-+			if (thing)
-+			{
-+				int count = unitInfo[i].maxUnits;
-+				while (count>0) {
-+					Object *unit = theTeam->tryToRecruit(thing, &teamProto->getTemplateInfo()->m_homeLocation, recruitRadius);
-+					if (unit)
-+					{
-+						unitsRecruited++;
-+
-+						AsciiString teamStr = "Team '";
-+						teamStr.concat(theTeam->getPrototype()->getName());
-+						teamStr.concat("' recruits ");
-+						teamStr.concat(thing->getName());
-+						teamStr.concat(" from team '");
-+						teamStr.concat(unit->getTeam()->getPrototype()->getName());
-+						teamStr.concat("'");
-+						TheScriptEngine->AppendDebugMessage(teamStr, false);
-+
-+						unit->setTeam(theTeam);
-+
-+						AIUpdateInterface *ai = unit->getAIUpdateInterface();
-+						if (ai)
-+						{
-+#ifdef DEBUG_LOGGING
-+							Coord3D pos = *unit->getPosition();
-+							Coord3D to = teamProto->getTemplateInfo()->m_homeLocation;
-+							DEBUG_LOG(("Moving unit from %f,%f to %f,%f", pos.x, pos.y , to.x, to.y ));
-+#endif
-+							ai->aiMoveToPosition( &teamProto->getTemplateInfo()->m_homeLocation, CMD_FROM_AI);
-+						}
-+					} else {
-+						break;
-+					}
-+					count--;
-+				}
-+			}
-+		}
-+		if (unitsRecruited>0)
-+		{
-+			/* We have something to build. */
-+			TeamInQueue *team = newInstance(TeamInQueue);
-+			// Put in front of queue.
-+			prependTo_TeamReadyQueue(team);
-+			team->m_priorityBuild = false;
-+			team->m_workOrders = nullptr;
-+			team->m_frameStarted = TheGameLogic->getFrame();
-+			team->m_team = theTeam;
-+			AsciiString teamName = teamProto->getName();
-+			teamName.concat(" - Finished recruiting.");
-+			TheScriptEngine->AppendDebugMessage(teamName, false);
-+		}	else {
-+			//disband.
-+			if (!theTeam->getPrototype()->getIsSingleton()) {
-+				deleteInstance(theTeam);
-+				theTeam = nullptr;
-+			}
-+			AsciiString teamName = teamProto->getName();
-+			teamName.concat(" - Recruited 0 units, disbanding.");
-+			TheScriptEngine->AppendDebugMessage(teamName, false);
-+		}
-+	}
-+}
-+
-+
-+
-+
-+/**
-+ * Train our teams.
-+ */
-+void AISkirmishPlayer::processTeamBuilding()
-+{
-+	// select a new team
-+	if (selectTeamToBuild()) {
-+		queueUnits();
-+	}
-+}
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * See if it's time to build another base building.
-+ */
-+void AISkirmishPlayer::doBaseBuilding()
-+{
-+	if (m_player->getCanBuildBase()) {
-+		// See if we are ready to start trying a structure.
-+		if (!m_readyToBuildStructure) {
-+			m_structureTimer--;
-+			if (m_structureTimer<=0) {
-+				m_readyToBuildStructure = true;
-+				m_buildDelay = 0;
-+			}
-+			if (m_structureTimer > 3*LOGICFRAMES_PER_SECOND) {
-+				m_structureTimer = 3*LOGICFRAMES_PER_SECOND;
-+			}
-+		}
-+		// This timer is to keep from banging on the logic each frame.  If something interesting
-+		// happens, like a building is added or a unit finished, the timers are shortcut.
-+		m_buildDelay--;
-+		if (m_buildDelay<1) {
-+			if (m_readyToBuildStructure) {
-+				processBaseBuilding();
-+			}
-+			if (m_buildDelay<1) {
-+				// processBaseBuilding may reset m_buildDelay.
-+				m_buildDelay = 2*LOGICFRAMES_PER_SECOND; // check again in 2 seconds.
-+			}
-+			// Note that this timer gets shortcut when a building is completed.
-+		}
-+	}
-+}
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * See if any ready teams have finished moving to the rally point.
-+ */
-+void AISkirmishPlayer::checkReadyTeams()
-+{
-+	AIPlayer::checkReadyTeams();
-+}
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * See if any queued teams have finished building, or have run out of time.
-+ */
-+void AISkirmishPlayer::checkQueuedTeams()
-+{
-+	AIPlayer::checkQueuedTeams();
-+}
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * See if it is time to start another ai team building.
-+ */
-+void AISkirmishPlayer::doTeamBuilding()
-+{
-+	// See if any teams are expired.
-+	if (m_player->getCanBuildUnits()) {
-+		// See if we are ready to start trying a team.
-+		if (!m_readyToBuildTeam) {
-+			m_teamTimer--;
-+			if (m_teamTimer<=0) {
-+				m_readyToBuildTeam = true;
-+				m_teamDelay = 0;
-+			}
-+			if (m_teamTimer > 3*LOGICFRAMES_PER_SECOND) {
-+				m_teamTimer = 3*LOGICFRAMES_PER_SECOND;
-+			}
-+		}
-+
-+		// This timer is to keep from banging on the logic each frame.  If something interesting
-+		// happens, like a building is added or a unit finished, the timers are shortcut.
-+		m_teamDelay--;
-+		if (m_teamDelay<1) {
-+			queueUnits(); // update the queues.
-+			if (m_readyToBuildTeam) {
-+				processTeamBuilding();
-+			}
-+			m_teamDelay = 2*LOGICFRAMES_PER_SECOND; // check again in 5 seconds.
-+			// Note that this timer gets shortcut when a unit or building is completed.
-+		}
-+	}
-+}
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * Perform computer-controlled player AI
-+ */
-+void AISkirmishPlayer::update()
-+{
-+	AIPlayer::update();
+ 	if (recruitRadius < 1) recruitRadius = 99999.0f;
+ 	//
+ 	// Create "Team in queue" based on team population
+@@ -889,7 +1008,9 @@ void AISkirmishPlayer::doBaseBuilding()
+ 			}
+ 			if (m_buildDelay<1) {
+ 				// processBaseBuilding may reset m_buildDelay.
+-				m_buildDelay = 2*LOGICFRAMES_PER_SECOND; // check again in 2 seconds.
++				// TheSuperHackers @performance Contra_S 13/12/2026 Spread one-second base-building retries across bots.
++				const Int phase = computeUpdatePhase( m_player->getPlayerIndex(), LOGICFRAMES_PER_SECOND );
++				m_buildDelay = LOGICFRAMES_PER_SECOND + phase;
+ 			}
+ 			// Note that this timer gets shortcut when a building is completed.
+ 		}
+@@ -942,7 +1063,9 @@ void AISkirmishPlayer::doTeamBuilding()
+ 			if (m_readyToBuildTeam) {
+ 				processTeamBuilding();
+ 			}
+-			m_teamDelay = 2*LOGICFRAMES_PER_SECOND; // check again in 5 seconds.
++			// TheSuperHackers @performance Contra_S 13/12/2026 Spread repeated team-building checks across bots.
++			const Int phase = computeUpdatePhase( m_player->getPlayerIndex(), 5*LOGICFRAMES_PER_SECOND );
++			m_teamDelay = 5*LOGICFRAMES_PER_SECOND + phase;
+ 			// Note that this timer gets shortcut when a unit or building is completed.
+ 		}
+ 	}
+@@ -955,6 +1078,831 @@ void AISkirmishPlayer::doTeamBuilding()
+ void AISkirmishPlayer::update()
+ {
+ 	AIPlayer::update();
 +	updateBuildingSurvival();
 +	updateArmyAndCoop();
++	updateSupplyExpansion();
++	updateForposts();
++
++	// Contra SX (Етап 5): once the match resolves, write this bot's style outcome to the experience file.
++	// Only when victory/defeat is actually reached, and only once per match (so in-game determinism is kept).
++	if (!m_experienceSaved && TheVictoryConditions != nullptr) {
++		Bool won = TheVictoryConditions->hasAchievedVictory(m_player);
++		Bool lost = TheVictoryConditions->hasBeenDefeated(m_player);
++		if (won || lost) {
++			saveExperience(won ? 1 : 0);
++			m_experienceSaved = TRUE;
++		}
++	}
 +}
 +
 +//----------------------------------------------------------------------------------------------------------
@@ -14423,7 +12624,9 @@ index b68b1df..65fcf23 100644
 +	}
 +	if (now < m_frameToCheckBuildings)
 +		return;
-+	m_frameToCheckBuildings = now + LOGICFRAMES_PER_SECOND;
++	// TheSuperHackers @performance Contra_S 13/12/2026 Spread threatened-building scans across bots.
++	const Int phase = computeUpdatePhase( m_player->getPlayerIndex(), LOGICFRAMES_PER_SECOND );
++	m_frameToCheckBuildings = now + LOGICFRAMES_PER_SECOND + phase;
 +
 +	// Prune dead / sold / healed entries from our threatened tracker
 +	for (Int i = 0; i < MAX_THREATENED_BUILDINGS; ++i) {
@@ -14434,6 +12637,7 @@ index b68b1df..65fcf23 100644
 +			b->getControllingPlayer() != m_player || b->testStatus(OBJECT_STATUS_SOLD)) {
 +			m_threatenedBuildings[i].id = INVALID_ID;
 +			m_threatenedBuildings[i].reactFrame = 0;
++			m_threatenedBuildings[i].decideFrame = 0;
 +		}
 +	}
 +
@@ -14535,8 +12739,19 @@ index b68b1df..65fcf23 100644
 +		const Real noise = GameLogicRandomValueReal(0.70f, 1.30f);
 +		const Bool overwhelmed = (enemyPower > 0) && ((Real)enemyPower * noise > (Real)friendlyPower * 1.1f);
 +
++		// Contra SX (Етап 3.5): after noticing a threat (reactFrame reached), a human still takes 1-3 s to
++		// actually commit to the drastic action (cancel/sell). Skip the action until decideFrame passes.
++		const Bool wantDrastic = (underConstruction) ? (overwhelmed || hpRatio < 0.35f)
++		                                              : (overwhelmed || hpRatio < 0.14f);
++
++		if (wantDrastic && m_threatenedBuildings[slot].decideFrame == 0) {
++			m_threatenedBuildings[slot].decideFrame = now + (UnsignedInt)GameLogicRandomValue(30, 90); // 1-3 s
++		}
++		if (wantDrastic && now < m_threatenedBuildings[slot].decideFrame)
++			continue;
++
 +		if (underConstruction) {
-+			if (overwhelmed || hpRatio < 0.35f) {
++			if (wantDrastic) {
 +				// Fair cancel-construction: same refund & destroy as GameLogic::onCancelConstruction
 +				if (!bldg->testStatus(OBJECT_STATUS_RECONSTRUCTING)) {
 +					m_player->getMoney()->deposit(cost, TRUE, FALSE);
@@ -14544,18 +12759,22 @@ index b68b1df..65fcf23 100644
 +				bldg->kill();
 +				m_threatenedBuildings[slot].id = INVALID_ID;
 +				m_threatenedBuildings[slot].reactFrame = 0;
++				m_threatenedBuildings[slot].decideFrame = 0;
 +			} else {
 +				// Re-check later if still threatened
 +				m_threatenedBuildings[slot].reactFrame = now + 2 * LOGICFRAMES_PER_SECOND;
++				m_threatenedBuildings[slot].decideFrame = 0;
 +			}
 +		} else {
-+			if (overwhelmed || hpRatio < 0.14f) {
++			if (wantDrastic) {
 +				TheBuildAssistant->sellObject(bldg);
 +				m_threatenedBuildings[slot].id = INVALID_ID;
 +				m_threatenedBuildings[slot].reactFrame = 0;
++				m_threatenedBuildings[slot].decideFrame = 0;
 +			} else {
 +				repairStructure(bldg->getID());
 +				m_threatenedBuildings[slot].reactFrame = now + 2 * LOGICFRAMES_PER_SECOND;
++				m_threatenedBuildings[slot].decideFrame = 0;
 +			}
 +		}
 +	}
@@ -14645,6 +12864,60 @@ index b68b1df..65fcf23 100644
 +		}
 +	}
 +
++	// Contra SX (item 3B): is the enemy able to obliterate a gathered army with a super-weapon right now?
++	// Returns TRUE if any enemy player has a READY area-of-effect super-weapon (nuke, scud storm, particle cannon, etc.).
++	// Honest per П.4: only super-weapons in clear shroud (seen by the bot) are counted.
++	// The bot keeps a smaller reserve at home when such a threat exists, to reduce one-strike losses.
++	static Bool csxEnemyHasReadySuperweapon( Player *botPlayer, Int botPlayerIdx )
++	{
++		if (ThePlayerList == nullptr)
++			return FALSE;
++
++		const SpecialPowerType aoeSuperweapons[] = {
++			SPECIAL_NEUTRON_MISSILE,
++			SPECIAL_MISSILE_DEFENDER_LASER_GUIDED_MISSILES,
++			SPECIAL_PARTICLE_UPLINK_CANNON,
++			SPECIAL_SCUD_STORM,
++			SPECIAL_ANTHRAX_BOMB,
++			SPECIAL_DAISY_CUTTER,
++			SPECIAL_NAPALM_STRIKE,
++			SPECIAL_CARPET_BOMB,
++			SPECIAL_CHINA_CARPET_BOMB,
++			SPECIAL_A10_THUNDERBOLT_STRIKE,
++			SPECIAL_ARTILLERY_BARRAGE,
++			SPECIAL_CLUSTER_MINES,
++			SPECIAL_EMP_PULSE,
++			SPECIAL_CRATE_DROP,
++			SPECIAL_BLACK_MARKET_NUKE,
++			SPECIAL_DETONATE_DIRTY_NUKE,
++			SPECIAL_SPECTRE_GUNSHIP,
++			SPECIAL_LAUNCH_BAIKONUR_ROCKET,
++			SPECIAL_BATTLESHIP_BOMBARDMENT
++		};
++		const Int numTypes = (Int)(sizeof(aoeSuperweapons) / sizeof(aoeSuperweapons[0]));
++
++		const Int numPlayers = ThePlayerList->getPlayerCount();
++		for (Int p = 0; p < numPlayers; ++p) {
++			Player *enemy = ThePlayerList->getNthPlayer(p);
++			if (enemy == nullptr || botPlayer->getRelationship(enemy->getDefaultTeam()) != ENEMIES)
++				continue;
++			// Iterate enemy objects: a shroud-clear structure with a ready super-weapon of the AOE kinds counts.
++			for (Object *o = TheGameLogic->getFirstObject(); o; o = o->getNextObject()) {
++				if (o->getControllingPlayer() != enemy || o->isDestroyed() || o->isEffectivelyDead())
++					continue;
++				if (o->getShroudedStatus(botPlayerIdx) != OBJECTSHROUD_CLEAR)
++					continue;
++				for (Int t = 0; t < numTypes; ++t) {
++					SpecialPowerModuleInterface *spm = o->findSpecialPowerModuleInterface( aoeSuperweapons[t] );
++					if (spm && spm->isReady()) {
++						return TRUE;
++					}
++				}
++			}
++		}
++		return FALSE;
++	}
++
 +	struct CsxAllyThreatScan
 +	{
 +		Player *botPlayer;
@@ -14687,6 +12960,60 @@ index b68b1df..65fcf23 100644
 +	}
 +}
 +
++//----------------------------------------------------------------------------------------------------------
++// Contra SX (П.31/П.32): gradually expand to more supply sources, nearest first.
++// A human sees several resource piles and builds on all of them over time (not 20 at once, not one forever).
++// This runs periodically and, each time it fires, queues ONE more supply center on the next nearest free
++// source (findSupplyCenter already skips sources we already serve and prefers the closest to our base), so
++// the bot spreads out naturally instead of parking on a single pile. The cadence scales with difficulty.
++//----------------------------------------------------------------------------------------------------------
++void AISkirmishPlayer::updateSupplyExpansion()
++{
++	if (m_player == nullptr || !m_baseCenterSet)
++		return;
++
++	const UnsignedInt now = TheGameLogic->getFrame();
++	if (m_frameNextSupplyExpansion == 0) {
++		// Stagger the very first check so bots don't all queue at once.
++		m_frameNextSupplyExpansion = now + LOGICFRAMES_PER_SECOND + (UnsignedInt)(m_player->getPlayerIndex() * 5);
++		return;
++	}
++	if (now < m_frameNextSupplyExpansion)
++		return;
++
++	// Difficulty scales how often the bot tries to claim another pile (hard expands faster).
++	UnsignedInt interval = 20 * LOGICFRAMES_PER_SECOND; // medium: ~every 20 s
++	if (m_difficulty == DIFFICULTY_EASY)      interval = 30 * LOGICFRAMES_PER_SECOND;
++	else if (m_difficulty == DIFFICULTY_HARD) interval = 12 * LOGICFRAMES_PER_SECOND;
++	m_frameNextSupplyExpansion = now + interval;
++
++	// Only expand when the economy can afford another center (don't strangle the build queue).
++	if (m_player->getMoney() == nullptr || m_player->getMoney()->countMoney() < 600)
++		return;
++
++	// Find the nearest free source and queue a supply center there. `findSupplyCenter` returns the closest
++	// source that has no own center nearby and enough cash, so repeated calls walk outward naturally.
++	Object *src = findSupplyCenter(1500);
++	if (src == nullptr)
++		return;
++
++	// Reuse the standard scripted action to place a supply center near that source.
++	// Determine the side-specific supply-center building name from the build list.
++	AsciiString supplyTemplateName;
++	Bool foundSupply = FALSE;
++	for (BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext()) {
++		if (info->isSupplyBuilding() && info->getBuildingName().isNotEmpty()) {
++			supplyTemplateName = info->getBuildingName();
++			foundSupply = TRUE;
++			break;
++		}
++	}
++	if (!foundSupply)
++		return;
++
++	buildBySupplies(1500, supplyTemplateName);
++}
++
 +void AISkirmishPlayer::updateArmyAndCoop()
 +{
 +	if (m_player == nullptr || !m_baseCenterSet)
@@ -14698,7 +13025,9 @@ index b68b1df..65fcf23 100644
 +	}
 +	if (now < m_frameToCheckArmy)
 +		return;
-+	m_frameToCheckArmy = now + 4 * LOGICFRAMES_PER_SECOND;
++	// TheSuperHackers @performance Contra_S 13/12/2026 Spread army/co-op scans across bots.
++	const Int phase = computeUpdatePhase( m_player->getPlayerIndex(), 4 * LOGICFRAMES_PER_SECOND );
++	m_frameToCheckArmy = now + 4 * LOGICFRAMES_PER_SECOND + phase;
 +
 +	Region3D mapExtent;
 +	TheTerrainLogic->getExtent(&mapExtent);
@@ -14744,7 +13073,17 @@ index b68b1df..65fcf23 100644
 +	}
 +
 +	// --- Item 6B: Share surplus money with a struggling human ally (fair zero-sum transfer) ---
-+	if (now >= m_frameNextAllyCash && ThePlayerList && m_player->getMoney() && m_player->getMoney()->countMoney() >= 6500) {
++	// Contra SX (Етап 4 прод.): добрий бот ділиться охочіше — нижчий поріг запасів, більший подарунок, частіше.
++	UnsignedInt shareThreshold = 6500;
++	UnsignedInt shareCooldown = 45 * LOGICFRAMES_PER_SECOND;
++	Int shareAmountLow = 1000, shareAmountHigh = 1500;
++	if (m_kind) {
++		shareThreshold = 4000;
++		shareCooldown = 30 * LOGICFRAMES_PER_SECOND;
++		shareAmountLow = 1500;
++		shareAmountHigh = 2000;
++	}
++	if (now >= m_frameNextAllyCash && ThePlayerList && m_player->getMoney() && m_player->getMoney()->countMoney() >= shareThreshold) {
 +		const Int numPlayers = ThePlayerList->getPlayerCount();
 +		for (Int p = 0; p < numPlayers; ++p) {
 +			Player *ally = ThePlayerList->getNthPlayer(p);
@@ -14753,12 +13092,12 @@ index b68b1df..65fcf23 100644
 +			if (m_player->getRelationship(ally->getDefaultTeam()) != ALLIES)
 +				continue;
 +			if (ally->getMoney() && ally->getMoney()->countMoney() < 1500) {
-+				const UnsignedInt gift = (m_player->getMoney()->countMoney() >= 10000) ? 1500 : 1000;
++				const UnsignedInt gift = (m_player->getMoney()->countMoney() >= 10000) ? (UnsignedInt)shareAmountHigh : (UnsignedInt)shareAmountLow;
 +				const UnsignedInt sent = m_player->getMoney()->withdraw(gift, FALSE);
 +				if (sent > 0) {
 +					ally->getMoney()->deposit(sent, TRUE, FALSE);
 +				}
-+				m_frameNextAllyCash = now + 45 * LOGICFRAMES_PER_SECOND;
++				m_frameNextAllyCash = now + shareCooldown;
 +				break;
 +			}
 +		}
@@ -14870,9 +13209,14 @@ index b68b1df..65fcf23 100644
 +		}
 +
 +		if (allyScan.found) {
++			// Contra SX: send help only when we still have a meaningful reserve (don't strip the base while it's needed).
 +			Int toSend = scan.idleBaseCount / 2;
 +			if (toSend < 3) toSend = 3;
 +			if (toSend > 8) toSend = 8;
++			Int reserveKeep = (m_difficulty == DIFFICULTY_HARD) ? 4 : 6;
++			Int maxSend = scan.idleBaseCount - reserveKeep;
++			if (maxSend < 0) maxSend = 0;
++			if (toSend > maxSend) toSend = maxSend;
 +			if (toSend > scan.idleBaseCount) toSend = scan.idleBaseCount;
 +			Int sent = 0;
 +			for (Int i = 0; i < scan.idleBaseCount && sent < toSend; ++i) {
@@ -14888,14 +13232,23 @@ index b68b1df..65fcf23 100644
 +	}
 +
 +	// --- Item 3B: Push surplus idle units above reserve cap into active combat/scouting ---
-+	Int reserveCap = 10;
-+	if (m_difficulty == DIFFICULTY_EASY) reserveCap = 14;
-+	else if (m_difficulty == DIFFICULTY_HARD) reserveCap = 8;
++	// Contra SX: lower reserve + smaller trigger gap so units leave the base sooner and in larger waves.
++	Int reserveCap = 6;
++	if (m_difficulty == DIFFICULTY_EASY) reserveCap = 8;
++	else if (m_difficulty == DIFFICULTY_HARD) reserveCap = 4;
 +	reserveCap += GameLogicRandomValue(-1, 2);
 +
-+	if (!ownBaseUnderAttack && scan.idleBaseCount >= reserveCap + 4) {
++	// Contra SX (П.6/П.21): dynamic reserve — when the enemy has a READY area-of-effect super-weapon,
++	// keep fewer units sitting at home (a smaller target for a single strike) and push more out.
++	if (!ownBaseUnderAttack && csxEnemyHasReadySuperweapon(m_player, playerIdx)) {
++		reserveCap -= 2;
++		if (reserveCap < 2) reserveCap = 2;
++	}
++
++	if (!ownBaseUnderAttack && scan.idleBaseCount >= reserveCap + 2) {
 +		Int squadSize = scan.idleBaseCount - reserveCap;
-+		if (squadSize > 8) squadSize = 8;
++		if (squadSize < 4) squadSize = 4;
++		if (squadSize > 12) squadSize = 12;
 +
 +		// Fair target selection: prefer nearest visible enemy; otherwise attack-move toward a distant map point to scout & engage
 +		Bool hasTarget = false;
@@ -14974,8 +13327,9 @@ index b68b1df..65fcf23 100644
 +	}
 +
 +	// --- Item 3A: Anti-clump dispersion around base perimeter ---
-+	if (scan.idleBaseCount >= 6) {
-+		// Find a tightly clumped group (>=5 idle units within 110 world units of one unit)
++	// Contra SX: spread idle units wider so a single super-weapon / air strike no longer wipes the group.
++	if (scan.idleBaseCount >= 4) {
++		// Find a tightly clumped group (>=3 idle units within 110 world units of one unit)
 +		Int clumpAnchor = -1;
 +		Int clumpMembers[16];
 +		Int clumpCount = 0;
@@ -14995,21 +13349,21 @@ index b68b1df..65fcf23 100644
 +					clumpMembers[clumpCount++] = j;
 +				}
 +			}
-+			if (clumpCount >= 5) {
++			if (clumpCount >= 3) {
 +				clumpAnchor = i;
 +			}
 +		}
 +
 +		if (clumpAnchor >= 0) {
-+			// Spread up to 4 units from the clump to 2-3 perimeter guard spots
++			// Spread up to 6 units from the clump to wide perimeter guard spots.
 +			Int moved = 0;
-+			const Int toMove = (clumpCount - 2 < 4) ? (clumpCount - 2) : 4;
++			const Int toMove = (clumpCount - 2 < 6) ? (clumpCount - 2) : 6;
 +			for (Int k = 0; k < clumpCount && moved < toMove; ++k) {
 +				Object *u = TheGameLogic->findObjectByID(scan.idleBaseUnits[clumpMembers[k]]);
 +				if (u == nullptr || u->getAI() == nullptr)
 +					continue;
 +				const Real angle = GameLogicRandomValueReal(0.0f, 6.2831853f);
-+				const Real dist = GameLogicRandomValueReal(baseR * 0.70f, baseR * 1.15f);
++				const Real dist = GameLogicRandomValueReal(baseR * 0.45f, baseR * 1.30f);
 +				Coord3D post;
 +				post.x = m_baseCenter.x + WWMath::Cos(angle) * dist;
 +				post.y = m_baseCenter.y + WWMath::Sin(angle) * dist;
@@ -15025,226 +13379,413 @@ index b68b1df..65fcf23 100644
 +			}
 +		}
 +	}
-+}
+ }
+ 
+ //----------------------------------------------------------------------------------------------------------
+@@ -1071,6 +2019,375 @@ void AISkirmishPlayer::adjustBuildList(BuildListInfo *list)
+  * Find any things that build stuff & add them to the build list.  Then build any initially built
+  * buildings.
+  */
++//----------------------------------------------------------------------------------------------------------
++// Contra SX (Етап 3.1): once per map, find supply sources that are CONTESTED (closer to the enemy than to
++// us) and remember up to MAX_FORPOST_CANDIDATES of them as candidates worth fortifying with a forward post.
++// Deterministic: iterates objects in engine order and only uses distance (no randomness beyond the map seed).
++//----------------------------------------------------------------------------------------------------------
 +
 +//----------------------------------------------------------------------------------------------------------
-+/**
-+ * Adjusts the build list to match the starting position.
-+ */
-+void AISkirmishPlayer::adjustBuildList(BuildListInfo *list)
++// Contra SX (Етап 5, крок 1): a tiny persistent learning file. Format is a single ASCII line:
++//   style_wins=W0 W1 W2
++// where Wk is how many times each forpost style (balanced/defensive/expansive) won past matches.
++// Read-only here for now: it only nudges the style toward the historically most successful one, and it
++// never writes during a match (so it never changes the in-game deterministic sequence). The write happens
++// only when a match ends (saveExperience), which is wired once a reliable end-of-match hook exists.
++//----------------------------------------------------------------------------------------------------------
++void AISkirmishPlayer::loadExperience()
 +{
-+	Bool foundStart = false;
-+	Coord3D startPos;
++	if (TheGameLogic == nullptr || TheGameLogic->getGameMode() != GAME_SKIRMISH)
++		return;
 +
-+	// Find our command center location.
-+	Object *obj;
-+	for( obj = TheGameLogic->getFirstObject(); obj; obj = obj->getNextObject() )
-+	{
++	FILE *f = fopen("Contra_S\\AI_Experience.dat", "rb");
++	if (f == nullptr)
++		return;
++	Int w[3] = { 0, 0, 0 };
++	int got = fscanf(f, "style_wins=%d %d %d", &w[0], &w[1], &w[2]);
++	fclose(f);
++	if (got != 3)
++		return;
++	// Prefer the historically most successful style when there is a clear, deterministic leader.
++	Int best = 0;
++	if (w[1] > w[best]) best = 1;
++	if (w[2] > w[best]) best = 2;
++	if (w[best] > 0)
++		m_forpostStyle = (ForpostStyle)best;
++}
 +
-+		Player *owner = obj->getControllingPlayer();
-+		if (owner==m_player) {
-+			// See if it's a command center.
-+			if (obj->isKindOf(KINDOF_COMMANDCENTER)) {
-+				foundStart = true;
-+				startPos = *obj->getPosition();
-+				m_player->onStructureUndone(obj);
-+				TheAI->pathfinder()->removeObjectFromPathfindMap(obj);
-+				TheGameLogic->destroyObject(obj);
-+				break;
++void AISkirmishPlayer::saveExperience(Int won)
++{
++	if (TheGameLogic == nullptr || TheGameLogic->getGameMode() != GAME_SKIRMISH)
++		return;
++
++	// Read existing counts, bump the one this bot's style used, and write back (only called at match end).
++	Int w[3] = { 0, 0, 0 };
++	FILE *f = fopen("Contra_S\\AI_Experience.dat", "rb");
++	if (f != nullptr) {
++		int got = fscanf(f, "style_wins=%d %d %d", &w[0], &w[1], &w[2]);
++		fclose(f);
++		if (got != 3) { w[0] = w[1] = w[2] = 0; }
++	}
++	if (won && m_forpostStyle >= STYLE_BALANCED && m_forpostStyle <= STYLE_EXPANSIVE)
++		w[(Int)m_forpostStyle] += 1;
++	f = fopen("Contra_S\\AI_Experience.dat", "wb");
++	if (f != nullptr) {
++		fprintf(f, "style_wins=%d %d %d", w[0], w[1], w[2]);
++		fclose(f);
++	}
++}
++
++void AISkirmishPlayer::computeMapFeatures()
++{
++	m_forpostCandidateCount = 0;
++	if (m_player == nullptr || !m_baseCenterSet)
++		return;
++
++	// Contra SX (Етап 3.6): pick a strategic style once, deterministically (seeded), so different bots
++	// behave differently. 0=balanced, 1=defensive (closer, fewer), 2=expansive (farther, more).
++	m_forpostStyle = (ForpostStyle)GameLogicRandomValue(0, 2);
++	// Contra SX (Етап 5): nudge the style toward the historically most successful one (skip if no file).
++	loadExperience();
++	// Contra SX (Етап 4): personality (independent of style) — 0=balanced, 1=cautious, 2=aggressive.
++	m_personality = (Personality)GameLogicRandomValue(0, 2);
++	// Contra SX (Етап 4 прод.): kindness / fairness traits, deterministic.
++	m_kind = (GameLogicRandomValue(0, 1) == 1);
++	m_fair = (GameLogicRandomValue(0, 1) == 1);
++	m_cunning = (GameLogicRandomValue(0, 1) == 1);
++
++	// Find the nearest enemy structure center visible to the bot's relationship map. This works for
++	// 1v1 and team matches without relying on a single scripted/skirmish enemy player.
++	Player *enemy = nullptr;
++	Coord3D enemyCenter;
++	enemyCenter.zero();
++	Real enemyDistanceSqr = 1e30f;
++	if (ThePlayerList != nullptr) {
++		for (Int p = 0; p < ThePlayerList->getPlayerCount(); ++p) {
++			Player *candidate = ThePlayerList->getNthPlayer(p);
++			if (candidate == nullptr || candidate == m_player)
++				continue;
++			if (m_player->getRelationship(candidate->getDefaultTeam()) != ENEMIES)
++				continue;
++			Region2D bounds;
++			getPlayerStructureBounds(&bounds, candidate->getPlayerIndex());
++			Coord3D center;
++			center.set((bounds.lo.x + bounds.hi.x) * 0.5f,
++			           (bounds.lo.y + bounds.hi.y) * 0.5f, 0);
++			const Real dx = center.x - m_baseCenter.x;
++			const Real dy = center.y - m_baseCenter.y;
++			const Real dSqr = dx * dx + dy * dy;
++			if (dSqr < enemyDistanceSqr) {
++				enemyDistanceSqr = dSqr;
++				enemy = candidate;
++				enemyCenter = center;
 +			}
 +		}
 +	}
-+	if (!foundStart) {
-+		DEBUG_LOG(("Couldn't find starting command center for ai player."));
++	if (enemy == nullptr)
++		return;
++
++	// Pass 1: collect strategic points: contested supplies, bridges and local terrain peaks.
++	Coord3D candidates[MAX_FORPOST_CANDIDATES * 3];
++	Int candidateCount = 0;
++
++	for (Object *obj = TheGameLogic->getFirstObject(); obj; obj = obj->getNextObject()) {
++		if (obj->isDestroyed() || obj->isEffectivelyDead())
++			continue;
++
++		Bool addCandidate = FALSE;
++		if (obj->isKindOf(KINDOF_SUPPLY_SOURCE) && obj->getControllingPlayer() != m_player) {
++			const Coord3D *p = obj->getPosition();
++			const Real dxUs = p->x - m_baseCenter.x, dyUs = p->y - m_baseCenter.y;
++			const Real dUsSqr = dxUs * dxUs + dyUs * dyUs;
++			const Real dxEn = p->x - enemyCenter.x, dyEn = p->y - enemyCenter.y;
++			const Real dEnSqr = dxEn * dxEn + dyEn * dyEn;
++			addCandidate = (dEnSqr <= dUsSqr);
++		} else if (obj->isKindOf(KINDOF_BRIDGE)) {
++			addCandidate = TRUE;
++		}
++
++		if (addCandidate && candidateCount < (Int)(sizeof(candidates) / sizeof(candidates[0])))
++			candidates[candidateCount++] = *obj->getPosition();
++	}
++
++	// Add local terrain peaks in the corridor between the bot's and enemy's bases.
++	Region3D mapExtent;
++	TheTerrainLogic->getExtent(&mapExtent);
++	const Real step = 240.0f;
++	const Real startX = (m_baseCenter.x < enemyCenter.x) ? m_baseCenter.x : enemyCenter.x;
++	const Real endX = (m_baseCenter.x > enemyCenter.x) ? m_baseCenter.x : enemyCenter.x;
++	const Real startY = (m_baseCenter.y < enemyCenter.y) ? m_baseCenter.y : enemyCenter.y;
++	const Real endY = (m_baseCenter.y > enemyCenter.y) ? m_baseCenter.y : enemyCenter.y;
++	for (Real x = startX; x <= endX && candidateCount < (Int)(sizeof(candidates) / sizeof(candidates[0])); x += step) {
++		for (Real y = startY; y <= endY && candidateCount < (Int)(sizeof(candidates) / sizeof(candidates[0])); y += step) {
++			if (x < mapExtent.lo.x || x > mapExtent.hi.x || y < mapExtent.lo.y || y > mapExtent.hi.y)
++				continue;
++			const Real centerHeight = TheTerrainLogic->getGroundHeight(x, y);
++			const Real leftHeight = TheTerrainLogic->getGroundHeight(x - step, y);
++			const Real rightHeight = TheTerrainLogic->getGroundHeight(x + step, y);
++			const Real downHeight = TheTerrainLogic->getGroundHeight(x, y - step);
++			const Real upHeight = TheTerrainLogic->getGroundHeight(x, y + step);
++			if (centerHeight > leftHeight + 8.0f && centerHeight > rightHeight + 8.0f
++				&& centerHeight > downHeight + 8.0f && centerHeight > upHeight + 8.0f) {
++				Coord3D peak;
++				peak.set(x, y, centerHeight);
++				candidates[candidateCount++] = peak;
++			}
++		}
++	}
++
++	// Pass 2: keep the nearest strategic points for defensive bots and farther points for expansive bots.
++	for (Int i = 0; i < candidateCount && m_forpostCandidateCount < MAX_FORPOST_CANDIDATES; ++i) {
++		Int best = i;
++		Real bestScore = 1e30f;
++		for (Int j = i; j < candidateCount; ++j) {
++			const Real dxBase = candidates[j].x - m_baseCenter.x;
++			const Real dyBase = candidates[j].y - m_baseCenter.y;
++			const Real baseDistance = dxBase * dxBase + dyBase * dyBase;
++			const Real dxEnemy = candidates[j].x - enemyCenter.x;
++			const Real dyEnemy = candidates[j].y - enemyCenter.y;
++			const Real enemyDistance = dxEnemy * dxEnemy + dyEnemy * dyEnemy;
++			Real score = baseDistance;
++			if (m_forpostStyle == STYLE_DEFENSIVE)
++				score = baseDistance;
++			else if (m_forpostStyle == STYLE_EXPANSIVE)
++				score = enemyDistance;
++			else
++				score = 0.5f * baseDistance + 0.5f * enemyDistance;
++			if (score < bestScore) {
++				best = j;
++				bestScore = score;
++			}
++		}
++		if (best != i) {
++			Coord3D tmp = candidates[i];
++			candidates[i] = candidates[best];
++			candidates[best] = tmp;
++		}
++		m_forpostCandidates[m_forpostCandidateCount++] = candidates[i];
++	}
++}
++
++//----------------------------------------------------------------------------------------------------------
++// Contra SX (Етап 3.2/3.3): over time, send a small guard squad to each contested supply source so the bot
++// fights for the pile instead of leaving it free. One source is fortified per interval (nearest first), and
++// only when the economy can afford it. Squads are pulled from idle combat units already on the base.
++//----------------------------------------------------------------------------------------------------------
++void AISkirmishPlayer::updateForposts()
++{
++	if (m_player == nullptr || m_forpostCandidateCount == 0)
++		return;
++
++	const UnsignedInt now = TheGameLogic->getFrame();
++	if (m_frameNextForpost == 0) {
++		m_frameNextForpost = now + 6 * LOGICFRAMES_PER_SECOND + (UnsignedInt)(m_player->getPlayerIndex() * 7);
 +		return;
 +	}
-+	// Find the location of the command center in the build list.
-+	Bool foundInBuildList = false;
-+	Coord3D buildPos;
-+	BuildListInfo *cur = list;
-+	while (cur) {
-+		const ThingTemplate *tTemplate = TheThingFactory->findTemplate(cur->getTemplateName());
-+		if (tTemplate && tTemplate->isKindOf(KINDOF_COMMANDCENTER)) {
-+			foundInBuildList = true;
-+			buildPos = *cur->getLocation();
-+			cur->setInitiallyBuilt(true);
-+		}
-+		cur = cur->getNext();
-+	}
-+	Region3D bounds;
-+	TheTerrainLogic->getMaximumPathfindExtent(&bounds);
-+	/* calculate section of 3x3 grid:
-+		6 7 8
-+		3 4 5
-+		0 1 2 */
++	if (now < m_frameNextForpost)
++		return;
 +
-+	Int gridIndex = 0;
-+	if (startPos.x > bounds.lo.x + bounds.width()/3) {
-+		gridIndex++;
-+	}
-+	if (startPos.x > bounds.lo.x + 2*bounds.width()/3) {
-+		gridIndex++;
-+	}
++	UnsignedInt interval = 25 * LOGICFRAMES_PER_SECOND;
++	if (m_difficulty == DIFFICULTY_EASY)      interval = 35 * LOGICFRAMES_PER_SECOND;
++	else if (m_difficulty == DIFFICULTY_HARD) interval = 15 * LOGICFRAMES_PER_SECOND;
++	// Contra SX (Етап 3.6): style shifts cadence — defensive expands slower, expansive faster.
++	if (m_forpostStyle == STYLE_DEFENSIVE) interval += 8 * LOGICFRAMES_PER_SECOND;
++	else if (m_forpostStyle == STYLE_EXPANSIVE) interval -= 6 * LOGICFRAMES_PER_SECOND;
++	if (interval < 10 * LOGICFRAMES_PER_SECOND) interval = 10 * LOGICFRAMES_PER_SECOND;
 +
-+	if (startPos.y > bounds.lo.y + bounds.height()/3) {
-+		gridIndex+=3;
++	// Contra SX (Етап 4 прод.): human quirks — fatigue, motivational bursts, occasional silliness.
++	// Approximate match length in seconds (tracked each check) for "fatigue".
++	m_matchSecondsSeen += interval / LOGICFRAMES_PER_SECOND;
++
++	// П.40 "втома": after a long match the bot slows a bit (longer gaps), with the odd burst back.
++	if (m_matchSecondsSeen > 1800) { // ~30 min
++		interval += 6 * LOGICFRAMES_PER_SECOND;
++		// "сплеск мотивації": every so often it snaps back to a faster pace for one cycle.
++		if ((m_matchSecondsSeen / 60) % 9 == 0)
++			interval -= 8 * LOGICFRAMES_PER_SECOND;
 +	}
-+	if (startPos.y > bounds.lo.y + 2*bounds.height()/3) {
-+		gridIndex+=3;
++	if (interval < 10 * LOGICFRAMES_PER_SECOND) interval = 10 * LOGICFRAMES_PER_SECOND;
++	m_frameNextForpost = now + interval;
++
++	// П.42 "дурні рішення": rarely (deterministic, seeded) send the guard to a distant "scout" spot instead
++	// of the contested source, throwing the opponent off (or being a little silly). We handle it below by
++	// overriding guardPos when the dice land on it.
++	const Bool erraticMove = (GameLogicRandomValue(0, 24) == 0);
++
++	// Don't fortify when broke.
++	if (m_player->getMoney() == nullptr || m_player->getMoney()->countMoney() < 700)
++		return;
++
++	// Pick the first candidate. Rotate it to the back so the next interval moves to the next source.
++	const Coord3D target = m_forpostCandidates[0];
++	const Int lostCount = m_forpostLostCount[0];
++	for (Int i = 0; i < m_forpostCandidateCount - 1; ++i) {
++		m_forpostCandidates[i] = m_forpostCandidates[i + 1];
++		m_forpostLostCount[i] = m_forpostLostCount[i + 1];
 +	}
++	m_forpostCandidates[m_forpostCandidateCount - 1] = target;
++	m_forpostLostCount[m_forpostCandidateCount - 1] = lostCount;
 +
-+	Real angle = 0;
-+	if (TheAI->getAiData()->m_rotateSkirmishBases) {
-+		switch (gridIndex) {
-+			case 0 : angle = 0; break;
-+			case 1 : angle = PI/4; break;// 45 degrees.
-+			case 2 : angle = PI/2; break; // 90 degrees;
-+			case 3 : angle = -PI/4; break; // -45 degrees.
-+			case 4 : angle = 0; break;
-+			case 5 : angle = 3*PI/4; break; // 135 degrees.
-+			case 6 : angle = -PI/2; break; // -90 degrees;
-+			case 7 : angle = -3*PI/4; break; // -135 degrees.
-+			case 8 : angle = PI; break; // 180 degrees.
-+		}
-+	}
++	Coord3D guardPos = target;
++	guardPos.z = TheTerrainLogic->getGroundHeight(guardPos.x, guardPos.y);
 +
-+	angle += 3*PI/4;
-+
-+	Real s = WWMath::Sin(angle);
-+	Real c = WWMath::Cos(angle);
-+
-+	cur = list;
-+	while (cur) {
-+		const ThingTemplate *tTemplate = TheThingFactory->findTemplate(list->getTemplateName());
-+		if (tTemplate && tTemplate->isKindOf(KINDOF_COMMANDCENTER)) {
-+			foundInBuildList = true;
-+			Coord3D curPos = *cur->getLocation();
-+			// Transform to new coords.
-+			curPos.x -= buildPos.x;
-+			curPos.y -= buildPos.y;
-+			Real newX = curPos.x*c - curPos.y*s;
-+			Real newY = curPos.y*c + curPos.x*s;
-+			curPos.x = newX + startPos.x;
-+			curPos.y = newY + startPos.y;
-+			cur->setLocation(curPos);
-+			cur->setAngle(cur->getAngle());
-+		}
-+		cur = cur->getNext();
++	// Contra SX (Етап 4, П.42): occasionally make a silly/erratic move — offset the guard point a random
++	// amount so the bot doesn't always park exactly on the source (a little unpredictable, like a human).
++	if (erraticMove) {
++		const Real jx = GameLogicRandomValueReal(-90.0f, 90.0f);
++		const Real jy = GameLogicRandomValueReal(-90.0f, 90.0f);
++		guardPos.x += jx;
++		guardPos.y += jy;
++		guardPos.z = TheTerrainLogic->getGroundHeight(guardPos.x, guardPos.y);
 +	}
 +
-+}
-+
-+
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * Find any things that build stuff & add them to the build list.  Then build any initially built
-+ * buildings.
-+ */
-+void AISkirmishPlayer::newMap()
-+{
-+
-+	/* Get our proper build list. */
-+	AsciiString mySide = m_player->getSide();
-+	DEBUG_LOG(("AI Player side is %s", mySide.str()));
-+	const AISideBuildList *build = TheAI->getAiData()->m_sideBuildLists;
-+	while (build) {
-+		if (build->m_side == mySide) {
-+			BuildListInfo *buildList = build->m_buildList->duplicate();
-+			adjustBuildList(buildList); // adjust to  our start position.
-+			m_player->setBuildList(buildList);
-+			computeCenterAndRadiusOfBase(&m_baseCenter, &m_baseRadius);
++	// --- Етап 3.4: risk/retreat. If there is a visible enemy near this source, count it as a loss and,
++	// after two losses, drop this point (retreat to the previous line). ---
++	const Int playerIdx = m_player->getPlayerIndex();
++	Bool threatened = FALSE;
++	SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(&guardPos, 300.0f, FROM_CENTER_2D, nullptr);
++	if (iter) {
++		MemoryPoolObjectHolder hold(iter);
++		for (Object *other = iter->first(); other; other = iter->next()) {
++			if (other->isDestroyed() || other->isEffectivelyDead() || !other->isKindOf(KINDOF_CAN_ATTACK))
++				continue;
++			if (m_player->getRelationship(other->getTeam()) != ENEMIES)
++				continue;
++			if (other->getShroudedStatus(playerIdx) != OBJECTSHROUD_CLEAR)
++				continue;
++			threatened = TRUE;
 +			break;
 +		}
-+		build = build->m_next;
 +	}
-+	DEBUG_ASSERTLOG(build!=nullptr, ("Couldn't find build list for skirmish player."));
++	if (threatened) {
++		const Int newLost = lostCount + 1;
++		m_forpostLostCount[m_forpostCandidateCount - 1] = newLost;
++		// Contra SX (Етап 4): personality shifts how many losses it takes to give up a forpost —
++		// cautious retreats after 1, balanced after 2, aggressive holds on until 3.
++		Int giveUpAfter = 2;
++		if (m_personality == PERSONA_CAUTIOUS)  giveUpAfter = 1;
++		else if (m_personality == PERSONA_AGGRESSIVE) giveUpAfter = 3;
++		if (newLost >= giveUpAfter) {
++			// Give up this contested source: shrink the list (drop the just-rotated last entry).
++			--m_forpostCandidateCount;
++			return;
++		}
++	}
 +
-+	// Build any with the initially built flag.
-+	for( BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext() )
-+	{
-+		AsciiString name = info->getTemplateName();
-+		if (name.isEmpty()) continue;
-+		const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( name );
-+		if (!bldgPlan) {
-+			DEBUG_LOG(("*** ERROR - Build list building '%s' doesn't exist.", name.str()));
++	// --- Етап 3.2/3.3: gather idle ground combat units to guard the source. ---
++	// Contra SX (Етап 3.6): style shifts squad size — defensive sends a bigger guard, expansive a leaner one.
++	Int maxSquad = 3;
++	if (m_forpostStyle == STYLE_DEFENSIVE) maxSquad = 5;
++	else if (m_forpostStyle == STYLE_EXPANSIVE) maxSquad = 2;
++	// Contra SX (Етап 4): personality also nudges guard size — aggressive sends a bigger squad, cautious a smaller one.
++	if (m_personality == PERSONA_AGGRESSIVE) maxSquad += 1;
++	else if (m_personality == PERSONA_CAUTIOUS) maxSquad -= 1;
++	// Contra SX (Етап 4 прод.): добрий/справедливий бот не "зливає" весь idle-надлишок в одну точку —
++	// справедливий тримає менший загін на цей форпост, лишаючи резерв на інші напрями.
++	if (m_fair && maxSquad > 3) maxSquad = 3;
++	if (maxSquad < 1) maxSquad = 1;
++	if (maxSquad > 8) maxSquad = 8;
++	Object *squad[8];
++	Int squadCount = 0;
++
++	for (Object *obj = TheGameLogic->getFirstObject(); obj && squadCount < maxSquad; obj = obj->getNextObject()) {
++		if (obj->getControllingPlayer() != m_player) continue;
++		if (obj->isDestroyed() || obj->isEffectivelyDead() || obj->isContained()) continue;
++		if (!obj->isKindOf(KINDOF_CAN_ATTACK) || obj->isKindOf(KINDOF_AIRCRAFT) || obj->isKindOf(KINDOF_HARVESTER)) continue;
++		if (obj->isKindOf(KINDOF_DOZER)) continue;
++		AIUpdateInterface *ai = obj->getAI();
++		if (ai == nullptr || !ai->isIdle()) continue;
++		squad[squadCount++] = obj;
++	}
++
++	if (squadCount == 0)
++		return;
++
++	Int sent = 0;
++	for (Int i = 0; i < squadCount; ++i) {
++		AIUpdateInterface *ai = squad[i]->getAI();
++		if (ai == nullptr) continue;
++		if (!TheAI->pathfinder()->clientSafeQuickDoesPathExist(ai->getLocomotorSet(), squad[i]->getPosition(), &guardPos))
 +			continue;
++		ai->aiGuardPosition(&guardPos, GUARDMODE_NORMAL, CMD_FROM_AI);
++		sent++;
++	}
++
++	// Contra SX (Етап 4, П.19): хитрий бот інколи посилає ОДНОГО юніта на відволікаючу точку (блеф),
++	// щоб суперник гадав, де справжня ціль. Детерміновано із зерна.
++	if (m_cunning && squadCount >= 2 && (GameLogicRandomValue(0, 3) == 0)) {
++		Coord3D feint = guardPos;
++		feint.x += GameLogicRandomValueReal(-220.0f, 220.0f);
++		feint.y += GameLogicRandomValueReal(-220.0f, 220.0f);
++		feint.z = TheTerrainLogic->getGroundHeight(feint.x, feint.y);
++		AIUpdateInterface *fai = squad[0]->getAI();
++		if (fai != nullptr &&
++			TheAI->pathfinder()->clientSafeQuickDoesPathExist(fai->getLocomotorSet(), squad[0]->getPosition(), &feint)) {
++			fai->aiGuardPosition(&feint, GUARDMODE_NORMAL, CMD_FROM_AI);
 +		}
-+		if (info->isInitiallyBuilt()) {
-+			buildStructureNow(bldgPlan, info);
-+		} else {
-+			info->incrementNumRebuilds(); // the initial build in the normal build list consumes a rebuild, so add one.
++	}
++
++	// --- Етап 3.3 (продовження): also place a base-defense structure AT the contested source.
++	// Defense before production, per the plan. Reuses the priority build list (like buildBySupplies). ---
++	if (sent > 0) {
++		const AISideInfo *resInfo = TheAI->getAiData()->m_sideInfo;
++		AsciiString defenseName;
++		while (resInfo) {
++			if (resInfo->m_side == m_player->getSide()) {
++				defenseName = resInfo->m_baseDefenseStructure1;
++				break;
++			}
++			resInfo = resInfo->m_next;
++		}
++		if (defenseName.isNotEmpty()) {
++			const ThingTemplate *defTemplate = TheThingFactory->findTemplate(defenseName);
++			if (defTemplate) {
++				Coord3D defPos = guardPos;
++				Real defAngle = defTemplate->getPlacementViewAngle();
++				m_player->addToPriorityBuildList(defenseName, &defPos, defAngle);
++			}
 +		}
 +	}
 +}
 +
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * Queues up a dozer.
-+ */
-+void AISkirmishPlayer::queueDozer()
-+{
-+	AIPlayer::queueDozer();
-+}
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * Finds a dozer that isn't building or collecting resources.
-+ */
-+Object * AISkirmishPlayer::findDozer( const Coord3D *pos )
-+{
+ void AISkirmishPlayer::newMap()
+ {
+ 
+@@ -1084,6 +2401,7 @@ void AISkirmishPlayer::newMap()
+ 			adjustBuildList(buildList); // adjust to  our start position.
+ 			m_player->setBuildList(buildList);
+ 			computeCenterAndRadiusOfBase(&m_baseCenter, &m_baseRadius);
++			computeMapFeatures(); // Contra SX (Етап 3.1): contested sources for fortification
+ 			break;
+ 		}
+ 		build = build->m_next;
+@@ -1123,6 +2441,7 @@ void AISkirmishPlayer::queueDozer()
+  */
+ Object * AISkirmishPlayer::findDozer( const Coord3D *pos )
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::findDozer");
-+	return AIPlayer::findDozer(pos);
-+}
-+
-+
-+//----------------------------------------------------------------------------------------------------------
-+/**
-+ * Find a good spot to fire a superweapon.
-+ */
-+Bool AISkirmishPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
-+{
+ 	return AIPlayer::findDozer(pos);
+ }
+ 
+@@ -1133,6 +2452,7 @@ Object * AISkirmishPlayer::findDozer( const Coord3D *pos )
+  */
+ Bool AISkirmishPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
+ {
 +	CSX_PROF_NAMED("BOT AISkirmishPlayer::computeSuperweaponTarget");
-+
-+	Region2D bounds;
-+	getPlayerStructureBounds(&bounds, playerNdx);
-+
-+	if( power->getSpecialPowerType() == SPECIAL_CLUSTER_MINES || power->getSpecialPowerType() == NUKE_SPECIAL_CLUSTER_MINES )
-+	{
-+		// hackus brutus - mine the entrances to our base.
-+		AsciiString pathLabel;
-+		Int mode = GameLogicRandomValue(0, 2);
-+		if (mode==1) {
-+				pathLabel.format("%s%d", SKIRMISH_FLANK, m_player->getMpStartIndex()+1);
-+		}	else if (mode==2) {
-+				pathLabel.format("%s%d", SKIRMISH_BACKDOOR, m_player->getMpStartIndex()+1);
-+		}	else {
-+			pathLabel.format("%s%d", SKIRMISH_CENTER, m_player->getMpStartIndex()+1);
-+		}
-+
-+		Coord3D goalPos = m_baseCenter;
-+		Waypoint *way = TheTerrainLogic->getClosestWaypointOnPath( &goalPos, pathLabel );
-+		if (way) {
-+			goalPos = *way->getLocation();
-+		} else {
-+			Region2D bounds;
-+			getPlayerStructureBounds(&bounds, getMyEnemyPlayerIndex());
-+			goalPos.x = bounds.lo.x + bounds.width()/2;
-+			goalPos.y = bounds.lo.y + bounds.height()/2;
-+		}
-+		Coord2D offset;
-+		offset.x = goalPos.x-m_baseCenter.x;
-+		offset.y = goalPos.y-m_baseCenter.y;
-+		offset.normalize();
-+		offset.x *= m_baseRadius;
-+		offset.y *= m_baseRadius;
-+		*retPos = m_baseCenter;
-+		retPos->x += offset.x;
-+		retPos->y += offset.y;
-+		retPos->z = TheTerrainLogic->getGroundHeight(retPos->x, retPos->y);
-+		return TRUE;
-+	}
-+
+ 
+ 	Region2D bounds;
+ 	getPlayerStructureBounds(&bounds, playerNdx);
+@@ -1173,6 +2493,125 @@ Bool AISkirmishPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *powe
+ 		return TRUE;
+ 	}
+ 
 +	// Contra SX (item 37 + fair fog-of-war): smart offensive superweapon/strike targeting.
 +	// Scores scouted enemy clusters: prioritizes clumped tanks/vehicles, superweapons, economy/supply,
 +	// and power plants when the target player is low on power. Never blindly targets unvisited shroud.
@@ -15364,68 +13905,82 @@ index b68b1df..65fcf23 100644
 +		}
 +	}
 +
-+	return AIPlayer::computeSuperweaponTarget(power, retPos, playerNdx, weaponRadius);
+ 	return AIPlayer::computeSuperweaponTarget(power, retPos, playerNdx, weaponRadius);
+ 
+ }
+@@ -1194,7 +2633,7 @@ void AISkirmishPlayer::xfer( Xfer *xfer )
+ {
+ 
+ 	// version
+-	XferVersion currentVersion = 1;
++	XferVersion currentVersion = 2;
+ 	XferVersion version = currentVersion;
+ 	xfer->xferVersion( &version, currentVersion );
+ 
+@@ -1225,6 +2664,52 @@ void AISkirmishPlayer::xfer( Xfer *xfer )
+ 	// right flank right defense angle
+ 	xfer->xferReal( &m_curRightFlankRightDefenseAngle );
+ 
++	if (version >= 2) {
++		xfer->xferUnsignedInt( &m_frameToCheckEnemy );
++		xfer->xferUnsignedInt( &m_frameToCheckBuildings );
++		xfer->xferUnsignedInt( &m_frameToCheckArmy );
++		xfer->xferUnsignedInt( &m_frameNextAllyHelp );
++		xfer->xferUnsignedInt( &m_frameNextBuilderEscape );
++		xfer->xferUnsignedInt( &m_frameNextAllyCash );
++		xfer->xferUnsignedInt( &m_frameNextSupplyExpansion );
++		xfer->xferUnsignedInt( &m_frameNextForpost );
 +
++		xfer->xferInt( &m_forpostCandidateCount );
++		if (m_forpostCandidateCount < 0) m_forpostCandidateCount = 0;
++		if (m_forpostCandidateCount > MAX_FORPOST_CANDIDATES) m_forpostCandidateCount = MAX_FORPOST_CANDIDATES;
++		for (Int i = 0; i < m_forpostCandidateCount; ++i) {
++			xfer->xferCoord3D( &m_forpostCandidates[i] );
++		}
++		for (Int i = 0; i < MAX_FORPOST_CANDIDATES; ++i) {
++			xfer->xferInt( &m_forpostLostCount[i] );
++		}
++
++		Int forpostStyle = (Int)m_forpostStyle;
++		Int personality = (Int)m_personality;
++		xfer->xferInt( &forpostStyle );
++		xfer->xferInt( &personality );
++		m_forpostStyle = (forpostStyle >= STYLE_BALANCED && forpostStyle <= STYLE_EXPANSIVE)
++			? (ForpostStyle)forpostStyle : STYLE_BALANCED;
++		m_personality = (personality >= PERSONA_BALANCED && personality <= PERSONA_AGGRESSIVE)
++			? (Personality)personality : PERSONA_BALANCED;
++
++		Int enemyIndex = m_currentEnemy ? m_currentEnemy->getPlayerIndex() : m_loadedEnemyIndex;
++		xfer->xferInt( &enemyIndex );
++		m_loadedEnemyIndex = enemyIndex;
++
++		xfer->xferUnsignedInt( &m_unitsLostTotal );
++		xfer->xferUnsignedInt( &m_matchSecondsSeen );
++		xfer->xferBool( &m_kind );
++		xfer->xferBool( &m_fair );
++		xfer->xferBool( &m_cunning );
++		xfer->xferBool( &m_experienceSaved );
++
++		for (Int i = 0; i < MAX_THREATENED_BUILDINGS; ++i) {
++			xfer->xferObjectID( &m_threatenedBuildings[i].id );
++			xfer->xferUnsignedInt( &m_threatenedBuildings[i].reactFrame );
++			xfer->xferUnsignedInt( &m_threatenedBuildings[i].decideFrame );
++		}
++	}
+ }
+ 
+ // ------------------------------------------------------------------------------------------------
+@@ -1232,6 +2717,72 @@ void AISkirmishPlayer::xfer( Xfer *xfer )
+ // ------------------------------------------------------------------------------------------------
+ void AISkirmishPlayer::loadPostProcess()
+ {
++	if (m_loadedEnemyIndex >= 0 && ThePlayerList != nullptr) {
++		if (m_loadedEnemyIndex < ThePlayerList->getPlayerCount())
++			m_currentEnemy = ThePlayerList->getNthPlayer(m_loadedEnemyIndex);
++	}
 +}
-+
-+// ------------------------------------------------------------------------------------------------
-+/** CRC */
-+// ------------------------------------------------------------------------------------------------
-+void AISkirmishPlayer::crc( Xfer *xfer )
-+{
-+
-+}
-+
-+// ------------------------------------------------------------------------------------------------
-+/** Xfer method
-+	* Version Info;
-+	* 1: Initial version */
-+// ------------------------------------------------------------------------------------------------
-+void AISkirmishPlayer::xfer( Xfer *xfer )
-+{
-+
-+	// version
-+	XferVersion currentVersion = 1;
-+	XferVersion version = currentVersion;
-+	xfer->xferVersion( &version, currentVersion );
-+
-+	// xfer base class info
-+	AIPlayer::xfer( xfer );
-+
-+	// front base defense
-+	xfer->xferInt( &m_curFrontBaseDefense );
-+
-+	// flank base defense
-+	xfer->xferInt( &m_curFlankBaseDefense );
-+
-+	// front left defense angle
-+	xfer->xferReal( &m_curFrontLeftDefenseAngle );
-+
-+	// front right defense angle
-+	xfer->xferReal( &m_curFrontRightDefenseAngle );
-+
-+	// left flank left defense angle
-+	xfer->xferReal( &m_curLeftFlankLeftDefenseAngle );
-+
-+	// left flank right defense angle
-+	xfer->xferReal( &m_curLeftFlankRightDefenseAngle );
-+
-+	// right flank left defense angle
-+	xfer->xferReal( &m_curRightFlankLeftDefenseAngle );
-+
-+	// right flank right defense angle
-+	xfer->xferReal( &m_curRightFlankRightDefenseAngle );
-+
-+}
-+
-+// ------------------------------------------------------------------------------------------------
-+/** Load post process */
-+// ------------------------------------------------------------------------------------------------
-+void AISkirmishPlayer::loadPostProcess()
-+{
-+
-+}
-+//----------------------------------------------------------------------------------------------------------
+ 
++//----------------------------------------------------------------------------------------------------------
 +// Contra SX: a build-list entry that is a unit, not a structure (Contra GLA mobile supply stash truck
 +// Chem_/Demo_GLASupplyStash, made at the GLA factory). EA sent it to a dozer, the dozer can never build it,
 +// and as a priority entry it blocked the whole base build list. Now it is queued at a factory that can
@@ -15486,9 +14041,8 @@ index b68b1df..65fcf23 100644
 +		msg.concat(" - build list unit queued at factory.");
 +		TheScriptEngine->AppendDebugMessage(msg, false);
 +	}
-+}
-+
-+
+ }
+ 
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp
 index c5a82c2..2b31b07 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp
@@ -15527,6 +14081,41 @@ index c5a82c2..2b31b07 100644
  	}
  
  	if (m_appendGoalPosition) {
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AITNGuard.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AITNGuard.cpp
+index 196f7c7..b0c6a06 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AITNGuard.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AITNGuard.cpp
+@@ -406,7 +406,7 @@ StateReturnType AITNGuardInnerState::update()
+ 		if (m_scanForEnemy) {
+ 			m_scanForEnemy = false; // we just do 1 scan.
+ 			nemesis = TunnelNetworkScan(owner);
+-			if (nemesis) {
++			if (nemesis && m_attackState) {
+ 				m_attackState->onExit(EXIT_RESET);
+ 				m_attackState->getMachine()->setGoalObject(nemesis);
+ 				if (tunnels) {
+@@ -422,6 +422,8 @@ StateReturnType AITNGuardInnerState::update()
+ 			getGuardMachine()->setNemesisID(teamVictim->getID());
+ 		}
+ 	}
++	if (m_attackState == nullptr)
++		return STATE_SUCCESS;
+ 	return m_attackState->update();
+ }
+ 
+@@ -502,6 +504,12 @@ StateReturnType AITNGuardOuterState::onEnter()
+ //--------------------------------------------------------------------------------------
+ StateReturnType AITNGuardOuterState::update()
+ {
++	// Contra SX: guard against a null attack state (same guard as AIGuardOuterState/AIGuardRetaliateOuterState).
++	// Otherwise, if the guard target vanished before the attack sub-state was created, update() dereferences
++	// nullptr -> access violation (CrashMZ/FZ-20261210-225855, AITNGuard.cpp:506).
++	if (m_attackState == nullptr)
++		return STATE_SUCCESS;
++
+ 	Object *owner = getMachineOwner();
+ 	Object* goalObj = m_attackState->getMachineGoalObject();
+ 	if (goalObj)
 diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp
 index ab1bf04..60d2c17 100644
 --- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp
