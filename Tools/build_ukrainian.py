@@ -61,6 +61,9 @@ OWN_LABELS = [
     ('Color:Olive', 'Оливковий'),
     ('Color:Emerald', 'Смарагдовий'),
     ('Color:Indigo', 'Індиго'),
+    ('GUI:ContraSXLanStats', 'Статистика проти гравців'),
+    ('GUI:ContraSXLanStatsEmpty', 'Ще немає зіграних матчів проти гравців.'),
+    ('GUI:ContraSXLanStatsTotal', 'Разом: %d пер. / %d пор. (%d%%)'),
 ]
 # The same labels for the launcher's "Англ." (Contra's English archives: appended to Data\Generals.str by build_all.py)
 OWN_LABELS_EN = [
@@ -86,6 +89,9 @@ OWN_LABELS_EN = [
     ('Color:Olive', 'Olive'),
     ('Color:Emerald', 'Emerald'),
     ('Color:Indigo', 'Indigo'),
+    ('GUI:ContraSXLanStats', 'Head-to-head stats'),
+    ('GUI:ContraSXLanStatsEmpty', 'No PvP matches played yet.'),
+    ('GUI:ContraSXLanStatsTotal', 'Total: %d W / %d L (%d%%)'),
 ]
 
 # Menu words that Contra's Russian text calls differently or writes in capitals (several labels share one Russian text, so

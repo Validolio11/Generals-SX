@@ -14,28 +14,56 @@ def main_menu():
     for side in ('USA', 'GLA', 'China'):
         s.gone('Button%sRecentSave' % side, 'Button%sLoadGame' % side)
 
+    NAV_ICONS = {
+        'ButtonSinglePlayer': 'ContraSXNavSingle',
+        'ButtonMultiplayer': 'ContraSXNavMulti',
+        'ButtonLoadReplay': 'ContraSXNavLoad',
+        'ButtonOptions': 'ContraSXNavOptions',
+        'ButtonWorldBuilder': 'ContraSXNavMap',
+        'ButtonCredits': 'ContraSXNavCredits',
+        'ButtonExit': 'ContraSXNavExit',
+        'ButtonSkirmish': 'ContraSXNavSkirmish',
+        'ButtonChallenge': 'ContraSXNavChallenge',
+        'ButtonNetwork': 'ContraSXNavLan',
+        'ButtonOnline': 'ContraSXNavOnline',
+        'ButtonLoadGame': 'ContraSXNavLoad',
+        'ButtonReplay': 'ContraSXNavReplay',
+        'ButtonEasy': 'ContraSXNavEasy',
+        'ButtonMedium': 'ContraSXNavMedium',
+        'ButtonHard': 'ContraSXNavHard',
+        'ButtonSingleBack': 'ContraSXNavBack',
+        'ButtonMultiBack': 'ContraSXNavBack',
+        'ButtonLoadReplayBack': 'ContraSXNavBack',
+        'ButtonDiffBack': 'ContraSXNavBack',
+    }
+
+    def nav(name, y):
+        icon = NAV_ICONS.get(name)
+        decor = ['image %s 28 12 18 18' % icon] if icon else []
+        s.at(name, 0, y, 300, 42, 'Nav', *decor)
+
     def group(border, inner, title, *rows):
         top = 104 if title is None else 152
         draw = [] if title is None else [words(title, 28, 104, 244, 36, 'ink Launch Left'), hline(28, 144, 244)]
         s.at(border, 0, 96, 300, 624, 'Panel')
         s.at(inner, 0, 96, 300, 624, 'Panel', *[shift(d, 0, -96) for d in draw])
         for i, name in enumerate(rows):
-            s.at(name, 0, top + 42 * i, 300, 42, 'Nav')
+            nav(name, top + 42 * i)
         return top + 42 * len(rows)
 
     group('MapBorder2', 'EarthMap2', None, 'ButtonSinglePlayer', 'ButtonMultiplayer', 'ButtonLoadReplay', 'ButtonOptions',
           'ButtonWorldBuilder', 'ButtonCredits')
     s.at('EarthMap2', 0, 96, 300, 624, 'Panel', hline(28, 646 - 96, 244))
-    s.at('ButtonExit', 0, 654, 300, 42, 'Nav')
+    nav('ButtonExit', 654)
     end = group('MapBorder', 'EarthMap', 'GUI:SinglePlayer', 'ButtonSkirmish', 'ButtonChallenge')
-    s.at('ButtonSingleBack', 0, end, 300, 42, 'Nav')
+    nav('ButtonSingleBack', end)
     s.gone('ButtonUSA', 'ButtonGLA', 'ButtonChina')     # no campaigns in Contra
     end = group('MapBorder1', 'EarthMap1', 'GUI:Multiplayer', 'ButtonNetwork', 'ButtonOnline')
-    s.at('ButtonMultiBack', 0, end, 300, 42, 'Nav')
+    nav('ButtonMultiBack', end)
     end = group('MapBorder3', 'EarthMap3', 'GUI:ReplayMenu', 'ButtonLoadGame', 'ButtonReplay')
-    s.at('ButtonLoadReplayBack', 0, end, 300, 42, 'Nav')
+    nav('ButtonLoadReplayBack', end)
     end = group('MapBorder4', 'EarthMap4', 'GUI:SelectDifficulty', 'ButtonEasy', 'ButtonMedium', 'ButtonHard')
-    s.at('ButtonDiffBack', 0, end, 300, 42, 'Nav')
+    nav('ButtonDiffBack', end)
     s.gone('StaticTextSelectDifficulty')
     s.at('DifficultyInfoBorder', 28, 340, 244, 1, 'Panel', 'hline line 0 0 244')
     s.at('StaticTextDifficultyInfoHeader', 28, 352, 244, 24, 'Text Strong')
