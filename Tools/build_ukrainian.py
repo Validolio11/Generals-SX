@@ -48,6 +48,19 @@ OWN_LABELS = [
     ('CONTROLBAR:UpgradeContraSXChinaHazmat', 'Захисне спорядження (&G)'),
     ('CONTROLBAR:ToolTipUpgradeContraSXChinaHazmat', 'Видати піхоті протигази і вогнезахисні костюми:\n\n'
      '- Уся піхота отримує на 25% менше шкоди від вогню\n- і на 25% менше шкоди від хімічної зброї'),
+    # Player colors (consistent Ukrainian + 5 extra Contra SX colors)
+    ('Color:Roman', 'Римський'),
+    ('Color:Brown', 'Коричневий'),
+    ('Color:Beige', 'Бежевий'),
+    ('Color:Salat', 'Салатовий'),
+    ('Color:Turquoise', 'Бірюзовий'),
+    ('Color:Lavender', 'Лавандовий'),
+    ('Color:Cherry', 'Вишневий'),
+    ('Color:Crimson', 'Бордовий'),
+    ('Color:Coral', 'Кораловий'),
+    ('Color:Olive', 'Оливковий'),
+    ('Color:Emerald', 'Смарагдовий'),
+    ('Color:Indigo', 'Індиго'),
 ]
 # The same labels for the launcher's "Англ." (Contra's English archives: appended to Data\Generals.str by build_all.py)
 OWN_LABELS_EN = [
@@ -68,6 +81,30 @@ OWN_LABELS_EN = [
     ('CONTROLBAR:UpgradeContraSXChinaHazmat', 'Protective Gear (&G)'),
     ('CONTROLBAR:ToolTipUpgradeContraSXChinaHazmat', 'Gas masks and fireproof suits for the infantry:\n\n'
      '- All infantry take 25% less damage from fire\n- and 25% less damage from chemical weapons'),
+    ('Color:Crimson', 'Crimson'),
+    ('Color:Coral', 'Coral'),
+    ('Color:Olive', 'Olive'),
+    ('Color:Emerald', 'Emerald'),
+    ('Color:Indigo', 'Indigo'),
+]
+
+# Menu words that Contra's Russian text calls differently or writes in capitals (several labels share one Russian text, so
+# they cannot be corrected in uk\\uk_NN.txt).
+MENU_LABELS = [
+    ('GUI:Custom', 'Власна'),
+    ('Team:0', '—'),
+    ('GUI:GameOptions', 'Налаштування гри'),
+    ('GUI:Clear', 'Стерти'),
+    ('GUI:ReturnToGame', 'Продовжити гру'),
+    ('GUI:SaveAndLoad', 'Збереження гри'),
+    ('GUI:EnterSaveDesc', 'Назва збереження'),
+    ('GUI:FirewallRefresh', 'Оновити NAT'),
+    ('GUI:LANLobby', 'Мережеве лобі'),
+    ('GUI:Setup', 'Налаштування'),
+    ('GUI:WOLLogin', 'Вхід у Генерали онлайн'),
+    ('GUI:EstablishingConnectionPaths', "Встановлення зв'язку"),
+    ('GUI:InternetDisconnectionMenuHeaderCaps', "Втрачено зв'язок із гравцем"),
+    ('Network:QuitGame', 'Вийти з гри'),
 ]
 
 
@@ -105,18 +142,54 @@ def build_csf(ver, lang, labels):
     return b' FSC' + struct.pack('<5I', ver, len(labels), ns, 0, lang) + bytes(body)
 
 
+UKR_ONLY = re.compile('[ІіЇїЄєҐґ]')
+
+
+def big_member(data, name):
+    count, p = struct.unpack('>I', data[8:12])[0], 16
+    for _ in range(count):
+        off, size = struct.unpack('>II', data[p:p + 8])
+        end = data.index(b'\0', p + 8)
+        if data[p + 8:end].decode('cp1252').lower() == name.lower():
+            return data[off:off + size]
+        p = end + 1
+    return None
+
+
 def from_archive(base, name):
-    # Contra's ORIGINAL archives: since 2026-12-03 build_all.py writes the Ukrainian text into the game folder's
-    # Russian hotkey archives, so the originals are read from the backup first.
-    for path in [os.path.join(b.GAME, '_Backup_Hotkeys_2026-12-02', base + '.ctr')] + [
-            os.path.join(b.GAME, base + ext) for ext in ('.big', '.ctr')]:
-        if os.path.exists(path):
-            for n, o, s in b.entries(path):
-                if n.lower() == name.lower():
-                    with open(path, 'rb') as h:
-                        h.seek(o)
-                        return h.read(s)
-    raise SystemExit('not found: ' + base + ' ' + name)
+    # Contra's ORIGINAL (Russian) archives. Since 2026-12-03 build_all.py writes the Ukrainian text into the game
+    # folder's Russian hotkey archives, so those can never be the source: translations are keyed by the Russian text,
+    # and a Ukrainian base made every label that the old Codex pack also has fall back to vanilla ZH text (e.g. the
+    # lobby's SIDE:America became "США" instead of "США — Роботи"). Sources, first clean one wins:
+    #   _Backup_Hotkeys_2026-12-02\<base>.ctr, _Contra_SX_Backup\before_*.zip (installer backup), the game folder.
+    import zipfile
+    cands = []
+    p = os.path.join(b.GAME, '_Backup_Hotkeys_2026-12-02', base + '.ctr')
+    if os.path.exists(p):
+        cands.append((p, lambda p=p: open(p, 'rb').read()))
+    for z in sorted(glob.glob(os.path.join(b.GAME, '_Contra_SX_Backup', 'before_*.zip'))):
+        try:
+            zf = zipfile.ZipFile(z)
+        except zipfile.BadZipFile:
+            continue
+        for member in (base + '.ctr', base + '.big'):
+            if member in zf.namelist():
+                cands.append((z + ':' + member, lambda zf=zf, m=member: zf.read(m)))
+    for ext in ('.big', '.ctr'):
+        p = os.path.join(b.GAME, base + ext)
+        if os.path.exists(p):
+            cands.append((p, lambda p=p: open(p, 'rb').read()))
+    for where, load in cands:
+        data = big_member(load(), name)
+        if data is None:
+            continue
+        if name.lower().endswith('.csf') and any(UKR_ONLY.search(v[0]) for _, vals in parse_csf(data)[2] for v in vals):
+            print('skipped (already Ukrainian, not the Russian original):', where)
+            continue
+        print('base:', where)
+        return data
+    raise SystemExit('Russian original not found: ' + base + ' ' + name +
+                     ' (restore it into _Backup_Hotkeys_2026-12-02 from _Contra_SX_Backup\\before_*.zip)')
 
 
 # ------------------------------------------------------------------ translations
@@ -177,9 +250,9 @@ def main():
         # labels the Contra base lacks but the old pack had (vanilla-only strings) stay available
         have = set(n.lower() for n, _ in labels)
         extra = [[n, [[t, None]]] for n, t in sorted(codex.items()) if n not in have]
-        own = dict((n.lower(), t) for n, t in OWN_LABELS)
+        own = dict((n.lower(), t) for n, t in OWN_LABELS + MENU_LABELS)
         labels = [l for l in labels if l[0].lower() not in own]
-        extra = [l for l in extra if l[0].lower() not in own] + [[n, [[t, None]]] for n, t in OWN_LABELS]
+        extra = [l for l in extra if l[0].lower() not in own] + [[n, [[t, None]]] for n, t in OWN_LABELS + MENU_LABELS]
         data = build_csf(ver, lang, labels + extra)
         path = os.path.join(b.GAME, 'Contra_S', folder, 'Data', 'English', 'generals.csf')
         os.makedirs(os.path.dirname(path), exist_ok=True)

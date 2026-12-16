@@ -1,0 +1,550 @@
+FILE_VERSION = 2;
+STARTLAYOUTBLOCK
+LAYOUTINIT = ChallengeMenuInit;
+LAYOUTUPDATE = ChallengeMenuUpdate;
+LAYOUTSHUTDOWN = ChallengeMenuShutdown;
+ENDLAYOUTBLOCK
+WINDOW
+  WINDOWTYPE = USER;
+  SCREENRECT = UPPERLEFT: 0 0, BOTTOMRIGHT: 800 600, CREATIONRESOLUTION: 800 600;
+  NAME = "ChallengeMenu.wnd:ParentChallengeMenu";
+  STATUS = ENABLED;
+  STYLE = USER;
+  SYSTEMCALLBACK = "ChallengeMenuSystem";
+  INPUTCALLBACK = "ChallengeMenuInput";
+  TOOLTIPCALLBACK = "[None]";
+  DRAWCALLBACK = "[None]";
+  FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+  TOOLTIPDELAY = -1;
+  TEXTCOLOR = ENABLED: 255 255 255 255, ENABLEDBORDER: 255 255 255 255, DISABLED: 255 255 255 255, DISABLEDBORDER: 255 255 255 255, HILITE: 255 255 255 255, HILITEBORDER: 255 255 255 255;
+  SXDRAW = shade 170 235;
+  SXDRAW = fill surface 64 36 1152 648;
+  SXDRAW = frame line 64 36 1152 648;
+  SXDRAW = hline line 64 612 1152;
+  SXSTYLE = Panel;
+  CHILD
+  WINDOW
+    WINDOWTYPE = USER;
+    SCREENRECT = UPPERLEFT: 0 0, BOTTOMRIGHT: 800 600, CREATIONRESOLUTION: 800 600;
+    NAME = "ChallengeMenu.wnd:GadgetParent";
+    STATUS = ENABLED;
+    STYLE = USER;
+    SYSTEMCALLBACK = "PassMessagesToParentSystem";
+    INPUTCALLBACK = "[None]";
+    TOOLTIPCALLBACK = "[None]";
+    DRAWCALLBACK = "[None]";
+    FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+    TOOLTIPDELAY = -1;
+    TEXTCOLOR = ENABLED: 255 255 255 0, ENABLEDBORDER: 255 255 255 0, DISABLED: 255 255 255 0, DISABLEDBORDER: 255 255 255 0, HILITE: 255 255 255 0, HILITEBORDER: 255 255 255 0;
+    SXSTYLE = Panel;
+    CHILD
+    WINDOW
+      WINDOWTYPE = USER;
+      SCREENRECT = UPPERLEFT: 0 0, BOTTOMRIGHT: 800 600, CREATIONRESOLUTION: 800 600;
+      NAME = "ChallengeMenu.wnd:BackgroundWindow";
+      STATUS = ENABLED;
+      STYLE = USER;
+      SYSTEMCALLBACK = "PassMessagesToParentSystem";
+      INPUTCALLBACK = "[None]";
+      TOOLTIPCALLBACK = "[None]";
+      DRAWCALLBACK = "[None]";
+      FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+      TOOLTIPDELAY = -1;
+      TEXTCOLOR = ENABLED: 255 255 255 0, ENABLEDBORDER: 255 255 255 0, DISABLED: 255 255 255 0, DISABLEDBORDER: 255 255 255 0, HILITE: 255 255 255 0, HILITEBORDER: 255 255 255 0;
+      SXSTYLE = Panel;
+      CHILD
+      WINDOW
+        WINDOWTYPE = USER;
+        SCREENRECT = UPPERLEFT: 0 0, BOTTOMRIGHT: 800 600, CREATIONRESOLUTION: 800 600;
+        NAME = "ChallengeMenu.wnd:Frame";
+        STATUS = ENABLED;
+        STYLE = USER;
+        SYSTEMCALLBACK = "PassMessagesToParentSystem";
+        INPUTCALLBACK = "[None]";
+        TOOLTIPCALLBACK = "[None]";
+        DRAWCALLBACK = "[None]";
+        FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+        TOOLTIPDELAY = -1;
+        TEXTCOLOR = ENABLED: 255 255 255 0, ENABLEDBORDER: 255 255 255 0, DISABLED: 255 255 255 0, DISABLEDBORDER: 255 255 255 0, HILITE: 255 255 255 0, HILITEBORDER: 255 255 255 0;
+        SXSTYLE = Panel;
+        CHILD
+        WINDOW
+          WINDOWTYPE = USER;
+          SCREENRECT = UPPERLEFT: 0 0, BOTTOMRIGHT: 800 600, CREATIONRESOLUTION: 800 600;
+          NAME = "ChallengeMenu.wnd:MainBackdrop";
+          STATUS = ENABLED;
+          STYLE = USER;
+          SYSTEMCALLBACK = "PassMessagesToParentSystem";
+          INPUTCALLBACK = "[None]";
+          TOOLTIPCALLBACK = "[None]";
+          DRAWCALLBACK = "[None]";
+          FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+          TOOLTIPDELAY = -1;
+          TEXTCOLOR = ENABLED: 255 255 255 0, ENABLEDBORDER: 255 255 255 0, DISABLED: 255 255 255 0, DISABLEDBORDER: 255 255 255 0, HILITE: 255 255 255 0, HILITEBORDER: 255 255 255 0;
+          SXSTYLE = Panel;
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 800 628, BOTTOMRIGHT: 980 668, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:ButtonBack";
+            STATUS = ENABLED;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Generals", SIZE: 15, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXT = "GUI:BACK";
+            TEXTCOLOR = ENABLED: 255 255 255 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 62 64 92 255, DISABLEDBORDER: 31 32 47 255, HILITE: 244 250 175 255, HILITEBORDER: 0 2 0 255;
+            SXSTYLE = Button;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 992 628, BOTTOMRIGHT: 1184 668, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:ButtonPlay";
+            STATUS = ENABLED;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Generals", SIZE: 15, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXT = "GUI:Start";
+            TEXTCOLOR = ENABLED: 255 255 255 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 62 64 92 255, DISABLEDBORDER: 31 32 47 255, HILITE: 244 250 175 255, HILITEBORDER: 0 2 0 255;
+            SXSTYLE = Primary;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = USER;
+            SCREENRECT = UPPERLEFT: 42 78, BOTTOMRIGHT: 760 79, CREATIONRESOLUTION: 800 600;
+            NAME = "ChallengeMenu.wnd:Line1";
+            STATUS = ENABLED+HIDDEN;
+            STYLE = USER;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 255 255 255 0, ENABLEDBORDER: 255 255 255 0, DISABLED: 255 255 255 0, DISABLEDBORDER: 255 255 255 0, HILITE: 255 255 255 0, HILITEBORDER: 255 255 255 0;
+            SXSTYLE = Gone;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 96 124, BOTTOMRIGHT: 220 248, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition0";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = USER;
+            SCREENRECT = UPPERLEFT: 656 124, BOTTOMRIGHT: 1184 600, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralsBioParent";
+            STATUS = ENABLED;
+            STYLE = USER;
+            SYSTEMCALLBACK = "PassMessagesToParentSystem";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 255 255 255 0, ENABLEDBORDER: 255 255 255 0, DISABLED: 255 255 255 0, DISABLEDBORDER: 255 255 255 0, HILITE: 255 255 255 0, HILITEBORDER: 255 255 255 0;
+            SXDRAW = back rail;
+            SXSTYLE = Panel;
+            CHILD
+            WINDOW
+              WINDOWTYPE = USER;
+              SCREENRECT = UPPERLEFT: 680 148, BOTTOMRIGHT: 900 375, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:BioPortrait";
+              STATUS = ENABLED;
+              STYLE = USER;
+              SYSTEMCALLBACK = "PassMessagesToParentSystem";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Times New Roman", SIZE: 14, BOLD: 0;
+              TOOLTIPDELAY = -1;
+              TEXTCOLOR = ENABLED: 255 255 255 0, ENABLEDBORDER: 255 255 255 0, DISABLED: 255 255 255 0, DISABLEDBORDER: 255 255 255 0, HILITE: 255 255 255 0, HILITEBORDER: 255 255 255 0;
+              SXSTYLE = Panel;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 924 148, BOTTOMRIGHT: 1160 176, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 14, BOLD: 0;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:Biography";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Strong accent;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 680 396, BOTTOMRIGHT: 810 436, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioName";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Small muted;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 680 442, BOTTOMRIGHT: 810 482, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioRank";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Small muted;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 680 488, BOTTOMRIGHT: 810 528, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioBranch";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Small muted;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 680 534, BOTTOMRIGHT: 810 574, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioStrategy";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Small muted;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 816 534, BOTTOMRIGHT: 1160 574, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:BioStrategyEntry";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioStrategyEntry";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Wrap;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 816 488, BOTTOMRIGHT: 1160 528, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:BioBirthplaceEntry";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioBirthplaceEntry";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Wrap;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 816 442, BOTTOMRIGHT: 1160 482, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:BioDOBEntry";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioDOBEntry";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Wrap;
+            END
+            CHILD
+            WINDOW
+              WINDOWTYPE = STATICTEXT;
+              SCREENRECT = UPPERLEFT: 816 396, BOTTOMRIGHT: 1160 436, CREATIONRESOLUTION: 1280 720;
+              NAME = "ChallengeMenu.wnd:BioNameEntry";
+              STATUS = ENABLED;
+              STYLE = STATICTEXT+MOUSETRACK;
+              SYSTEMCALLBACK = "[None]";
+              INPUTCALLBACK = "[None]";
+              TOOLTIPCALLBACK = "[None]";
+              DRAWCALLBACK = "[None]";
+              FONT = NAME: "Arial", SIZE: 10, BOLD: 1;
+              TOOLTIPDELAY = -1;
+              TEXT = "GUI:BioNameEntry";
+              TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+              STATICTEXTDATA = CENTERED: 0;
+              SXSTYLE = Text Wrap;
+            END
+            ENDALLCHILDREN
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 232 124, BOTTOMRIGHT: 356 248, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition1";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 368 124, BOTTOMRIGHT: 492 248, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition2";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 504 124, BOTTOMRIGHT: 628 248, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition3";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 96 260, BOTTOMRIGHT: 220 384, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition4";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 232 260, BOTTOMRIGHT: 356 384, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition5";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 368 260, BOTTOMRIGHT: 492 384, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition6";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 504 260, BOTTOMRIGHT: 628 384, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition7";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 96 396, BOTTOMRIGHT: 220 520, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition8";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 232 396, BOTTOMRIGHT: 356 520, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition9";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 368 396, BOTTOMRIGHT: 492 520, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition10";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          CHILD
+          WINDOW
+            WINDOWTYPE = PUSHBUTTON;
+            SCREENRECT = UPPERLEFT: 504 396, BOTTOMRIGHT: 628 520, CREATIONRESOLUTION: 1280 720;
+            NAME = "ChallengeMenu.wnd:GeneralPosition11";
+            STATUS = ENABLED+IMAGE+RIGHT_CLICK+CHECK_LIKE;
+            STYLE = PUSHBUTTON+MOUSETRACK;
+            SYSTEMCALLBACK = "[None]";
+            INPUTCALLBACK = "[None]";
+            TOOLTIPCALLBACK = "[None]";
+            DRAWCALLBACK = "[None]";
+            FONT = NAME: "Arial", SIZE: 8, BOLD: 0;
+            TOOLTIPDELAY = -1;
+            TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 3 196 0 255, HILITEBORDER: 0 66 4 255;
+            SXSTYLE = Plain Picture;
+          END
+          ENDALLCHILDREN
+        END
+        CHILD
+        WINDOW
+          WINDOWTYPE = STATICTEXT;
+          SCREENRECT = UPPERLEFT: 96 56, BOTTOMRIGHT: 796 96, CREATIONRESOLUTION: 1280 720;
+          NAME = "ChallengeMenu.wnd:";
+          STATUS = ENABLED;
+          STYLE = STATICTEXT+MOUSETRACK;
+          SYSTEMCALLBACK = "[None]";
+          INPUTCALLBACK = "[None]";
+          TOOLTIPCALLBACK = "[None]";
+          DRAWCALLBACK = "[None]";
+          FONT = NAME: "Generals", SIZE: 20, BOLD: 0;
+          TOOLTIPDELAY = -1;
+          TEXT = "GUI:GeneralsChallenge";
+          TEXTCOLOR = ENABLED: 254 254 254 255, ENABLEDBORDER: 0 0 0 255, DISABLED: 192 192 192 255, DISABLEDBORDER: 64 64 64 255, HILITE: 128 128 255 255, HILITEBORDER: 0 0 128 255;
+          STATICTEXTDATA = CENTERED: 0;
+          SXSTYLE = Text Title;
+        END
+        ENDALLCHILDREN
+      END
+      ENDALLCHILDREN
+    END
+    ENDALLCHILDREN
+  END
+  ENDALLCHILDREN
+END

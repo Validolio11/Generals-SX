@@ -1,3 +1,6 @@
+# OUTDATED, do not run: build_game_ui.py now makes these windows (with the same controls) in the look of the launcher;
+# this script would write the old ones over them. Kept for the description of the controls.
+#
 # Contra SX options in Contra's game lobbies (windows only; the Contra SX exe fills and handles them):
 #   LanGameOptionsMenu.wnd      - "Game Speed" label + combo box to the right of "Starting Cash", in the same row
 #                                 (LanGameOptionsMenu.cpp: ComboBoxGameSpeed / StaticTextGameSpeed). Not under the money

@@ -26,18 +26,18 @@ SKIP_SUFFIXES = {".big", ".ctr", ".exe", ".dll", ".pdb", ".zip", ".7z", ".png", 
 ERROR_TEXT = ("hook error", "has not been read", "string to replace not found", "old_string not found")
 MUTATION_MARKERS = ("python -c", "python - <<", "sed -i", "set-content", "out-file", "tee-object", "writealltext", "open(", "copy-item", "move-item", "remove-item", "add-content")
 MANUAL_AUDIT = [
-    "Актуальна ручна звірка (2026-12-08):",
+    "Актуальна ручна звірка (2026-12-09):",
     "- AGENTS.md і всі журнальні файли в Contra_S\\Docs збігаються з хронологічним текстовим прогоном; у ШІ_ботів_план.md збережені пізніші локальні доповнення.",
     "- ContraSXProfiler.h узгоджений з SubsystemInterface.cpp: 46 секцій, 5 лічильників; додано оголошення recordScript.",
     "- Відновлено тіло ContraSXLogicThread::queueCameraOp у ScriptActions.cpp; виклик камери повтору тепер має реалізацію спільної черги.",
     "- Відновлено DX11 інтеграційні виклики з підтверджених успішних змін: обгортання пристрою проксі, назви шейдерів, знімок екрана з back buffer та B4 warm-up/cache на екрані завантаження.",
     "- Replay preview знайшов 7 файлів, де старі Write/Edit з журналів відкотили б або продублювали пізніший код. PRESERVE_CURRENT блокує ці перезаписи; інші файли пишуться лише якщо фінальний текст справді відрізняється.",
     "- У checkout наявні артефакти з п.2 задачі: ContraSXJobs.h, ContraSXProfiler.h, бібліотека ContraSXDX11, contrasx_dx11device.cpp/.h; FramePacer.cpp задає ContraSXMenuFps=160. Proxy містить screenshot capture та пропуск дубльованих D3D8 draw-викликів; компіляцією це не підтверджено.",
-    "- bots8_10min.rep і reference_1207 наявні. Обидва baseline-файли b1_on/off дають CRC 7B789DD1; поточні r_on/off дають 3058CC2E, тому перевірка відновленої збірки не пройдена. Headless generals.exe має PE stamp 6B1773ED, а цільова збірка задачі — 6B172298.",
-    "- DX8 SDK header d3d8.h не знайдений у звичних DirectX SDK і source шляхах, а proxy його включає. Без нього збірка не перевірена. Існуючий CMake cache має FETCHCONTENT_FULLY_DISCONNECTED=OFF; не запускати CMake/build, доки не підтверджені всі локальні залежності.",
+    "- bots8_10min.rep і reference_1207 наявні; baseline b1_on/off дає CRC 7B789DD1. Збірка 6B199CAC успішно скомпілювалась, але її headless 10-хвилинний replay перевищив 180 с і не дав фінального CRC. Користувач попросив не повторювати replay; результат лишається неперевіреним.",
+    "- Incremental CMake build пройшов на наявному кеші й залежностях; чисту збірку не перевірено. У кеші FETCHCONTENT_FULLY_DISCONNECTED=OFF, а локальний dx8-src не містить d3d8.h; повторна конфігурація може завантажувати джерела, тож без дозволу мережу не запускати.",
     "- Під час попереднього CMake probe старий FetchContent_Populate клонував lzhl/zlib попри FETCHCONTENT_FULLY_DISCONNECTED=ON; точний тимчасовий probe-каталог після перевірки видалено. Це зафіксовано для прозорості; повторних мережевих команд не виконувати без дозволу.",
     "- Локальний recovery builds\\2026-12-07_2318_6B172298\\ContraSX_source.patch має 553358 нульових байтів, тож відновити з нього код неможливо; у локальному dx8-src також немає d3d8.h.",
-    "- Інсталятор друга не збирався; build_all.py не запускався; жоден ігровий exe не встановлювався.",
+    "- build_all.py оновив generals.ctr з exe 6B199CAC; build_installer.py створив пакет та інсталятор v1.2.2. У GitHub main є коміти 027ac88 (AI diff, версія, README) і 80cda0c (інструкція гравця); реліз v1.2.2 містить Contra_SX_Setup.exe та Contra_S_package.zip.",
 ]
 PRESERVE_CURRENT = {
     SOURCE_ROOT / "GeneralsGameCode/Core/GameEngine/Include/Common/ContraSXLogicThread.h",

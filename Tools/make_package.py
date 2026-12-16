@@ -14,12 +14,13 @@ GAME = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 PACKAGE = 'Contra_S_package.zip'
 SKIP_NAMES = {'launcher.ini', 'options_swapped.flag', 'hook.log', 'layout.txt', 'check_files.txt',
               'status.txt', 'dx11pipelines.cache', 'dx11shaders.cache', 'restore_report.txt', 'restore_source.patch',
-              '.gitignore', 'README.md', 'LICENSE'}
+              'AI_Experience.dat', '.gitignore', 'README.md', 'LICENSE'}
 SKIP_DIRS = {os.path.normpath(p) for p in (r'Contra_S\UI_Scale\current', r'Contra_S\CrashLogs', r'Contra_S\Backup',
                                            r'Contra_S\Engine_SH', r'Contra_S\SuperHackers',
                                            r'Contra_S\Profiler',
                                            r'Contra_S\Cursors', # packed directly into Data\Cursors\ below
                                            r'Contra_S\DXVK',    # DXVK: local test, not for the friend yet
+                                           r'Contra_S\Backup_VanillaZH',
                                            r'Contra_S\Docs')}   # design notes (bot AI plan)
 HOTKEY_ARCHIVES = ('!ContraXBeta2_HotkeysOriginal_Russian', '!ContraXBeta2_HotkeysLeikeze_Russian',
                    '!ContraXBeta2_HotkeysOriginal_English', '!ContraXBeta2_HotkeysLeikeze_English')

@@ -334,25 +334,39 @@ def parse_players_csv(prof_dir):
     rows = read_csv_rows(pfile)
     if not rows:
         return []
-    # Збираємо останній запис кожного гравця з останньої серії (де frame не спадає)
+    # players.csv дописується без межі матчу: рушій пише блок рядків (по гравцю) щохвилини гри.
+    # Новий матч = хвилина менша за попередню або гравці почались заново в тій самій хвилині.
     latest_series = []
-    prev_frame = -1
+    prev_min, prev_player = -1, -1
     for r in rows:
-        fr = int(fval(r, "frame", fval(r, "logic_frame", 0)))
-        if fr < prev_frame:
+        mn = int(fval(r, "minute", fval(r, "frame", 0)))
+        pl = int(fval(r, "player", 0))
+        if mn < prev_min or (mn == prev_min and pl <= prev_player):
             latest_series = []
-        prev_frame = fr
+        prev_min, prev_player = mn, pl
         latest_series.append(r)
     by_player = {}
     for r in latest_series:
         key = r.get("player") or r.get("slot") or r.get("index") or "?"
-        by_player[key] = r
+        by_player.setdefault(key, []).append(r)
     if not by_player:
         return []
-    out = ["", "=== СТАН ГРАВЦІВ І БОТІВ (players.csv, останній зріз) ==="]
-    for k, r in list(by_player.items())[:10]:
-        info = ", ".join(f"{ck}={cv}" for ck, cv in r.items() if ck not in ("player",) and cv != "")
-        out.append(f"  {k}: {info}")
+    last_min = max(int(fval(r, "minute", 0)) for r in latest_series)
+    out = ["", f"=== СТАН ГРАВЦІВ І БОТІВ (players.csv, останній матч, {last_min} хв гри) ==="]
+    for k, prs in list(by_player.items())[:10]:
+        r = prs[-1]
+        if r.get("side") in ("Observer", "Civilian"):
+            continue
+        money = [int(fval(x, "money", 0)) for x in prs]
+        poor = sum(1 for m in money[1:] if m < 600)  # перша хвилина - стартові гроші
+        steps = [x for x in prs if int(fval(x, "minute", 0)) % 5 == 0] or prs[-1:]
+        if steps[-1] is not r:
+            steps.append(r)
+        path = " | ".join(f"{x.get('minute')}хв ${x.get('money')} буд{x.get('buildings')} юн{x.get('units')} буль{x.get('dozers')}"
+                          for x in steps)
+        warn = f"  <-- без грошей (<$600) {poor} із {len(money) - 1} хв" if len(money) > 4 and poor * 2 > len(money) - 1 else ""
+        out.append(f"  {k}: {r.get('type')} {r.get('side')}{warn}")
+        out.append(f"      {path}")
     return out
 
 

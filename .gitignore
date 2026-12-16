@@ -18,6 +18,8 @@ LogicParallel.on
 LogicParallel.off
 
 # Logs, caches, backups and profiler output
+AI_Experience.dat
+Backup_VanillaZH/
 *.log
 *.tmp
 *.new
