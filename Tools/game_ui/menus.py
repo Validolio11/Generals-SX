@@ -87,7 +87,8 @@ def skirmish():
     s.at('SliderGameSpeed', 324, 446, 100, 34, 'Slider')
     s.at('StaticTextGameSpeed', 424, 446, 40, 34, 'Text Right')
     s.at('CheckboxLimitSuperweapons', 500, 410, 364, 34, 'Toggle')
-    s.at('CheckboxContraSXHardRank', 500, 446, 364, 34, 'Toggle')
+    s.at('CheckboxContraSXHardRank', 500, 446, 176, 34, 'Toggle')
+    s.at('CheckboxContraSXControlPoints', 684, 446, 180, 34, 'Toggle')
     # the player's record: one line of numbers, the honours at its right
     for i, n in enumerate(('Wins', 'Losses', 'Streak', 'BestStreak')):
         x, y = 96 + 200 * (i % 2), 498 + 52 * (i // 2)
