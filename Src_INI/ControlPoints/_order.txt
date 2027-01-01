@@ -1,3 +1,0 @@
-# target: Data\INI\control_points.ini
-# mode: sections
-control_points.ini
